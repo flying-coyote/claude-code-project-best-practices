@@ -9,3 +9,6 @@ __pycache__/
 # never be committed. It was previously untracked AND unignored, so it showed up
 # as a stray working-tree change after every run of that flag.
 measurement-expiry-issue.md
+
+# Dated config backups (2026-11-24)
+*.bak-*
