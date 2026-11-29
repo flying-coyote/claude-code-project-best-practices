@@ -34,24 +34,22 @@ not updated with it. The important structure is that **internal** and **external
 link failures are treated differently, because only one of them is this
 repository's to fix.
 
-> **None of these actually block a merge.** `master` is **unprotected**
-> (`protected: false`, checked against the API 2026-08-29), so GitHub has no
-> required-status-check list to enforce. A failing job turns the check red and
-> nothing else — #999 was merged while `test-instruments` was still *running*.
-> The "yes" column below means **the job fails**, not that the merge is stopped.
+> **Two of these block a merge.** Branch protection on `master` (read from the
+> API 2026-11-27) requires `check-internal-links` and `test-instruments` to pass,
+> with the branch up to date (strict); no pull-request review is required and
+> admins are not held to the rule. Until then `master` was unprotected
+> (`protected: false`, checked 2026-08-29) and #999 merged while
+> `test-instruments` was still *running*, which is why the "yes" column below
+> used to mean only that the job fails. For the other jobs it still means that.
 >
-> To make it true: **Settings → Branches → Add branch protection rule** for
-> `master` → *Require status checks to pass before merging* → select
-> `test-instruments` and **`check-internal-links`** — not `check-links`. The
-> deterministic internal gate has been its own job since the 2026-08-29 split;
-> `check-links` is now the ~7-minute external scan whose failing step carries
-> `continue-on-error: true`, so on a PR it cannot go red, and requiring it buys
-> merge latency and no gating. Both jobs sit behind this workflow's
-> `pull_request: paths:` filter, and a required check that never reports holds a
-> PR at *Expected* forever — widen that filter before turning protection on.
-> Until then, read the table as reporting,
-> not gating. This correction exists because the repo asserted the stronger claim
-> for a day — the exact defect it documents, committed by the person documenting it.
+> `check-links` is deliberately not required: it is the ~7-minute external scan
+> whose failing step carries `continue-on-error: true`, so on a PR it cannot go
+> red, and requiring it would add merge latency and no gating. One gap remains.
+> Both required jobs sit behind this workflow's `pull_request: paths:` filter,
+> and a required check that never reports holds a PR at *Expected*, so a PR
+> that touches no matching path waits until the filter is widened. The repo
+> asserted a merge gate for a day in 2026-08 before any existed, which is the
+> defect it documents, committed by the person documenting it.
 
 | Job | Fails on error? | Notes |
 |---|---|---|

@@ -145,11 +145,11 @@ Only fill this if an unattended-execution signal triggered a fetch of `scheduled
 
 | Primitive | Detected | Risk surface | Control |
 |---|---|---|---|
-| `/loop` + `.claude/loop.md` | {yes/no} | Forgotten recurring loop runs unattended up to 7 days | 7-day auto-expiry; `CLAUDE_CODE_DISABLE_CRON=1` kill-switch |
+| `/loop` + `.claude/loop.md` | {yes/no} | Forgotten recurring loop runs unattended for up to 30 days while its session stays open | 30-day auto-expiry from v2.1.330 (tasks created on earlier versions keep the old limit); `CLAUDE_CODE_DISABLE_CRON=1` kill-switch |
 | Desktop scheduled task | {yes/no} | Fresh session edits/commits/PRs against uncommitted state; catch-up run on wake | Worktree isolation; scope the working tree |
 | CI cron agent | {yes/no} | Autonomous commit/PR in CI, no human in the loop | Scope `GITHUB_TOKEN`/permissions; require review on agent PRs |
 | `/goal` completion loop | {yes/no} | Cost runaway; premature "done"; self-verification gap | Bound turns/tokens; verify the completion condition holds |
-| Cloud Routine | {ask operator — may leave no on-disk footprint} | Runs on Anthropic infra with **no permission prompts** | Confirm the routine's scope with the operator |
+| Cloud Routine | {ask operator — may leave no on-disk footprint} | Runs on Anthropic infra in **auto mode**, where a classifier rather than a person approves each action | Confirm the routine's scope with the operator |
 
 If `cron-disabled` was observed, state that the scheduler is off and skip loop-hardening recommendations. Source: `analysis/scheduled-and-looping-primitives.md` (evidence-tier: Mixed) + `analysis/safety-and-sandboxing.md`.
 
@@ -234,7 +234,7 @@ Append one of these to narrow the audit:
 
 Running this once tells you what a project has today; running it on a cadence is what catches intent-mechanism drift — the glob that still points at a renamed directory, the doc count the structure outgrew, the write permission nobody decided to keep. Those failures are invisible to any single run because they show up only as the gap between two runs, so the audit earns most of its value when it ticks. One caution before wiring anything: drift/staleness detection for docs is still a single-source pattern (this repo's own instrument, with no verified external adoption yet), so adopting it as standing infrastructure requires converged status or an explicit owner exception.
 
-Don't reach for cron first. Pin a `revalidate-by` on the audit output's frontmatter and let your normal freshness gate surface it (`analysis/evidence-based-revalidation.md`), or attach the run to an event you already have — a release, a quarterly review, a CLI-version bump. If you do want it unattended, use the lightest primitive that fits and bound it: a `/loop` with an explicit interval and the 7-day auto-expiry, or a scheduled run scoped to a worktree, never a write-scoped CI agent triggered by external text. The recurring-execution risks and the matching controls are mapped in `analysis/scheduled-and-looping-primitives.md` (evidence-tier: Mixed) and `analysis/safety-and-sandboxing.md`.
+Don't reach for cron first. Pin a `revalidate-by` on the audit output's frontmatter and let your normal freshness gate surface it (`analysis/evidence-based-revalidation.md`), or attach the run to an event you already have — a release, a quarterly review, a CLI-version bump. If you do want it unattended, use the lightest primitive that fits and bound it: a `/loop` with an explicit interval and the 30-day auto-expiry, or a scheduled run scoped to a worktree, never a write-scoped CI agent triggered by external text. The recurring-execution risks and the matching controls are mapped in `analysis/scheduled-and-looping-primitives.md` (evidence-tier: Mixed) and `analysis/safety-and-sandboxing.md`.
 
 Each tick is one turn of a test→asset→rethink loop: the audit tests the harness, its recommendations become committed assets, and the next tick rechecks whether those assets still serve the intent you stated in step 0. Capture the diff between runs, not just the latest run — the drift lives in the diff.
 

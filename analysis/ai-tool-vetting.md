@@ -1,7 +1,7 @@
 ---
 evidence-tier: Mixed
 convergence: single-source
-applies-to-signals: [harness-mcp, harness-skills, harness-hooks, harness-custom-agents, tool-mcp-unpinned, tool-mcp-remote, tool-repo-self-approval, tool-project-env-redirect, tool-hook-network, tool-hook-fail-open, tool-skill-grants-tools, tool-hidden-unicode, tool-agent-inherits-all, tool-plugin-marketplace-declared, tool-broad-grants]
+applies-to-signals: [harness-mcp, harness-skills, harness-hooks, harness-custom-agents, tool-mcp-unpinned, tool-mcp-remote, tool-repo-self-approval, tool-project-env-redirect, tool-hook-network, tool-hook-fail-open, tool-skill-grants-tools, tool-hidden-unicode, tool-agent-inherits-all, tool-plugin-marketplace-declared, tool-broad-grants, tool-guardrails-local-only]
 last-verified: 2026-11-03
 revalidate-by: 2027-02-03
 status: EMERGING
@@ -104,7 +104,7 @@ Pin to the most immutable identifier the source supports, and know what a listin
 
 | Source | Pin with | Notes |
 |---|---|---|
-| Plugin from git (`github`, `url`, `git-subdir`) | `sha` (40-char commit), optionally `ref` | When both are set Claude Code checks out `sha`. The `claude-community` catalog pins nearly every entry to a commit and refuses a different one (Tier A, [marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference), plugin security) |
+| Plugin from git (`github`, `url`, `git-subdir`) | `sha` (40-char commit), optionally `ref` | When both are set Claude Code checks out `sha`. The `claude-community` catalog pins nearly every entry to a commit and refuses a different one (Tier A, [marketplace reference](https://code.claude.com/docs/en/plugins/marketplace-reference), plugin security). The pin is verified against the resulting HEAD from Claude Code 2.1.179; earlier clients (and the Desktop plugin install flow) could resolve a branch named like the SHA on hosts that allow such names, so a SHA pin is not effective on an older client. This is a minimum for this issue, not a general safe version (Tier A, [GHSA-pq7j-f95f-qfcv](https://github.com/anthropics/claude-code/security/advisories/GHSA-pq7j-f95f-qfcv), CVE-2026-86063, CVSS v4 7.7) |
 | Plugin `archive` | `sha256` | A mismatch refuses the install (v2.1.224+) |
 | Plugin `npm` source | exact `version` | Omitting `version` fetches `latest`; install scripts never run (Tier A, marketplace reference) |
 | Plugin `command` source | `--accept-command <sha256>` on install/update (v2.1.271) | Re-runs once per session; `DISABLE_AUTOUPDATER` does not cover it; `disableCommandPluginSources` blocks the type |
@@ -277,7 +277,7 @@ Full entries, what was verified on each page, and the not-verified list: [resear
 - [CoSAI, Model Context Protocol (MCP) Security](https://www.coalitionforsecureai.org/wp-content/uploads/2026/03/model-context-protocol-security-1.pdf) (press-release facts only)
 - [NIST AI 600-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) (Value Chain and Component Integration; GV-6.1-007, GV-6.1-009); [NIST CAISI RFI, 2026-01-08](https://www.govinfo.gov/content/pkg/FR-2026-01-08/html/2026-00206.htm)
 - [SLSA v1.2](https://slsa.dev/spec/); [OpenSSF Scorecard](https://github.com/ossf/scorecard); [npm provenance](https://docs.npmjs.com/generating-provenance-statements)
-- [AWS-2025-015](https://aws.amazon.com/security/security-bulletins/AWS-2025-015/); [Nx GHSA-cxm3-wv7p-598c](https://github.com/nrwl/nx/security/advisories/GHSA-cxm3-wv7p-598c); [Anthropic, Piloting Claude for Chrome](https://claude.com/blog/claude-for-chrome)
+- [AWS-2025-015](https://aws.amazon.com/security/security-bulletins/AWS-2025-015/); [Nx GHSA-cxm3-wv7p-598c](https://github.com/nrwl/nx/security/advisories/GHSA-cxm3-wv7p-598c); [Claude Code GHSA-pq7j-f95f-qfcv](https://github.com/anthropics/claude-code/security/advisories/GHSA-pq7j-f95f-qfcv) (plugin SHA-pin bypass, CVE-2026-86063, patched 2.1.179, accessed 2026-11-27); [Anthropic, Piloting Claude for Chrome](https://claude.com/blog/claude-for-chrome)
 
 ### Tier B (Validated / Expert Practitioner; vendor research flagged)
 
@@ -297,4 +297,4 @@ Full entries, what was verified on each page, and the not-verified list: [resear
 
 ---
 
-*Last updated: 2026-11-07 (owner ruling: commands 1 and 2 no longer read `.claude/mcp.json`, which Claude Code does not load; AUDIT-CONTEXT reports that file as the `mcp-json-not-loaded` stale-file note, and user-scope servers in `~/.claude.json` as not checked). Prior: 2026-11-03 (owner ruling: the rows above became `tool-*` routing signals with PROBLEM / REVIEW / INVENTORY weights, command 10 narrowed and re-tested, command 14 fixture-tested, row 16 dropped as a signal; `applies-to-signals` extended to match). Prior same-day: 2026-11-03 (new doc; evidence log in research/ai-tool-vetting-sources-2026-11-03.md).*
+*Last updated: 2026-11-27 (`tool-guardrails-local-only` added to `applies-to-signals` to match its AUDIT-CONTEXT routing row; the plugin git `sha` pin row now names Claude Code 2.1.179 as the client that verifies the pin, per GHSA-pq7j-f95f-qfcv). Prior: 2026-11-07 (owner ruling: commands 1 and 2 no longer read `.claude/mcp.json`, which Claude Code does not load; AUDIT-CONTEXT reports that file as the `mcp-json-not-loaded` stale-file note, and user-scope servers in `~/.claude.json` as not checked). Prior: 2026-11-03 (owner ruling: the rows above became `tool-*` routing signals with PROBLEM / REVIEW / INVENTORY weights, command 10 narrowed and re-tested, command 14 fixture-tested, row 16 dropped as a signal; `applies-to-signals` extended to match). Prior same-day: 2026-11-03 (new doc; evidence log in research/ai-tool-vetting-sources-2026-11-03.md).*

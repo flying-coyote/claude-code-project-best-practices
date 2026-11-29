@@ -1,7 +1,7 @@
 ---
 evidence-tier: A
 convergence: emerging
-applies-to-signals: [harness-hooks, commit-security-paths, model-version-opus-5, model-version-sonnet-5, model-version-4-8, harness-loop-config, harness-scheduled-agent, ci-scheduled-agent, second-runtime-present, tool-repo-self-approval, tool-project-env-redirect, tool-hook-network, tool-hook-fail-open]
+applies-to-signals: [harness-hooks, commit-security-paths, model-version-opus-5, model-version-sonnet-5, model-version-4-8, harness-loop-config, harness-scheduled-agent, ci-scheduled-agent, second-runtime-present, tool-repo-self-approval, tool-project-env-redirect, tool-hook-network, tool-hook-fail-open, tool-guardrails-local-only]
 last-verified: 2026-08-29
 revalidate-by: 2026-11-30
 status: PRODUCTION
@@ -143,7 +143,7 @@ The defensible response leans on the concrete, auditable controls the primitives
 
 | Risk | Control (Tier A — Claude Code docs) |
 |---|---|
-| Forgotten recurring loop runs for a week | `/loop` recurring tasks auto-expire 7 days after creation |
+| Forgotten recurring loop runs for up to 30 days while its session stays open | `/loop` recurring tasks auto-expire 30 days after creation from v2.1.330; tasks created on earlier versions keep the old limit |
 | Scheduler running at all | `CLAUDE_CODE_DISABLE_CRON=1` disables `/loop`, the cron tools, and scheduled tasks |
 | Cloud Routine acts with no approval | Cloud Routines (now cloud scheduled tasks) start in **auto mode**, where a classifier rather than a person approves actions (this row said "no permission prompts" until 2026-11-04) — scope them deliberately and confirm with the operator; they may leave no on-disk footprint to audit |
 | Desktop task touches uncommitted work | Runs against the working dir *including uncommitted changes* unless worktree isolation is on |
@@ -153,7 +153,7 @@ See [Scheduled & Looping Primitives](scheduled-and-looping-primitives.md) for th
 
 ### Foreign-Orchestrator Trust Boundary (added 2026-08-19)
 
-Claude Code now also runs as the inner agent under a non-Anthropic outer loop: DeepSeek Harness v0.1 ships an opt-in `subagent-claude-code` provider that drives the host's `claude` install through the official Agent SDK's `query()`, one-shot and headless, with no `canUseTool` callback and AskUserQuestion disabled (Tier A, packages/subagent/subagent-claude-code/README.md in [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)). Because the provider omits `settingSources`, the SDK loads user, project, and local settings plus CLAUDE.md relative to cwd exactly as the CLI would (Tier A, [Agent SDK docs](https://code.claude.com/docs/en/agent-sdk/claude-code-features), verified 2026-08-19), so the project's own `settings.json` allowlist and CLAUDE.md are the only permission surface in that spawn path, which converts allowlist hygiene from an interactive-comfort concern into an exposure question, because an over-broad allowlist is remotely drivable capacity for any outer harness that shells into the project with nobody at the prompt. PreToolUse hooks and the `hard_deny` denylist do still load (project `.claude/` resolves from cwd only, with no parent-directory fallback), so the hard-deny backstop above and the credential-boundary hook below keep working in this topology. This is the same class of blind spot as the cloud-Routines row in the table above — an autonomous outer loop acting with no permission prompts — and the same deliberate scoping discipline applies before any foreign orchestrator is pointed at a repo.
+Claude Code now also runs as the inner agent under a non-Anthropic outer loop: DeepSeek Harness v0.1 ships an opt-in `subagent-claude-code` provider that drives the host's `claude` install through the official Agent SDK's `query()`, one-shot and headless, with no `canUseTool` callback and AskUserQuestion disabled (Tier A, packages/subagent/subagent-claude-code/README.md in [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)). Because the provider omits `settingSources`, the SDK loads user, project, and local settings plus CLAUDE.md relative to cwd exactly as the CLI would (Tier A, [Agent SDK docs](https://code.claude.com/docs/en/agent-sdk/claude-code-features), verified 2026-08-19), so the project's own `settings.json` allowlist and CLAUDE.md are the only permission surface in that spawn path, which converts allowlist hygiene from an interactive-comfort concern into an exposure question, because an over-broad allowlist is remotely drivable capacity for any outer harness that shells into the project with nobody at the prompt. PreToolUse hooks and the `hard_deny` denylist do still load (project `.claude/` resolves from cwd only, with no parent-directory fallback), so the hard-deny backstop above and the credential-boundary hook below keep working in this topology. This is the same class of blind spot as the cloud-Routines row in the table above — an autonomous outer loop acting with nobody at the prompt — and the same deliberate scoping discipline applies before any foreign orchestrator is pointed at a repo.
 
 ### Governance and Credential Isolation at Scale
 
