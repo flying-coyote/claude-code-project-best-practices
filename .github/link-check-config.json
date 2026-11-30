@@ -11,6 +11,9 @@
     },
     {
       "pattern": "^ADR-XXX-"
+    },
+    {
+      "pattern": "^https://github\\.com/lumen-project/lumen"
     }
   ],
   "replacementPatterns": [

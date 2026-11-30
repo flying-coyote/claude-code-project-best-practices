@@ -3,6 +3,13 @@
 # Session Start Hook for claude-code-project-best-practices
 # Displays project context and git status at the start of each session
 
+# Resolve the project root from this script's own path, as post-tool-use.sh and
+# stop-doc-check.sh do. SessionStart also fires on compact, clear and resume, by
+# which time the session may have changed directory (fixed 2026-11-30;
+# scripts/test-hooks.py covers it).
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$SCRIPT_DIR/../.." || exit 0
+
 echo "📊 Claude Code Best Practices — Analytical Layer"
 echo "=========================================="
 echo ""

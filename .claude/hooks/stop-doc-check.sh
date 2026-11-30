@@ -45,10 +45,13 @@ if ! git diff --quiet 2>/dev/null || ! git diff --cached --quiet 2>/dev/null; th
     echo "⚠️  $UNCOMMITTED uncommitted change(s) - consider committing before ending"
 fi
 
-# Check for unpushed commits
-UNPUSHED=$(git log origin/master..HEAD --oneline 2>/dev/null | wc -l | tr -d ' ')
+# Check for unpushed commits against the current branch's own upstream. Until
+# 2026-11-30 this compared HEAD with origin/master on every branch, so a feature
+# branch was reported as unpushed with the advice to push to master. A branch
+# with no upstream is skipped (scripts/test-hooks.py covers both cases).
+UNPUSHED=$(git log '@{upstream}..HEAD' --oneline 2>/dev/null | wc -l | tr -d ' ')
 if [ "$UNPUSHED" -gt 0 ]; then
-    echo "⚠️  $UNPUSHED unpushed commit(s) - consider: git push origin master"
+    echo "⚠️  $UNPUSHED unpushed commit(s) - consider: git push"
 fi
 
 exit 0  # Non-blocking reminder
