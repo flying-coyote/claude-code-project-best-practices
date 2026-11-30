@@ -63,8 +63,8 @@ Curated, but not Anthropic-vetted — apply the checklist below before installin
 |--------|-------------|------|
 | awesome-claude-code-plugins | Curated list + tools | [GitHub](https://github.com/ccplugins/awesome-claude-code-plugins) |
 | Claude Code Plugins Hub | 243 plugins, Skills-compliant | [GitHub](https://github.com/jeremylongshore/claude-code-plugins-plus-skills) |
-| claude-plugins.dev | CLI manager | [Website](https://claude-plugins.dev/) |
-| claudecodemarketplace.com | AI-curated marketplace | [Website](https://claudecodemarketplace.com/) |
+| claude-plugins.dev | CLI manager (⚠️ Stale: site returns 402 DEPLOYMENT_DISABLED since about 2026-11-11) | [Archived 2026-11-05](https://web.archive.org/web/20261105112617/https://claude-plugins.dev/) |
+| claudecodemarketplace.com | AI-curated marketplace (⚠️ Stale: domain no longer resolves as of 2026-11-30; the only archived capture, 2025-10-09, shows an empty listing) | [Archived 2025-10-09](https://web.archive.org/web/20251009201823/https://claudecodemarketplace.com/) |
 | shanraisshan/claude-code-best-practice | Community workflow tips, top 4 MCP servers | [GitHub](https://github.com/shanraisshan/claude-code-best-practice) |
 
 ### Before installing

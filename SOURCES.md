@@ -1071,7 +1071,7 @@ included, labelled as an abstract.
 
 ### CAII (Cognitive Agent Infrastructure Implementation)
 - **Author**: Kristoffer Sketch (skribblez2718)
-- **URL**: https://github.com/skribblez2718/caii
+- **URL**: https://github.com/torchy55/caii (moved from `skribblez2718/caii`, which returns 404 as of 2026-11-30; the new repository's commit history is authored by `skribblez2718`)
 - **Description**: Cognitive agent framework with Johari Window methodology for ambiguity surfacing
 - **Key Concepts**:
   - **Johari Window Framework**: Four quadrants (Arena/Open, Hidden, Blind Spot, Unknown)
@@ -1326,7 +1326,7 @@ Track these for production readiness:
 
 ### Tenzir Blog: MCP vs Skills Economics
 - **Author**: Matthias Vallentin
-- **URL**: https://blog.tenzir.com (January 2026)
+- **URL**: https://tenzir.com/blog/we-did-mcp-wrong/ (January 6, 2026; the old `blog.tenzir.com` host no longer resolves)
 - **Title**: "We Did MCP Wrong"
 - **Description**: Production data comparing MCP vs Skills architectures
 - **Key Data**:
@@ -1599,7 +1599,7 @@ These tools complement Claude Code or provide alternative approaches to AI-assis
 
 | Tool | Repository | Architecture | Use Case |
 |------|------------|-------------|----------|
-| **MemPalace** | [memorylake-ai/mempalace](https://github.com/memorylake-ai/mempalace) | ChromaDB + SQLite, 19 MCP tools (43k stars) | Local-first cross-session memory via MCP |
+| **MemPalace** | [MemPalace/mempalace](https://github.com/MemPalace/mempalace) | ChromaDB + SQLite, 19 MCP tools (43k stars) | Local-first cross-session memory via MCP |
 | **Honcho** | [plastic-labs/honcho](https://github.com/plastic-labs/honcho) | FastAPI + PostgreSQL + pgvector, v3.0.6 (2.2k stars) | Multi-agent shared state, background reasoning |
 
 - **Pattern**: [Memory System Patterns](analysis/memory-system-patterns.md#external-memory-systems-april-2026)
@@ -1608,7 +1608,7 @@ These tools complement Claude Code or provide alternative approaches to AI-assis
 
 | Development | Source | Key Impact |
 |-------------|--------|------------|
-| **Gemma 4 26B MoE** | [Google DeepMind](https://blog.google/technology/developers/gemma-4/) (April 2, 2026) | 3.8B active params, 256K context, native function calling. 86.4% tau2-bench (agentic tool use). Available via `ollama run gemma4:26b` |
+| **Gemma 4 26B MoE** | [Google DeepMind](https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/) (April 2, 2026) | 3.8B active params, 256K context, native function calling. 86.4% tau2-bench (agentic tool use). Available via `ollama run gemma4:26b` |
 | **Ollama v0.19 MLX** | [Ollama Release Notes](https://github.com/ollama/ollama/releases) (March 27, 2026) | Native Apple MLX backend on Apple Silicon. Narrows the gap between direct MLX and Ollama for local inference |
 
 - **Pattern**: [Local+Cloud LLM Orchestration](archive/local-cloud-llm-orchestration.md#model-alternatives-gemma-4-26b-moe-april-2026) (evicted to archive/ with tombstone, 2026-07-10), Tool Ecosystem (analysis/tool-ecosystem.md retired 2026-07-10; no successor doc)
@@ -1645,7 +1645,7 @@ These tools complement Claude Code or provide alternative approaches to AI-assis
 
 | Tool | Repository | Purpose |
 |------|------------|---------|
-| **claude-doctor** (community, superseded) | [aidenybai/claude-doctor](https://github.com/aidenybai/claude-doctor) | Session transcript analysis via AFINN-165 sentiment + heuristic pattern detection |
+| **claude-doctor** (community, superseded) | [millionco/claude-doctor](https://github.com/millionco/claude-doctor) | Session transcript analysis via AFINN-165 sentiment + heuristic pattern detection |
 
 - **Author**: Aiden Bai
 - **Version**: v0.0.3 (April 2026)
@@ -2309,9 +2309,9 @@ These patterns have been validated across 12+ production projects:
 - **Boundary / caveat**: **one practitioner, one project, contributor-reported, not independently reproduced.** The vault is not in this repository and the 12-file figure could not be re-derived here. Recorded at the same tier as the other single-practitioner production evidence in this file (cf. the project1 OKF case study). The *reproducible* half of the evidence is this repository's own measurement — see Internal Methodology below.
 - **Evidence Tier**: B — expert-practitioner production observation, single project, uncorroborated
 
-### flying-coyote/second-brain
-- **Author**: Jeremy (flying-coyote)
-- **Repository**: https://github.com/flying-coyote/second-brain
+### Maintainer's research knowledge-base repository (private)
+- **Author**: the repository maintainer (flying-coyote)
+- **Repository**: private, not publicly reachable (the former public URL returns 404 as of 2026-11-30)
 - **Description**: Production cybersecurity research knowledge management system with advanced Claude Code infrastructure
 - **Key Contributions to This Repo**:
   - **Progressive Disclosure Pattern**: 73% average token reduction across 4 production skills
@@ -2320,7 +2320,7 @@ These patterns have been validated across 12+ production projects:
     - git-workflow-helper: 587 lines → 2,216 lines (6 files, 5 workflows)
     - academic-citation-manager: 534 lines → 1,503 lines (5 files, 4 workflows)
     - Benefit: Conditional workflow loading (only load relevant operation)
-  - **Dual Evidence Tier System**: Tier 1-5 (research evidence) + Tier A-D (source quality). The 1-5 research-evidence axis is **RETIRED** (owner ruling 2026-07-12 — it was never ratified, and A-D remains the only tier system in use); the line stays as a record of what second-brain originally contributed
+  - **Dual Evidence Tier System**: Tier 1-5 (research evidence) + Tier A-D (source quality). The 1-5 research-evidence axis is **RETIRED** (owner ruling 2026-07-12 — it was never ratified, and A-D remains the only tier system in use); the line stays as a record of what that repository originally contributed
   - **MITRE ATLAS Security Mapping**: Adversarial ML technique mapping for skills security
   - **Confidence Scoring Methodology**: HIGH/MEDIUM/LOW assessment framework
   - **ADR Framework for Research**: Architecture Decision Records adapted for hypothesis-driven work
@@ -2655,7 +2655,7 @@ Added 2026-06-15; **re-verified and re-attributed 2026-06-21**. This is the seco
 
 ### Jon Wiggins — "Loop engineering isn't new. Don't reinvent the wheel." + Errorta (2026-07)
 
-- **Source**: Medium post (Jon Wiggins, ~2026-07; supplied by the maintainer 2026-07-10) + [errorta.app](https://errorta.app/) (fetched 2026-07-10); GitHub `wiggins-j/errorta_app` + `wiggins-j/aiar` (AIAR: Apache-2.0 local-RAG framework underneath).
+- **Source**: Medium post (Jon Wiggins, ~2026-07; supplied by the maintainer 2026-07-10) + `errorta.app` (fetched 2026-07-10; ⚠️ Stale: the domain no longer resolves as of 2026-11-30 and no Internet Archive snapshot exists; the project repository is [wiggins-j/errorta_app](https://github.com/wiggins-j/errorta_app)); GitHub `wiggins-j/errorta_app` + `wiggins-j/aiar` (AIAR: Apache-2.0 local-RAG framework underneath).
 - **Role**: A further practitioner voice on the term after the Cherny/Steinberger/Osmani wave, framing loop engineering as "the software development lifecycle with different (artificial) staffing" — spec/plan/dev/test/review as a chain of error-correcting checkpoints. Three mechanical rules, two of which map to patterns already anchored in this section: (1) fresh context window per role ("a reviewer that never heard your justification reviews like an outsider") = the sub-agent maker/checker split; (2) **cross-model-family review** ("shared weights share failure modes… have GPT or Gemini review what Claude wrote") — the one dimension this corpus does not yet carry as a named practice, and the article's genuine delta; (3) deterministic verification + fail-closed + adversarial reviewer prompts ("a checkpoint that always says yes is worse than no checkpoint"; "never let a model grade its own homework").
 - **Errorta itself**: alpha desktop app, macOS-only (Windows announced), open-source; PM-agent task decomposition, model routing to "the cheapest capable model you allow," governance gates, nothing-touches-your-tree-until-review. The author's own product, so the article is partly promotion for it — read the rules, not the pitch.
 - **Evidence Tier**: C (single practitioner promoting his own alpha tool; bias flagged). The rules restate practices already Tier A/B-anchored elsewhere in this section; the cross-family-review rule is argument-from-architecture, not measured.
@@ -2755,6 +2755,7 @@ This sources document is updated when:
 
 | Date | Action | Result |
 |------|--------|--------|
+| 2026-11-30 | Broken-link repair from standing issue #1004 (delta repair, not a curation sweep) | **Repointed** (each new URL checked for a 200 with curl): MemPalace `memorylake-ai/mempalace` → `MemPalace/mempalace`; claude-doctor `aidenybai/claude-doctor` → `millionco/claude-doctor`; Gemma 4 launch post → `blog.google/innovation-and-ai/technology/developers-tools/gemma-4/`; Tenzir "We did MCP wrong" `blog.tenzir.com` → `tenzir.com/blog/we-did-mcp-wrong/` (dated January 6, 2026 on the page); CAII `skribblez2718/caii` → `torchy55/caii` in this file, SOURCES-QUICK-REFERENCE.md and `analysis/orchestration-comparison.md` (the new repository's commit history is authored by the same account). **Marked ⚠️ Stale**: `errorta.app` (domain gone, no snapshot; the project repository is linked instead), the Nate B. Jones LinkedIn post in SOURCES-QUICK-REFERENCE.md (404, no snapshot; tier left unchanged pending a live copy), and in `analysis/plugins-and-extensions.md` claude-plugins.dev (402, archived 2026-11-05) and claudecodemarketplace.com (domain gone, archived 2025-10-09). One portfolio entry pointed at a repository that is now private; its URL is replaced with a note and its heading with a generic label. **Left alone**: Hacker News 419 and VentureBeat 429 responses (bot refusals; both load with a browser user agent), the `archive/*` ENOENT lines (the external job deletes `archive/` before checking, and the internal checker reports 0 dangling), and the `lumen-project/lumen` fixture URL inside frozen experiment artifacts, which an ignore pattern in `.github/link-check-config.json` now skips. "Last curated" left unchanged. |
 | 2026-11-05 | NLH (arXiv:2603.25723) re-argued on v2 (owner-approved; no new sources) | Entry rewritten to lead with v2 Table 5 (verifier +0.2 SWE / +8.4 OSWorld) with the v1 ablation and the withdrawn NLH-vs-code table kept as a struck, dated prior; `harness-engineering.md` practical implication #3 now reads verifier value as mixed and baseline-dependent. Quick-reference #25 synced. |
 | 2026-11-03 | Owner rulings: lane changes + `tool-*` signals (no new sources) | **Retirements**: `mcp-vs-skills-economics.md` RETIRED and moved to `archive/` (replacement first-party `/usage`, already registered; Pattern back-links in this file repointed to the archived path, the CLI+Skill entry to `mcp-patterns.md`). `model-migration-anti-patterns.md` `RETIRING` toward `/doctor prompt-audit` (registered in the v2.1.283 changelog entry above; boundary: covers the find-and-fix audit of instruction files, not the cross-version matrix or probe rows). **Follow lane**: `claude-md-progressive-disclosure.md` follows the first-party memory docs (code.claude.com/docs/en/memory, Tier A; boundary: the prescription and the 200-line target, not measured sizing data). **Kept**: `plugins-and-extensions.md` as the entry point to `ai-tool-vetting.md`. **Signals**: eleven weighted `tool-*` keys adopted in AUDIT-CONTEXT.md. |
 | 2026-11-03 | New analysis doc: AI tool vetting (delta addition, not a curation sweep) | **Additions**: `analysis/ai-tool-vetting.md` (`EMERGING`, Mixed, `single-source`) with evidence log `research/ai-tool-vetting-sources-2026-11-03.md`. **Registered**: two new sections, Agent-Tool Vetting Primaries (16 Tier A entries: Claude Code plugin security / org / marketplace reference / managed MCP / permissions trust table and related pages, MCP spec 2026-07-28 security + authorization + tools, MCP Registry, OWASP Agentic Top 10 (title/date only), CoSAI MCP white paper (press release only), NIST AI 600-1 GV-6.1, NIST CAISI RFI, SLSA v1.2 / Scorecard / npm provenance, AWS-2025-015, Nx GHSA, Claude for Chrome) and Agent-Tool Vetting Research and Incidents (8 Tier B + 1 Tier C). **Re-checked**: OWASP MCP Top 10 still beta; third-party MCP guide still v1.0. **Routing**: `analysis/ai-tool-vetting.md` added to the `harness-hooks`, `harness-skills`, `harness-custom-agents` and `harness-mcp` rows (no new signal keys; ten proposed `tool-*` keys left for an owner ruling, see PLAN.md). Unverified items appended below. |

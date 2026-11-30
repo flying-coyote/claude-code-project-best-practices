@@ -118,7 +118,7 @@ Key artifacts: `STATE.md` (position, decisions, blockers), `.planning/` (researc
 
 ### CAII: Cognitive Function Architecture
 
-**Source**: skribblez2718/caii (Tier B)
+**Source**: torchy55/caii, formerly skribblez2718/caii (Tier B)
 
 CAII's unique insight: organize agents by *how they think*, not *what they work on*. Seven fixed cognitive agents handle any domain:
 
@@ -201,7 +201,7 @@ What matters for this comparison is who governs that spawn: because the provider
 
 ### Cross-Model-Family Review (Errorta / Jon Wiggins)
 
-**Source**: Jon Wiggins, Medium (~2026-07; reviewed 2026-07-10) + [errorta.app](https://errorta.app/) — Tier C, author-promotes-own-tool bias flagged; Errorta itself is a macOS-only alpha, not adoptable on this fleet (full entry: [SOURCES.md](../SOURCES.md)).
+**Source**: Jon Wiggins, Medium (~2026-07; reviewed 2026-07-10) + errorta.app (⚠️ Stale: domain no longer resolves as of 2026-11-30; project repository [wiggins-j/errorta_app](https://github.com/wiggins-j/errorta_app)) — Tier C, author-promotes-own-tool bias flagged; Errorta itself is a macOS-only alpha, not adoptable on this fleet (full entry: [SOURCES.md](../SOURCES.md)).
 
 Wiggins' loop-engineering harness restates several practices already anchored elsewhere in this comparison — fresh context per role, deterministic verification, fail-closed checkpoints — but it adds one dimension the corpus didn't carry as a named practice: **cross-model-family review** — "shared weights share failure modes," so the reviewing checkpoint should run a different model family than the drafting one, on the reasoning that a reviewer built on the same weights as the writer inherits the writer's blind spots along with its competence. This fleet already practices it in both directions: Gemini Deep Research drafts are verified by Claude locally, and a 2026-06 D-audit found roughly 60% of a Gemini-drafted analysis's claims failed verification against primary sources — a cross-family check catching same-family blind spots, running the opposite direction from Wiggins' own example (Gemini drafts checked by Claude, not the reverse). The addition here is the name, not the mechanism: the practice was already running and already verified before the article gave it a label.
 
@@ -427,7 +427,7 @@ Two data points survive from the now-superseded native-mechanism sections for sc
 **Tier B (Validated)**:
 - Li, Li, Jiang and Lou, ["When Sub-Agents Work in Parallel: The Promises and Pitfalls of Dynamic Concurrency in Long-Horizon Coding Tasks"](https://arxiv.org/abs/2610.10263), arXiv:2610.10263v1 (preprint, one study; Tables 1, 3 and 4, Section 6.2 and the implications-for-practitioners paragraph read 2026-11-29): controlled concurrency on/off comparison across three agents
 - [glittercowboy/get-shit-done](https://github.com/glittercowboy/get-shit-done) — GSD orchestration. STATE.md for cross-session memory, fresh context per executor, .planning/ directory structure. README advises "overkill for simple tasks."
-- [skribblez2718/caii](https://github.com/skribblez2718/caii) — CAII cognitive agents
+- [torchy55/caii](https://github.com/torchy55/caii) — CAII cognitive agents (moved from `skribblez2718/caii`, same commit author; old URL 404 as of 2026-11-30)
 - Google TTD-DR Paper — Self-Evolution Algorithm
 - Dexter Horthy / HumanLayer: CRISPY methodology, design doc pattern, vertical planning, "don't use prompts for control flow" principle (Authority 4/5; conference talk March 2026, validated across "thousands of engineers"). Upstream frozen — 12-factor-agents no activity since 2025-09, ACE since 2025-12; treat as historical reference (verified 2026-07-16).
 - [ruvnet/claude-flow](https://github.com/ruvnet/claude-flow) — 60+ specialized agents, vector memory, swarm topologies, ReasoningBank. Enterprise-focused docs only; no production validation data referenced.

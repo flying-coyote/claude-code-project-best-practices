@@ -67,7 +67,7 @@ convergence: single-source
 **Referenced in**: [mcp-patterns.md](analysis/mcp-patterns.md), [safety-and-sandboxing.md](analysis/safety-and-sandboxing.md), [ai-tool-vetting.md](analysis/ai-tool-vetting.md) (status re-checked 2026-11-03: still Phase 3 beta)
 
 ### 9. Nate B. Jones (Agent Principles) — Authority: 3 (Practitioner)
-**Source**: [Production AI Engineering Best Practices](https://www.linkedin.com/posts/nathaniel-b-jones-phd_my-6-principles-for-production-ai-engineering-activity-7279554697086738432-UYvG)
+**Source**: Production AI Engineering Best Practices, LinkedIn post (⚠️ Stale: the post URL `linkedin.com/posts/nathaniel-b-jones-phd_my-6-principles-for-production-ai-engineering-activity-7279554697086738432-UYvG` returns 404 as of 2026-11-30 and has no Internet Archive snapshot; the evidence rests on the earlier read until a live copy is found)
 **Date**: Late 2025 | **Foundational**: No | **Effective Weight**: 0.46 (0.65 x 0.7)
 **Key Principles**: 6 principles for production reliability, lifecycle-aware context model
 **Referenced in**: [memory-system-patterns.md](analysis/memory-system-patterns.md)
@@ -104,7 +104,7 @@ convergence: single-source
 **Referenced in**: [orchestration-comparison.md](analysis/orchestration-comparison.md)
 
 ### 15. CAII (Cognitive Agent Infrastructure) — Authority: 3 (Practitioner)
-**Source**: https://github.com/skribblez2718/caii (Kristoffer Sketch)
+**Source**: https://github.com/torchy55/caii (Kristoffer Sketch; moved from `skribblez2718/caii`, which returns 404 as of 2026-11-30; the new repository's commit history is authored by `skribblez2718`)
 **Date**: 2025 | **Foundational**: No | **Effective Weight**: 0.46 (0.65 x 0.7)
 **Key Pattern**: 7 fixed cognitive agents vs domain-specific proliferation, Johari Window for ambiguity
 **Referenced in**: [orchestration-comparison.md](analysis/orchestration-comparison.md)

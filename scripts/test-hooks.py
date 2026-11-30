@@ -12,10 +12,13 @@ control") asks of any hook:
 - real payload shape and whole input: the payload is pretty-printed over several
   lines with no trailing newline, and the hook must still finish (a hook that
   reads one line, or waits on stdin, fails here by timing out);
-- where it runs from: post-tool-use.sh and stop-doc-check.sh resolve the project
-  root from their own path, so they are also run from an unrelated directory.
-  session-start.sh reads the current directory, so it is run from the project
-  root only, which is where Claude Code starts a session.
+- where it runs from: all three resolve the project root from their own path, so
+  each is also run from an unrelated directory. session-start.sh read the current
+  directory until 2026-11-30, which broke when SessionStart fired on compact,
+  clear or resume after the session had changed directory;
+- stop-doc-check.sh counts unpushed commits against the current branch's own
+  upstream, never origin/master (fixed 2026-11-30; a pushed feature branch was
+  reported as unpushed with the advice to push to master).
 
 The throwaway repository carries a stub automation/generate_index.py, so the
 real INDEX.md is never touched.
@@ -84,6 +87,15 @@ def main():
         check("session-start prints the branch", "Branch: master" in out)
         check("session-start counts analysis docs", "Content: 1 analysis documents" in out)
 
+        # session-start.sh also fires mid-session (source "compact", "clear" or
+        # "resume"), by which time the session may have changed directory. Added
+        # 2026-11-30: before the fix it read whatever directory it was started
+        # from and reported "Not in a git repository" here.
+        code, out = run("session-start.sh", root, payload("SessionStart", source="compact"), elsewhere)
+        check("session-start exits 0 from another directory", code == 0)
+        check("session-start counts analysis docs from another directory",
+              "Content: 1 analysis documents" in out)
+
         # post-tool-use.sh: first run regenerates, second run is a no-op
         pt = payload("PostToolUse", tool_name="Write",
                      tool_input={"file_path": str(root / "analysis" / "b.md"), "content": "x\ny"})
@@ -101,6 +113,33 @@ def main():
             check(f"stop-doc-check exits 0 from the {label}", code == 0)
             check(f"stop-doc-check reports the uncommitted change from the {label}",
                   "uncommitted change" in out)
+
+        # stop-doc-check.sh, unpushed commits on a feature branch. Added
+        # 2026-11-30: the hook compared HEAD with origin/master whatever branch was
+        # checked out, so a feature branch already pushed to its own upstream was
+        # reported as unpushed, with the advice "git push origin master".
+        git(root, "checkout", "-q", "--", ".")
+        with tempfile.TemporaryDirectory() as remote:
+            git(Path(remote), "init", "-q", "--bare")
+            git(root, "remote", "add", "origin", remote)
+            git(root, "push", "-q", "origin", "master")
+            git(root, "checkout", "-q", "-b", "feature")
+            (root / "analysis" / "c.md").write_text("# C\n")
+            git(root, "add", "-A")
+            git(root, "commit", "-q", "-m", "feature work")
+            git(root, "push", "-q", "-u", "origin", "feature")
+            code, out = run("stop-doc-check.sh", root, payload("Stop", stop_hook_active=False), root)
+            check("stop-doc-check exits 0 on a pushed feature branch", code == 0)
+            check("stop-doc-check is silent about a feature branch its upstream already has",
+                  "unpushed" not in out)
+            (root / "analysis" / "d.md").write_text("# D\n")
+            git(root, "add", "-A")
+            git(root, "commit", "-q", "-m", "more feature work")
+            code, out = run("stop-doc-check.sh", root, payload("Stop", stop_hook_active=False), root)
+            check("stop-doc-check counts commits ahead of the branch's own upstream",
+                  "1 unpushed commit" in out)
+            check("stop-doc-check never advises pushing a feature branch to master",
+                  "origin master" not in out)
 
     if failures:
         for f in failures:
