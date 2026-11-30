@@ -393,7 +393,7 @@ never counts them as expired. Two rules keep this honest: **frozen is a verdict,
 default** — reach for it only when you can name what makes the measurement unrepeatable,
 never to silence a claim you simply do not want to re-check; and a frozen claim is still
 a **dated snapshot**, so it must be cited with its date and its sample, never in the
-present tense. Two cases count as unrepeatable in that sense (added 2026-11-29, from the
+present tense. Two cases count as unrepeatable in that sense (added 2026-11-29 and ratified by the maintainer the same day, from the
 expired-claim disposition of that date): a read of a pinned version or a published
 paper's fixed figure, because the thing read cannot change and the current version is a
 separate claim; and a figure with no located primary, because there is nothing to re-read

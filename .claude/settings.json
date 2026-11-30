@@ -5,16 +5,17 @@
       "Bash(git diff*)",
       "Bash(git log*)",
       "Bash(git branch*)",
+      "Bash(gh pr view*)",
+      "Bash(gh pr list*)",
+      "Bash(python3 automation/*)",
+      "Bash(npm run lint*)"
+    ],
+    "ask": [
       "Bash(git add*)",
       "Bash(git commit*)",
       "Bash(git stash*)",
-      "Bash(gh pr view*)",
-      "Bash(gh pr list*)",
       "Bash(gh pr create*)",
-      "Bash(gh issue comment*)",
-      "Bash(python3 automation/*)",
-      "Bash(npm run lint*)",
-      "Bash(curl*)"
+      "Bash(gh issue comment*)"
     ],
     "deny": [
       "Bash(git push --force:*)",
@@ -37,7 +38,8 @@
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/credential-scan.sh\"",
-            "timeout": 10
+            "timeout": 10,
+            "onFailure": "block"
           }
         ]
       }
@@ -48,7 +50,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/session-start.sh"
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-start.sh\""
           }
         ]
       }
@@ -59,7 +61,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/post-tool-use.sh"
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/post-tool-use.sh\""
           }
         ]
       }
@@ -70,7 +72,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/hooks/stop-doc-check.sh"
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/stop-doc-check.sh\""
           }
         ]
       }

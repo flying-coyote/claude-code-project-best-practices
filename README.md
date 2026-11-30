@@ -160,14 +160,14 @@ The prompt above is kept identical to the one in ONE-LINE-PROMPT.md (synced 2026
 
 ## Key Findings (Selected)
 
-- **CLAUDE.md is followed ~80% of the time** — use hooks for 100% enforcement (Boris Cherny, March 2026).
+- **CLAUDE.md is followed ~80% of the time** — use hooks for 100% enforcement (Boris Cherny, March 2026). Measured on Opus 4.x-era models; not re-measured on the 5.5 family or Fable 5.2 (see Behavioral Insights, Gaps).
 - **60% context fill is an intervention trigger, not a measured degradation onset** — reclassified 2026-05-30; independent benchmarks put the onset earlier and model-specific ([Behavioral Insights](analysis/behavioral-insights.md)).
 - **Opus 4.7 interprets prompts literally, and the posture persists through Opus 5** — 4.6-tuned prompts with vague descriptors, edge-case gestures, or unanchored triggers may silently no-op ([Anthropic migration guide](https://platform.claude.com/docs/en/about-claude/models/migration-guide), April 2026). Opus 5 (July 2026) then *reverses* two 4.x-era remediations: it delegates to subagents readily (cap it explicitly) and self-verifies without instruction (delete carried-over verification scaffolding).
 - **Skills were 50% cheaper than equivalent MCP in Tenzir's pre-tool-search A/B** (January 2026, historical) — the live per-category cost signal is first-party `/usage` now; the durable point is the controlled same-workflow comparison an observational monitor can't produce.
 - **Users accept 93% of manual permission prompts** (the approval-fatigue argument for auto mode); the classifier's own figures are 0.4% FPR after stage 2 and a 17% FNR on real overeager actions (Anthropic, March 2026).
 - **Custom subagents can "gatekeep context"** — prefer native delegation unless truly specialized (Boris Cherny).
 - **Agent-driven repos achieve 95–100% co-authoring** with full harness infrastructure (7-repo portfolio).
-- **PreToolUse hooks enforce ~100% vs ~80% for CLAUDE.md alone** — hooks are the security boundary, not instructions.
+- **PreToolUse hooks enforce ~100% vs ~80% for CLAUDE.md alone**: a hook enforces where it runs, which an instruction does not, but a local settings file can switch it off and a Projects cloud thread does not run it, so the boundary is the sandbox, managed settings and required CI checks (see safety-and-sandboxing.md, "Where each control is present").
 - **Federated query saves 86–99% vs centralized** — lakehouse-demo: 0.19s vs 27.52s for equivalent queries.
 - **CLAUDE.md follows 3-tier progressive disclosure** — 42–57 lines (minimal) → 99–112 (resource map) → 166–209 (rules + security) across 6 repos.
 - **"Loop engineering" is the orchestration face of harness engineering, not a new paradigm** — Boris Cherny's "I write loops" (WorkOS, June 2026) productized as `/loop`/`/goal`/Routines; per the 2026-07-12 re-attribution (SOURCES.md), Osmani named the five-component anatomy and presents the framing as his own, quoting Steinberger for one line — do not credit a single coiner. Delegation is still narrow — developers fully delegate only 0–20% of tasks (Anthropic 2026 Agentic Coding Trends Report).
@@ -219,4 +219,4 @@ Contributions welcome, especially: evidence-based analysis of new claims, quanti
 
 ## License
 
-MIT License — use freely, attribution appreciated.
+MIT License (see [LICENSE](LICENSE)) — use freely, attribution appreciated.
