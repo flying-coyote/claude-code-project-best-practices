@@ -78,7 +78,7 @@ The ecosystem now has seven distinguishable lanes, and this project deliberately
 > The prompt below is the **latest** variant: it reads the default branch. A **pinned**
 > variant that reads one reviewed commit is described in
 > [`ONE-LINE-PROMPT.md`](ONE-LINE-PROMPT.md#the-prompt) and listed in
-> [`RELEASES.md`](RELEASES.md) once the first release is cut.
+> [`RELEASES.md`](RELEASES.md); the current release is 2026.11, content commit `40a20a8e0764`.
 
 Copy-paste this into Claude Code in **any project**. It collects signals, fetches the [routing map](AUDIT-CONTEXT.md), and conditionally fetches 4–8 of the 24 routable analysis docs based on what it observes. One prompt; 9–13 network fetches (the map, ONE-LINE-PROMPT.md for the output format, three Always Fetch docs, 4–8 routed docs); 1–5 minutes typical round-trip.
 
