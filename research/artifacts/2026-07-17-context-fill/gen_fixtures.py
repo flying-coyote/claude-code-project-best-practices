@@ -14,7 +14,7 @@ import random
 import re
 from pathlib import Path
 
-REPO = Path("/home/jerem/claude-code-project-best-practices")
+REPO = Path("~/claude-code-project-best-practices")
 OUT = Path("/tmp/claude-1000/-home-jerem-claude-code-project-best-practices/0ae1ac5a-4390-4786-8ee1-c5025f5a0325/scratchpad/fixtures")
 OUT.mkdir(parents=True, exist_ok=True)
 

@@ -19,7 +19,7 @@
 | File | Trigger | What it does |
 |---|---|---|
 | [`claude-code.yml`](claude-code.yml) | PR / issue comment | Claude Code review and `@claude` responses |
-| [`link-checker.yml`](link-checker.yml) | daily cron, PR touching `**.md`, manual | Internal + external link validation, markdown lint, Tier-A source reachability |
+| [`link-checker.yml`](link-checker.yml) | daily cron, every PR (each job's `scope` step skips the work when no Markdown, workflow or script changed), manual | Internal + external link validation, markdown lint, Tier-A source reachability |
 | [`close-superseded-auto-issues.yml`](close-superseded-auto-issues.yml) | manual only | One-shot backlog drain for auto-filed, untriaged issues |
 
 Nothing else. If you are looking for source monitoring, it was deliberately
@@ -44,12 +44,26 @@ repository's to fix.
 >
 > `check-links` is deliberately not required: it is the ~7-minute external scan
 > whose failing step carries `continue-on-error: true`, so on a PR it cannot go
-> red, and requiring it would add merge latency and no gating. One gap remains.
-> Both required jobs sit behind this workflow's `pull_request: paths:` filter,
+> red, and requiring it would add merge latency and no gating. Until 2026-11-29
+> both required jobs sat behind this workflow's `pull_request: paths:` filter,
 > and a required check that never reports holds a PR at *Expected*, so a PR
-> that touches no matching path waits until the filter is widened. The repo
-> asserted a merge gate for a day in 2026-08 before any existed, which is the
-> defect it documents, committed by the person documenting it.
+> that touched no matching path could not merge. The filter is gone: every job
+> now reports on every PR, and a `scope` step inside `check-internal-links` and
+> `test-instruments` reports success without running the work when the PR
+> changes no Markdown, workflow or script. The non-required jobs read the same
+> scope result and skip. The repo asserted a merge gate for a day in 2026-08
+> before any existed, which is the defect it documents, committed by the person
+> documenting it.
+>
+> **Pinned actions (2026-11-29).** Every `uses:` line in the three workflows
+> names a full commit SHA with the tag in a trailing comment, resolved through
+> the GitHub API (two of the five tags are annotated, so the SHA is the commit
+> the tag object points at, not the tag object). Every `actions/checkout` sets
+> `persist-credentials: false` except the one in `claude-review`, which holds
+> `contents: write` for `@claude` edits and is left as it was until a test run
+> shows the action still pushes without the stored token. To move a pin, resolve
+> the new tag with `gh api repos/<owner>/<repo>/git/ref/tags/<tag>` (and
+> `git/tags/<sha>` when the result is a tag object) rather than typing a SHA.
 
 | Job | Fails on error? | Notes |
 |---|---|---|

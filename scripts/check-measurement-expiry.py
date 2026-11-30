@@ -17,6 +17,13 @@ Usage:
     python scripts/check-measurement-expiry.py --changed-files a.md # fail only for a.md
     python scripts/check-measurement-expiry.py --changed-files      # report only
     python scripts/check-measurement-expiry.py --create-issue
+    python scripts/check-measurement-expiry.py --verbose             # include source fields
+
+Output safety (added 2026-11-29): by default the issue body and preview print
+claim, file, dates and days only. A claim's `source` field is written for a
+maintainer and can name local paths or private repositories, and the scheduled
+CI run prints this preview into a public Actions log, so the source column is
+printed only with --verbose, for a local run.
 """
 
 import argparse
@@ -32,8 +39,9 @@ import yaml
 class MeasurementExpiryChecker:
     """Check measurement claims for expiry dates."""
 
-    def __init__(self, patterns_dir: Path):
+    def __init__(self, patterns_dir: Path, verbose: bool = False):
         self.patterns_dir = patterns_dir
+        self.verbose = verbose
         self.expired_claims = []
         self.expiring_soon = []  # Within 30 days
         self.frozen_claims = []  # revalidate: never — deliberately unrepeatable
@@ -90,8 +98,15 @@ class MeasurementExpiryChecker:
                 self._check_claim(pattern_file, claim, today)
 
         except Exception as e:
-            print(f"   ⚠️  Error checking {pattern_file}: {e}")
-            self.errors.append({"file": str(pattern_file), "error": str(e)})
+            # A YAML error's text quotes the offending line, which may be part of a
+            # source field, so the default message names only the error type and
+            # the line (see the module docstring on output safety).
+            mark = getattr(e, "problem_mark", None)
+            where = f" at frontmatter line {mark.line + 1}" if mark is not None else ""
+            short = f"{type(e).__name__}{where}"
+            shown = str(e) if self.verbose else short
+            print(f"   ⚠️  Error checking {pattern_file}: {shown}")
+            self.errors.append({"file": str(pattern_file), "error": shown})
 
     def _extract_frontmatter(self, content: str) -> Optional[Dict]:
         """Extract YAML frontmatter from markdown file."""
@@ -175,8 +190,15 @@ class MeasurementExpiryChecker:
             })
 
 
-def generate_issue_body(results: Dict) -> str:
-    """Generate GitHub issue body for expired measurements."""
+def generate_issue_body(results: Dict, verbose: bool = False) -> str:
+    """Generate GitHub issue body for expired measurements.
+
+    The Source column appears only when verbose is True (see module docstring).
+    """
+    def src(claim):
+        return f" {claim['source']} |" if verbose else ""
+    src_head = " Source |" if verbose else ""
+    src_rule = "--------|" if verbose else ""
     body = []
     body.append("## Expired Measurement Claims\n\n")
     body.append(f"**Check Date**: {results['check_date']}\n")
@@ -187,15 +209,15 @@ def generate_issue_body(results: Dict) -> str:
 
     if expired:
         body.append(f"### ⚠️ Expired ({len(expired)} claims)\n\n")
-        body.append("| Claim | Source | Expired | Days Overdue | File |\n")
-        body.append("|-------|--------|---------|--------------|------|\n")
+        body.append(f"| Claim |{src_head} Expired | Days Overdue | File |\n")
+        body.append(f"|-------|{src_rule}---------|--------------|------|\n")
 
         for claim in expired:
             file_name = Path(claim["file"]).stem
             claim_short = claim["claim"][:50]
             if len(claim["claim"]) > 50:
                 claim_short += "..."
-            body.append(f"| {claim_short} | {claim['source']} | {claim['revalidate']} | {claim['days_expired']} | {file_name} |\n")
+            body.append(f"| {claim_short} |{src(claim)} {claim['revalidate']} | {claim['days_expired']} | {file_name} |\n")
 
         body.append("\n**Action Required**:\n")
         body.append("1. Re-run the measurement at its source (the lab run or standard the claim cites)\n")
@@ -210,15 +232,15 @@ def generate_issue_body(results: Dict) -> str:
 
     if expiring_soon:
         body.append(f"### ⏰ Expiring Soon ({len(expiring_soon)} claims)\n\n")
-        body.append("| Claim | Source | Expires | Days Remaining | File |\n")
-        body.append("|-------|--------|---------|----------------|------|\n")
+        body.append(f"| Claim |{src_head} Expires | Days Remaining | File |\n")
+        body.append(f"|-------|{src_rule}---------|----------------|------|\n")
 
         for claim in expiring_soon:
             file_name = Path(claim["file"]).stem
             claim_short = claim["claim"][:50]
             if len(claim["claim"]) > 50:
                 claim_short += "..."
-            body.append(f"| {claim_short} | {claim['source']} | {claim['revalidate']} | {claim['days_until_expiry']} | {file_name} |\n")
+            body.append(f"| {claim_short} |{src(claim)} {claim['revalidate']} | {claim['days_until_expiry']} | {file_name} |\n")
 
         body.append("\n**Upcoming Action**:\n")
         body.append("- Plan to re-validate these measurements before expiry\n")
@@ -231,14 +253,14 @@ def generate_issue_body(results: Dict) -> str:
         body.append(f"### 🧊 Frozen — cannot be re-measured ({len(frozen)} claims)\n\n")
         body.append("These carry `revalidate: never`. They are dated historical records whose\n")
         body.append("underlying measurement is not repeatable. **No action is possible or expected.**\n\n")
-        body.append("| Claim | Source | Measured | File |\n")
-        body.append("|-------|--------|----------|------|\n")
+        body.append(f"| Claim |{src_head} Measured | File |\n")
+        body.append(f"|-------|{src_rule}----------|------|\n")
         for claim in frozen:
             file_name = Path(claim["file"]).stem
             claim_short = claim["claim"][:50]
             if len(claim["claim"]) > 50:
                 claim_short += "..."
-            body.append(f"| {claim_short} | {claim['source']} | {claim['date']} | {file_name} |\n")
+            body.append(f"| {claim_short} |{src(claim)} {claim['date']} | {file_name} |\n")
         body.append("\n")
 
     if not expired and not expiring_soon:
@@ -258,6 +280,9 @@ def main():
     parser.add_argument("--changed-files", nargs="*", default=None, metavar="PATH",
                         help="Fail only for expired claims in these files (a PR's changed files). "
                              "Given with no paths, report the full count and never fail.")
+    parser.add_argument("--verbose", action="store_true",
+                        help="Include each claim's source field in the issue body and preview. "
+                             "For local runs only: source fields are not written for a public log.")
     args = parser.parse_args()
 
     # A missing directory must not read as "no expired claims"; rglob on a
@@ -268,7 +293,7 @@ def main():
         return 2
 
     # Check for expired measurements
-    checker = MeasurementExpiryChecker(Path(args.patterns_dir))
+    checker = MeasurementExpiryChecker(Path(args.patterns_dir), verbose=args.verbose)
     results = checker.check_all_patterns()
 
     # Print summary
@@ -286,7 +311,7 @@ def main():
             print(f"   - {file_name}: {claim['claim'][:60]}... ({claim['days_expired']} days overdue)")
 
     # Generate issue body
-    issue_body = generate_issue_body(results)
+    issue_body = generate_issue_body(results, verbose=args.verbose)
 
     if args.create_issue:
         # NOTE: nothing consumes this file automatically. CI runs this script

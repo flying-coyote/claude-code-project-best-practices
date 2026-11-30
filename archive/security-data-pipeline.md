@@ -4,15 +4,15 @@ version-requirements:
 version-last-verified: "2026-04-06"
 measurement-claims:
   - claim: "Zeek → OCSF transformation at 30,000 records/second with 74 OCSF-compliant fields per record"
-    source: "Direct analysis — zeek-iceberg-demo transform scripts + ARCHITECTURE.md"
+    source: "Direct analysis — lakehouse-demo transform scripts + ARCHITECTURE.md"
     date: "2026-04-06"
     revalidate: "2026-10-06"
   - claim: "75% compression ratio with Snappy-compressed Parquet (1M records = 89.6MB)"
-    source: "Direct analysis — zeek-iceberg-demo ARCHITECTURE.md"
+    source: "Direct analysis — lakehouse-demo ARCHITECTURE.md"
     date: "2026-04-06"
     revalidate: "2026-10-06"
   - claim: "3 OCSF event classes implemented: Network Activity (4001), HTTP Activity (4002), DNS Activity (4003)"
-    source: "Direct analysis — zeek-iceberg-demo transformation scripts"
+    source: "Direct analysis — lakehouse-demo transformation scripts"
     date: "2026-04-06"
     revalidate: "2026-10-06"
 status: ARCHIVED
@@ -26,7 +26,7 @@ revalidate-by: 2026-10-06
 
 > **EVICTED TO ARCHIVE (2026-07-10, Reduction Phase 5 — cross-repo boundary).** Security-data spoke content that lived in the wrong repo: the canonical Zeek→OCSF numbers live in `~/sdw-lab-benchmarks`. The `project-type-data-pipeline` routing row was dropped in the same commit. Measurement claims below are the 2026-04-06 snapshot, preserved as recorded.
 
-**Evidence Tier**: A — Direct production analysis of zeek-iceberg-demo implementation
+**Evidence Tier**: A — Direct production analysis of lakehouse-demo implementation
 
 ## Purpose
 
@@ -182,7 +182,7 @@ The key reusable components: OCSF transformer pattern, Parquet + Iceberg storage
 
 ### Tier A (Direct Production Observation)
 
-- zeek-iceberg-demo pipeline analysis (April 2026) — 3 OCSF transformers, Docker Compose 7-service stack, federation overlay, 15-query benchmark suite
+- lakehouse-demo pipeline analysis (April 2026) — 3 OCSF transformers, Docker Compose 7-service stack, federation overlay, 15-query benchmark suite
 - ARCHITECTURE.md (April 2026) — 12 ADRs including flat OCSF schema decision
 - OCSF compliance validation (April 2026) — 25 checks per event class, inline validation
 

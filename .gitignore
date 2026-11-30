@@ -12,3 +12,4 @@ measurement-expiry-issue.md
 
 # Dated config backups (2026-11-24)
 *.bak-*
+.claude/settings.local.json

@@ -168,13 +168,13 @@ Granular dated entries for each milestone above. Summary bullets in `## Complete
   - Nick Schrock (Dagster): 1,000+ PRs merged in 3 weeks with Claude Code
   - Matthias Vallentin (Tenzir): 3x development velocity claim
 - Updated SOURCES.md with Schrock and Vallentin agent-driven development entries
-- Cross-referenced from third-brain concept imports (agent-driven-development-patterns)
+- Cross-referenced from research-hub concept imports (agent-driven-development-patterns)
 - Added `analysis/agent-driven-development.md`: Agent-driven development patterns with quantified evidence from 7 production repos (infrastructure maturity model, cross-repo coordination, security boundaries, velocity data)
 - Updated cross-references in 5 existing analysis docs
 - Updated SOURCES.md with 7-repo portfolio analysis evidence (Tier A)
 - Added 9 additional analysis documents covering all 10 identified gaps:
-  - `local-cloud-llm-orchestration.md`: Hybrid MLX+Claude architecture from mndr-review-automation
-  - `mcp-client-integration.md`: MCP client patterns from InspectorClient + TmePlaybookClient
+  - `local-cloud-llm-orchestration.md`: Hybrid MLX+Claude architecture from review-pipeline
+  - `mcp-client-integration.md`: MCP client patterns from two enrichment MCP clients
   - `federated-query-architecture.md`: 15/15 benchmarks, 86-99% cost savings, TCO calculator
   - `automated-config-assessment.md`: Baseline-deviation-remediation, 3,816+ sensors, 100% detection
   - `claude-md-progressive-disclosure.md`: 3-tier CLAUDE.md evolution across 6 repos

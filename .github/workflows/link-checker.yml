@@ -5,23 +5,19 @@ on:
     # Run every day at midnight UTC
     - cron: '0 0 * * *'
   workflow_dispatch:  # Allow manual triggering
+  # No `paths:` filter (removed 2026-11-29). `check-internal-links` and
+  # `test-instruments` are required checks, and a required check behind a path
+  # filter never reports on a PR that touches no listed path, so that PR waits
+  # at Expected forever (a PR editing only `.claude/settings.json` was the
+  # case). The path test now runs INSIDE each job, in the `scope` step, which
+  # reports success without doing the work when nothing relevant changed.
+  #
+  # History of the old filter: until 2026-08-29 it was '**.md' ALONE, which
+  # meant the `test-instruments` job, added specifically to guard the scripts
+  # and workflows, never ran when any of them changed. PR #1002 edited
+  # link-checker.yml and triggered NOTHING. The scope pattern below keeps the
+  # wider list (Markdown, workflows, scripts) that fixed that.
   pull_request:
-    paths:
-      # Markdown, because that is what the link check reads.
-      - '**.md'
-      # ...and the machinery itself. Until 2026-08-29 this list was '**.md'
-      # ALONE, which meant the `test-instruments` job — added specifically to
-      # guard these files — never ran when any of them changed. PR #1002 edited
-      # link-checker.yml and triggered NOTHING; #1001 only triggered because it
-      # happened to touch PLAN.md as well. A guard that is deaf to changes in
-      # the thing it guards is the same defect one layer out again.
-      - '.github/workflows/link-checker.yml'
-      - '.github/workflows/close-superseded-auto-issues.yml'
-      - 'scripts/measure-link-reachability.py'
-      - 'scripts/test-measure-link-reachability.py'
-      - 'scripts/test-close-superseded-workflow.js'
-      - 'scripts/check-measurement-expiry.py'
-      - 'scripts/graphify_footer_inject.py'
 
 jobs:
   # Split out of `check-links` on 2026-08-29. The deterministic internal check
@@ -45,8 +41,38 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       dangling_live: ${{ steps.internal.outputs.dangling_live }}
+      run: ${{ steps.scope.outputs.run }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Path scope for pull requests (replaces the old `pull_request: paths:`
+      # filter, see the top of this file). Markdown, workflows, scripts and
+      # hooks need the check; anything else reports success without running it.
+      - name: Decide whether this PR needs the check
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+        # Fails closed: the file list is captured under `set -euo pipefail`, so a
+        # diff that errors (a bad base ref, a shallow clone) turns this step red
+        # instead of reading as "nothing relevant changed" and skipping a
+        # required check.
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" != "pull_request" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed=$(git diff --name-only "origin/$BASE"...HEAD)
+          if grep -qE '\.md$|^\.github/workflows/|^scripts/|^\.claude/hooks/' <<< "$changed"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "No Markdown, workflow, script or hook change: reporting success without running."
+          fi
 
       # FAILS OPEN NO LONGER. This step used to end the instrument call with
       # `|| true` and default a missing count to 0 -- so a renamed script, an
@@ -59,6 +85,7 @@ jobs:
       # no check, because it manufactures the evidence that nothing is wrong.
       - name: Check internal links (deterministic, actionable)
         id: internal
+        if: steps.scope.outputs.run == 'true'
         run: |
           set -euo pipefail
           python3 scripts/measure-link-reachability.py --links > /tmp/links.txt
@@ -93,7 +120,7 @@ jobs:
           echo "dangling_live=${DANGLING}" >> "$GITHUB_OUTPUT"
 
       - name: Fail the PR on a NEW broken internal link
-        if: github.event_name == 'pull_request' && steps.internal.outputs.dangling_live != '0'
+        if: github.event_name == 'pull_request' && steps.scope.outputs.run == 'true' && steps.internal.outputs.dangling_live != '0'
         run: |
           echo "::error::${{ steps.internal.outputs.dangling_live }} dangling internal link(s) in the live lane."
           echo "Run: python3 scripts/measure-link-reachability.py --links"
@@ -107,13 +134,16 @@ jobs:
     # scan is pure cost. On schedule and workflow_dispatch it runs regardless,
     # so a red internal gate still updates the standing issue; without the
     # `always()` a failed `needs` would skip this job silently there too.
-    if: always() && (github.event_name != 'pull_request' || needs.check-internal-links.result == 'success')
+    # A PR that the scope step marked as out of scope skips the scan too.
+    if: always() && (github.event_name != 'pull_request' || (needs.check-internal-links.result == 'success' && needs.check-internal-links.outputs.run == 'true'))
     permissions:
       issues: write
       contents: read
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
 
       # archive/ is the historical record (ARCHIVE.md): its links point at files this
       # repo deleted on purpose and at pages that were live when it was written, so
@@ -124,7 +154,7 @@ jobs:
 
       - name: Check links in markdown files
         id: link-check
-        uses: gaurav-nelson/github-action-markdown-link-check@v1
+        uses: gaurav-nelson/github-action-markdown-link-check@5c5dfc0ac2e225883c0e5f03a85311ec2830d368  # v1
         with:
           config-file: '.github/link-check-config.json'
           use-quiet-mode: 'no'
@@ -151,7 +181,7 @@ jobs:
       # when the corpus goes clean.
       - name: Update the standing broken-links issue
         if: always() && github.event_name == 'schedule'
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b  # v7
         with:
           script: |
             const TITLE = '🔗 Standing report: broken links in documentation';
@@ -210,12 +240,18 @@ jobs:
 
   markdown-lint:
     runs-on: ubuntu-latest
+    needs: check-internal-links
+    # Not a required check. Skipped on a PR the scope step marked out of scope,
+    # and runs whatever the internal link result was otherwise.
+    if: always() && (github.event_name != 'pull_request' || needs.check-internal-links.outputs.run == 'true')
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with:
           node-version: '20'
 
@@ -228,7 +264,7 @@ jobs:
 
       - name: Comment on PR if lint fails
         if: failure() && github.event_name == 'pull_request'
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b  # v7
         with:
           script: |
             const body = '## ⚠️ Markdown Lint Failed\n\n' +
@@ -264,19 +300,48 @@ jobs:
   #
   # UPDATE 2026-11-27 (API read): branch protection on `master` now requires
   # this job and `check-internal-links` (strict, admins not enforced), so a red
-  # run here does block a merge, for PRs that match the `paths:` filter at the
-  # top of this file. A PR that touches no listed path never runs this job and
-  # waits at Expected. Overclaiming a gate is worse than not having one, because
-  # it stops anyone from noticing the gate is missing.
+  # run here does block a merge. UPDATE 2026-11-29: the `paths:` filter that
+  # kept this job from reporting on some PRs is gone; the `scope` step below
+  # reports success without running the suites when a PR touches no Markdown,
+  # workflow or script. Overclaiming a gate is worse than not having one,
+  # because it stops anyone from noticing the gate is missing.
   test-instruments:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
         with:
           fetch-depth: 0
+          persist-credentials: false
+
+      # Path scope for pull requests (replaces the old `pull_request: paths:`
+      # filter, see the top of this file). Markdown, workflows, scripts and
+      # hooks need the check; anything else reports success without running it.
+      - name: Decide whether this PR needs the check
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.base_ref }}
+        # Fails closed: the file list is captured under `set -euo pipefail`, so a
+        # diff that errors (a bad base ref, a shallow clone) turns this step red
+        # instead of reading as "nothing relevant changed" and skipping a
+        # required check.
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" != "pull_request" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed=$(git diff --name-only "origin/$BASE"...HEAD)
+          if grep -qE '\.md$|^\.github/workflows/|^scripts/|^\.claude/hooks/' <<< "$changed"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "No Markdown, workflow, script or hook change: reporting success without running."
+          fi
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        if: steps.scope.outputs.run == 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with:
           node-version: '20'
 
@@ -284,6 +349,7 @@ jobs:
       # literal in the resolver once made this instrument return 168-171 links
       # depending on the hash seed, while the docs called it reproducible.
       - name: Test the reachability instrument
+        if: steps.scope.outputs.run == 'true'
         run: python3 scripts/test-measure-link-reachability.py
 
       # Guards the four unrecoverable invariants: never close a human issue,
@@ -296,14 +362,48 @@ jobs:
       # beside it ("16 -> 28 -> 38 -> 43") was invented outright. The suite now
       # prints its own total ("All N checks passed."), so read it from the run.
       - name: Test the backlog-drain workflow
+        if: steps.scope.outputs.run == 'true'
         run: node scripts/test-close-superseded-workflow.js
+
+      # Added 2026-11-29. The scheduled run prints the expiry script's report
+      # into a public log, so the script must not print claim source fields
+      # unless --verbose is given. The test plants a marker in three source
+      # fields and fails if a default run prints it.
+      - name: Test the expiry script's output safety
+        if: steps.scope.outputs.run == 'true'
+        run: python3 scripts/test-check-measurement-expiry.py
+
+      # Added 2026-11-29. The three non-credential hooks run against a
+      # throwaway git repo with a documented, multi-line payload; each must exit
+      # 0 and print what it exists to print, including from another directory
+      # where the hook resolves its own project root.
+      - name: Test the session, post-tool and stop hooks
+        if: steps.scope.outputs.run == 'true'
+        run: python3 scripts/test-hooks.py
+
+      # Added 2026-11-29. check-doc-revalidation.py is report-only, so this
+      # step tests the instrument, not the corpus (the corpus report is not run
+      # here, so no doc date can block a PR): it must go red on a planted
+      # overdue doc under --strict, and exit 2 on an unreadable date and on an
+      # empty scan. A check that cannot fail would pass here too, which is why
+      # the planted cases are asserted and not just run.
+      - name: Test the doc-revalidation instrument
+        if: steps.scope.outputs.run == 'true'
+        run: |
+          tmp=$(mktemp -d)
+          printf -- '---\nrevalidate-by: 2020-01-01\n---\n' > "$tmp/old.md"
+          printf -- '---\nrevalidate-by: 2099-01-01\n---\n' > "$tmp/new.md"
+          rc=0; python3 scripts/check-doc-revalidation.py --dir "$tmp" --today 2026-01-01 --strict || rc=$?; test "$rc" -eq 1
+          printf -- '---\nrevalidate-by: soon\n---\n' > "$tmp/bad.md"
+          rc=0; python3 scripts/check-doc-revalidation.py --dir "$tmp" --today 2026-01-01 || rc=$?; test "$rc" -eq 2
+          rc=0; python3 scripts/check-doc-revalidation.py --dir "$tmp/none" || rc=$?; test "$rc" -eq 2
 
       # Added 2026-08-29. Until then NOTHING ran this: `grep -rn
       # measurement-expiry .github/` returned zero, and the script's only
       # invocation anywhere was a human-run slash command
       # (.claude/commands/maintenance/weekly-review.md). The script appears in
-      # this file's `paths:` list above, which starts CI when the script
-      # changes -- it does not execute it. That mentions-vs-invocations
+      # this file's old `paths:` list, which started CI when the script
+      # changed -- it did not execute it. That mentions-vs-invocations
       # distinction is what scripts/README.md exists for.
       #
       # Deliberately a failing check rather than a cron that files issues. The
@@ -320,6 +420,7 @@ jobs:
       # push and schedule it reports the full expired count without failing; the
       # weekly review reads that line.
       - name: Check for expired measurement claims
+        if: steps.scope.outputs.run == 'true'
         env:
           EVENT: ${{ github.event_name }}
           BASE: ${{ github.base_ref }}
@@ -333,12 +434,17 @@ jobs:
 
   check-source-accessibility:
     runs-on: ubuntu-latest
+    needs: check-internal-links
+    # Not a required check. Skipped on a PR the scope step marked out of scope.
+    if: always() && (github.event_name != 'pull_request' || needs.check-internal-links.outputs.run == 'true')
     permissions:
       issues: write
       contents: read
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
 
       - name: Extract URLs from SOURCES.md
         id: extract-urls
@@ -382,7 +488,7 @@ jobs:
 
       - name: Create critical issue for Tier A failures
         if: steps.check-tier-a.outputs.has_broken_tier_a == 'true'
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b  # v7
         with:
           script: |
             const fs = require('fs');

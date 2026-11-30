@@ -75,6 +75,11 @@ The ecosystem now has seven distinguishable lanes, and this project deliberately
 
 ## Quick Start: Adaptive Routing Audit (one copy-paste)
 
+> The prompt below is the **latest** variant: it reads the default branch. A **pinned**
+> variant that reads one reviewed commit is described in
+> [`ONE-LINE-PROMPT.md`](ONE-LINE-PROMPT.md#the-prompt) and listed in
+> [`RELEASES.md`](RELEASES.md) once the first release is cut.
+
 Copy-paste this into Claude Code in **any project**. It collects signals, fetches the [routing map](AUDIT-CONTEXT.md), and conditionally fetches 4–8 of the 24 routable analysis docs based on what it observes. One prompt; 9–13 network fetches (the map, ONE-LINE-PROMPT.md for the output format, three Always Fetch docs, 4–8 routed docs); 1–5 minutes typical round-trip.
 
 ```
@@ -132,7 +137,7 @@ The prompt above is kept identical to the one in ONE-LINE-PROMPT.md (synced 2026
 | [memory-systems-archetype-a-curated-kb.md](analysis/memory-systems-archetype-a-curated-kb.md) | Archetype A — curated analytical knowledge bases (Karpathy LLM Wiki paradigm, graphify+footer, Understand-Anything alternative) |
 | [memory-systems-graphify-vs-understand-anything.md](analysis/memory-systems-graphify-vs-understand-anything.md) | A/B comparison of two LLM-driven graph-builders + ~25% EXTRACTED-edge hallucination spot-check finding |
 | [evidence-based-revalidation.md](analysis/evidence-based-revalidation.md) | Hypothesis confidence tracking, revalidation before demos |
-| [automated-config-assessment.md](analysis/automated-config-assessment.md) | Baseline-deviation-remediation pattern + Hoosier 12/12 ground-truth measurement |
+| [automated-config-assessment.md](analysis/automated-config-assessment.md) | Baseline-deviation-remediation pattern + customer 12/12 ground-truth measurement |
 | [cross-project-synchronization.md](analysis/cross-project-synchronization.md) | Cross-repo dependency cascading, 4-phase enrichment cascade |
 | [prose-corpus-discoverability.md](analysis/prose-corpus-discoverability.md) | Why "let Claude fetch what it needs" is a code assumption: link-reachability and currency-marking as measured corpus properties, with the instrument and this repo's own self-audit result (EMERGING) |
 | [ai-tool-vetting.md](analysis/ai-tool-vetting.md) | Before/after-adoption review of agent tools: reach tiers, named-owner decision, pinning, least privilege, sandbox/egress, logging, re-review triggers, removal, repo-file detection (EMERGING) |
@@ -163,7 +168,7 @@ The prompt above is kept identical to the one in ONE-LINE-PROMPT.md (synced 2026
 - **Custom subagents can "gatekeep context"** — prefer native delegation unless truly specialized (Boris Cherny).
 - **Agent-driven repos achieve 95–100% co-authoring** with full harness infrastructure (7-repo portfolio).
 - **PreToolUse hooks enforce ~100% vs ~80% for CLAUDE.md alone** — hooks are the security boundary, not instructions.
-- **Federated query saves 86–99% vs centralized** — zeek-iceberg-demo: 0.19s vs 27.52s for equivalent queries.
+- **Federated query saves 86–99% vs centralized** — lakehouse-demo: 0.19s vs 27.52s for equivalent queries.
 - **CLAUDE.md follows 3-tier progressive disclosure** — 42–57 lines (minimal) → 99–112 (resource map) → 166–209 (rules + security) across 6 repos.
 - **"Loop engineering" is the orchestration face of harness engineering, not a new paradigm** — Boris Cherny's "I write loops" (WorkOS, June 2026) productized as `/loop`/`/goal`/Routines; per the 2026-07-12 re-attribution (SOURCES.md), Osmani named the five-component anatomy and presents the framing as his own, quoting Steinberger for one line — do not credit a single coiner. Delegation is still narrow — developers fully delegate only 0–20% of tasks (Anthropic 2026 Agentic Coding Trends Report).
 

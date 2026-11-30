@@ -37,6 +37,26 @@ The findings below are ordered by leverage, not by lens. The per-lens summaries 
 
 8. **Stamp or retire the orphaned artifacts the repo otherwise tracks well.** `V2-COMPLIANCE-MATRIX.md` (root, dated 2026-03-31) is a finished v2.0-migration snapshot still linked from INDEX.md as if current, scoring repos like `security-architect-mcp` (abandoned May 2026) and `blog` (retired 2026-05-24) as GOOD — and a static cross-repo matrix is exactly the hand-built artifact the on-demand audit was designed to replace. The two `graphify_*` scripts are wired into no workflow but carry no "reference pattern, not run in CI" marker. The `tools-evolution-tracker.yml` workflow auto-commits a tracker generated from an empty scan while holding `contents: write` — either fix the generator (recommendation 1) or demote it to `issues: write` until verified. And `.github/workflows/README.md` documents 3 of 5 workflows, omitting the two that run the Python scripts and wrongly claiming "Secrets Required: None" while `anthropic-blog-rss.yml` uses `ANTHROPIC_API_KEY`. Also fix the stale `patterns/` docstrings in the three scripts, the broken `analyze-blog-post.py` model ID (`claude-opus-4.6` → a valid current ID), the `.mcp.json` entry pointing at the archived MCP server, and the missing `DEPRECATIONS.md`/`DOGFOODING-GAPS.md` the scripts reference. *Refactor targets: loop-eng-elevation docs and the workflow/script housekeeping.*
 
+### Status of the eight recommendations (added 2026-11-29)
+
+A cell says "landed" only when the commit named touches the files the recommendation
+names. "Present" means the change is in the tree and the commit has not been confirmed.
+
+| # | Recommendation | Status | Executed |
+|---|---|---|---|
+| 1 | Repoint the measurement-expiry gate to `analysis/` and make it blocking | Landed | `4875ed5`, `9988464` |
+| 2 | Signal-to-doc sync linter in CI | Open | none |
+| 3 | Harden the comment-triggered writing job | Partly landed: author-association gate yes, tool allowlist no | `5588356` |
+| 4 | Injection boundary in the audit prompt | Landed | `6c1a96b` (the prompt's data-not-instructions line, same day as this audit), `f13e126` (the current AUDIT-CONTEXT.md boundary sentence), each the commit that introduced the sentence per `git log -S` |
+| 5 | Committed example audit runs under `examples/` | Open | none |
+| 6 | Routing-fixture regression tests | Open | none |
+| 7 | One self-description, current ARCHITECTURE.md, one licence | Partly landed: ARCHITECTURE.md refreshed; `package.json` description and the licence still disagree with README | `661c59b` |
+| 8 | Stamp or retire orphaned artifacts | Landed for the compliance matrix; the two operator-run scripts are documented in `scripts/README.md` | `4875ed5`, `b0dbdf8` (adds `scripts/README.md`) |
+
+Three of eight are open and two are partly done. The default branch now has required
+checks and no required review, which leaves recommendation 3's residual risk with the
+maintainer's own account.
+
 ## Per-lens summaries
 
 ### Lens 1 — Intent and goal (Fables #1, #3, #9, #13)

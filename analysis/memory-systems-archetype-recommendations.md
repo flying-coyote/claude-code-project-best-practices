@@ -2,57 +2,41 @@
 status: EMERGING
 last-verified: "2026-08-28"
 measurement-claims:
-  - claim: "Single-curator hand-curated KBs hit the wiki+graph+contradiction-lint payoff threshold around ~500 documents"
-    source: "Working-memory-vs-relation-count math; not measured studies. Left expired 2026-11-04 for the owner: this is a ruling or napkin estimate, not a measurement, so there is nothing to re-run; decide whether it belongs in measurement-claims at all."
-    date: "2026-04-28"
-    revalidate: "2026-10-28"
   - claim: "Three of four 'check repo' tools verified MIT (Pratiyush, MehmetGoekce, Egonex-AI/Understand-Anything - formerly Lum1104); Rowboat is Apache 2.0. Unchanged on re-verification."
     source: "Direct fetch of LICENSE files via raw.githubusercontent.com + GitHub API licence field, two independent channels, 2026-08-28"
     date: "2026-08-28"
     revalidate: "2027-02-28"
     tier: A  # direct primary observation of the LICENSE files; the doc-level `evidence-tier: C` scopes the tool *recommendations*, not these licence facts
   # Split 2026-08-28: the two halves of the original single claim no longer have the same truth value.
-  - claim: "graphify 0.9.51 has zero LLM SDKs among its 29 required dependencies; anthropic/openai/tiktoken/boto3 appear only under optional provider extras"
-    source: "Direct read of Graphify-Labs/graphify pyproject.toml, version 0.9.51, 2026-08-28 (org moved from safishamsi/graphify, which no longer resolves; default branch now v8)"
+  - claim: "graphify 0.9.51, as read 2026-08-28: zero LLM SDKs among its 29 required dependencies; anthropic/openai/tiktoken/boto3 appear only under optional provider extras"
+    source: "Direct read of Graphify-Labs/graphify pyproject.toml, version 0.9.51, 2026-08-28 (org moved from safishamsi/graphify, which no longer resolves; default branch now v8). Disposed 2026-11-29: a dated read of a pinned version does not go stale, and the current version is a different claim, so this is frozen as a dated snapshot."
     date: "2026-08-28"
-    revalidate: "2026-11-28"
+    revalidate: never   # dated snapshot of the version named in the claim
     tier: A
-  - claim: "Pass 2 LLM work routes through the invoking Claude Code session ONLY on the /graphify skill path; headless `graphify extract` makes direct provider API calls via --backend with its own credentials"
-    source: "Direct read of Graphify-Labs/graphify skills/graphify/skill.md Part B (Agent-tool dispatch) + README backend chain, 2026-08-28"
+  - claim: "graphify at its default branch on 2026-08-28 (pyproject version 0.9.51): Pass 2 LLM work routes through the invoking Claude Code session ONLY on the /graphify skill path; headless `graphify extract` makes direct provider API calls via --backend with its own credentials"
+    source: "Direct read of Graphify-Labs/graphify skills/graphify/skill.md Part B (Agent-tool dispatch) + README backend chain, 2026-08-28. Disposed 2026-11-29: a dated read of a pinned version does not go stale, and the current version is a different claim, so this is frozen as a dated snapshot."
     date: "2026-08-28"
-    revalidate: "2026-11-28"
+    revalidate: never   # dated snapshot of the version named in the claim
     tier: A
   - claim: "The unaugmented stack (CLAUDE.md + auto-memory + raw file navigation) achieved 89% DEFINITIVE answers (8/9) on a baseline measurement across the genealogy trio, measured 2026-04-29"
     source: "archive/memory-systems-genealogy-baseline.md — N=9, Sonnet, self-classified, single-arm, measurer-authored queries (~±10% binomial CI). Frozen snapshot: the measured corpora are private, and the baseline memory state was intentionally mutated by Experiment #1's 20 added files."
     date: "2026-04-29"
     revalidate: never  # cannot be re-measured — corpora private, baseline state destroyed. Marked so it stops re-entering the expiry queue as an unresolvable action item.
-  - claim: "Understand-Anything (Egonex-AI, formerly Lum1104) via local Ollama as a Pass-2 substitute is untested in this repo"
-    source: "Repo search 2026-08-28: grep -ri ollama across tree, no .ua/ or .understand-anything/ dir, no research artifact, zero commits under git log -S ollama"
+  - claim: "As of 2026-08-28, Understand-Anything (Egonex-AI, formerly Lum1104) via local Ollama as a Pass-2 substitute was untested in this repo"
+    source: "Repo search 2026-08-28: grep -ri ollama across tree, no .ua/ or .understand-anything/ dir, no research artifact, zero commits under git log -S ollama. Disposed 2026-11-29: a dated statement about the repo at that date; a later test would be recorded as a new claim, so this is frozen as a dated snapshot."
     date: "2026-08-28"
-    revalidate: "2026-11-28"
-  # Merged 2026-11-07 from memory-systems-recommendation-methodology.md (fold-in, owner ruling 2026-07-16), carried intact including the entries left expired for the owner.
+    revalidate: never   # dated snapshot; a test run would be a new claim
+  # Merged 2026-11-07 from memory-systems-recommendation-methodology.md (fold-in, owner ruling 2026-07-16). The four ruling or napkin-estimate entries carried over were removed 2026-11-29 (they are not measurements); their sentences stay in the body labelled Tier D.
   - claim: "Understand-Anything v2.9.4 `/understand-knowledge` gates on `has_index and md_count >= 3` only, resolving `index.md` case-insensitively; uppercase `INDEX.md` detects, and `raw/`, `log.md` and the root schema are signals but not gate conditions"
-    source: "Direct execution of upstream `parse-knowledge-base.py` (fetched at Egonex-AI/Understand-Anything main, plugin.json version 2.9.4) against this repo, 2026-08-29: detected=true, format=karpathy, has_log=false, has_raw=false, md_count=345"
+    source: "Direct execution of upstream `parse-knowledge-base.py` (fetched at Egonex-AI/Understand-Anything main, plugin.json version 2.9.4) against this repo, 2026-08-29: detected=true, format=karpathy, has_log=false, has_raw=false, md_count=345. Disposed 2026-11-29: a run against a pinned version does not go stale, and the current version is a different claim, so this is frozen as a dated snapshot."
     date: "2026-08-29"
-    revalidate: "2026-11-29"
+    revalidate: never   # dated snapshot of v2.9.4
     tier: A
-  - claim: "Karpathy's LLM Wiki paradigm rates Tier B by author authority, not Tier C, despite April 2026 publication date"
-    source: "Author authority on par with Boris Cherny on Claude Code; user-stated criterion 2026-04-28. Left expired 2026-11-04 for the owner: this is a ruling or napkin estimate, not a measurement, so there is nothing to re-run; decide whether it belongs in measurement-claims at all."
-    date: "2026-04-28"
-    revalidate: "2026-10-28"
-  - claim: "Wiki+graph+contradiction-lint discipline starts paying back at ~500 docs for single-curator hand-curated KBs (rough working-memory math, not measured)"
-    source: "Working-memory ~50-100 docs × cross-ref density K=3-5 → ~1,500-2,500 relations beyond mental tracking at 500 docs. Left expired 2026-11-04 for the owner: this is a ruling or napkin estimate, not a measurement, so there is nothing to re-run; decide whether it belongs in measurement-claims at all."
-    date: "2026-04-28"
-    revalidate: "2026-10-28"
   - claim: "Under the `/graphify` skill path, Pass 2 LLM work runs on the invoking Claude Code session's model via its Agent tool — graphify v1 has no API-key or backend path of its own"
-    source: "Direct read of safishamsi/graphify v1 skills/graphify/skill.md Part B (Agent-tool dispatch) + graphify/extract.py + pyproject.toml (zero LLM SDK deps, zero egress symbols), 2026-08-28"
+    source: "Direct read of safishamsi/graphify v1 skills/graphify/skill.md Part B (Agent-tool dispatch) + graphify/extract.py + pyproject.toml (zero LLM SDK deps, zero egress symbols), 2026-08-28. Disposed 2026-11-29: a dated read of a pinned version does not go stale, and the current version is a different claim, so this is frozen as a dated snapshot."
     date: "2026-08-28"
-    revalidate: "2026-11-28"
+    revalidate: never   # dated snapshot of the version named in the claim
     tier: A
-  - claim: "Owner-authorized egress is the deciding constraint, not data category — public-source genealogy data with placeholder discipline can be opted-in (Wiley projects, 2026-04-29); same data without owner authorization or with un-anonymized living persons cannot"
-    source: "User's reframe 2026-04-29; saved in feedback_genealogy_data_classification memory. Left expired 2026-11-04 for the owner: this is a ruling or napkin estimate, not a measurement, so there is nothing to re-run; decide whether it belongs in measurement-claims at all."
-    date: "2026-04-29"
-    revalidate: "2026-10-29"
 evidence-tier: C
 convergence: emerging  # AI-PKM caveat (B-F1 seed): emerging WITH license risk — Obsidian Smart Connections ~786K downloads but Jan-2026 proprietary switch (DR-6 verified)
 applies-to-signals: [memory-systems, methodology, evidence-tiering, knowledge-base, second-brain, wiki, graph, md-corpus-small, md-corpus-design-target, md-corpus-large, md-corpus-very-large, vault-obsidian, vault-karpathy, project-type-docs, project-type-research, typed-memory-no-registry, code-search, monorepo, cross-project-synchronization, federation, work-tracker, temporal, session-history, transcript-mining, team-shared-memory, multi-tool-concurrency, corpus-sensitive, pii, sensitive-content, healthcare-data, legal-data, journal-third-parties]
@@ -262,7 +246,7 @@ Medical / clinical-notes corpora (HIPAA, BAA, PHI by definition); legal-correspo
 
 ### Genealogy as opt-out, not canonical example (2026-04-29 reframe)
 
-The Wiley genealogy projects (~17k / 3.3k / 396 md files) were originally framed as the canonical case. The owner has since reframed: living-person names use anonymized placeholders, the remaining content is publicly available (FamilySearch, Ancestry, WikiTree, Find a Grave), so vendor-LLM egress is acceptable for these projects at owner's choice. The genealogy `CLAUDE.md` files still contain the original "Do NOT bulk-feed these paths to vendor-LLM tools..." rule — **that rule predates the reframe and should be updated only when the owner authorizes a specific tool to run. Don't unilaterally relax it in code.**
+The maintainer's genealogy projects (~17k / 3.3k / 396 md files) were originally framed as the canonical case. The owner has since reframed: living-person names use anonymized placeholders, the remaining content is publicly available (FamilySearch, Ancestry, WikiTree, Find a Grave), so vendor-LLM egress is acceptable for these projects at owner's choice. The genealogy `CLAUDE.md` files still contain the original "Do NOT bulk-feed these paths to vendor-LLM tools..." rule — **that rule predates the reframe and should be updated only when the owner authorizes a specific tool to run. Don't unilaterally relax it in code.**
 
 The empirical finding from running this archetype's primary stack against the genealogy corpus anyway ([`archive/memory-systems-genealogy-baseline.md`](../archive/memory-systems-genealogy-baseline.md)): the unaugmented stack scored 8/9 DEFINITIVE on a 9-query measurement, which means the original C-PII framing was slightly misleading — the PII concern determined "must we use the unaugmented stack" but turned out not to matter for "is the unaugmented stack sufficient." For actual hard-egress-constraint projects (medical, legal, journals with third parties), expect the unaugmented stack to be similarly sufficient if memory authorship is disciplined; augmentation is not the bottleneck for retrieval quality — authorship discipline is.
 
@@ -626,7 +610,7 @@ A single curator can hold ~50–100 docs in active mental review. With average c
 | ≥ 500 docs (single curator) | Load-bearing | Full design-target stack |
 | Multi-author or active automated ingestion | Threshold compresses to ~100–200 | Adopt earlier |
 
-**Caveat on the ~500 number**: this is rough working-memory-vs-relation-count math, not measured studies. Treat with ±50% confidence interval. An earlier draft of this methodology cited "200+ docs"; ~500 is more defensible as the *single-curator* threshold, while 200 is closer for multi-author or active-ingestion projects.
+**Caveat on the ~500 number**: this is rough working-memory-vs-relation-count math, not measured studies (a Tier D estimate; removed from `measurement-claims` 2026-11-29 because there is nothing to re-run). Treat with ±50% confidence interval. An earlier draft of this methodology cited "200+ docs"; ~500 is more defensible as the *single-curator* threshold, while 200 is closer for multi-author or active-ingestion projects.
 
 ### Far-larger projects
 
@@ -649,7 +633,7 @@ Projects 12×–40× the design target (6k–20k+ markdown vaults with active in
 
 ## The egress deciding rule (owner authorization, not data category)
 
-The constraint that routes a project to the C-EC archetype is **whether the owner has authorized vendor-LLM egress of the corpus**, not what category the data falls in. The proof case: the Wiley genealogy projects were originally framed as PII-constrained (the archetype was even named C-PII), but the owner reframed them on 2026-04-29 — living-person names use anonymized placeholders, the remaining content is public-source (FamilySearch, Ancestry, WikiTree, Find a Grave), so vendor-LLM egress is acceptable *at the owner's choice*. The same data without that authorization, or with un-anonymized living persons, cannot egress. Data category predicts where the constraint is likely; owner authorization is what actually decides it, so ask for the ruling rather than inferring it from content type.
+The constraint that routes a project to the C-EC archetype is **whether the owner has authorized vendor-LLM egress of the corpus**, not what category the data falls in (an owner ruling of 2026-04-29, Tier D as a claim, not a measurement). The proof case: the maintainer's genealogy projects were originally framed as PII-constrained (the archetype was even named C-PII), but the owner reframed them on 2026-04-29 — living-person names use anonymized placeholders, the remaining content is public-source (FamilySearch, Ancestry, WikiTree, Find a Grave), so vendor-LLM egress is acceptable *at the owner's choice*. The same data without that authorization, or with un-anonymized living persons, cannot egress. Data category predicts where the constraint is likely; owner authorization is what actually decides it, so ask for the ruling rather than inferring it from content type.
 
 The fine-grained sensitivity tags (`pii`, `sensitive-content`, `healthcare-data`, `legal-data`, `journal-third-parties`) refine the coarse `corpus-sensitive` signal *within* § Archetype C-EC above; the coarse row remains the top-level routing gate for the LLM-egress decision.
 
@@ -657,7 +641,7 @@ The fine-grained sensitivity tags (`pii`, `sensitive-content`, `healthcare-data`
 
 ## Eight assumptions worth challenging before adopting
 
-These are pushbacks on the user-stated constraints and on my own framing — surfaced upfront so a reader can apply judgment rather than treating the recommendations as decided.
+These are pushbacks on the owner-stated constraints and on my own framing — surfaced upfront so a reader can apply judgment rather than treating the recommendations as decided.
 
 ### 1. "Graphify feeds wiki" is a feature you have to build, not one graphify ships
 
@@ -677,7 +661,7 @@ At 28 docs (this repo's scale), a contradiction-lint is excess. At ~500 docs (th
 
 ### 4. Karpathy's paradigm is Tier B by author authority
 
-(See "Tier discipline" above.) An earlier draft downgraded it to Tier C on recency grounds. That was wrong — Karpathy is a recognized authority and his paradigm carries author-weight. Tool-specific quantitative claims still stay Tier C until independently reproduced; the paradigm itself does not.
+(See "Tier discipline" above. This is a ruling on how to grade the source, recorded 2026-04-28, not a measurement; Tier D as a claim.) An earlier draft downgraded it to Tier C on recency grounds. That was wrong — Karpathy is a recognized authority and his paradigm carries author-weight. Tool-specific quantitative claims still stay Tier C until independently reproduced; the paradigm itself does not.
 
 ### 5. "Local-first" for graphify is a half-truth on prose
 

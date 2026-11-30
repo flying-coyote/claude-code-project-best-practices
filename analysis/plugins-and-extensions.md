@@ -3,10 +3,10 @@ version-requirements:
   claude-code: "v2.1.0+"  # Skills auto-reload feature
 version-last-verified: "2026-03-23"
 measurement-claims:
-  - claim: "Skills are 4x more token-efficient than MCP for methodology (definitions-layer claim; partially re-measured 2026-07-18 — with tool search engaged (default since v2.1.7) MCP definitions defer to ~11 est. tokens/tool names-only, narrowing the static-loading gap this figure was measured against; treat as a static-loading comparison)"
-    source: "Simon Willison analysis. Re-checked 2026-11-04: the cited post (simonwillison.net/2025/Oct/16/claude-skills/) gives no multiplier, only 'a few dozen extra tokens' per skill against GitHub's MCP consuming 'tens of thousands of tokens'; no primary for the 4x was located. Left expired."
+  - claim: "Static-loading comparison, in the cited post's own words: each skill 'only takes up a few dozen extra tokens' at session start, while GitHub's official MCP server 'famously consumes tens of thousands of tokens of context'. No multiplier is claimed. With tool search engaged (default since v2.1.7) MCP definitions defer to ~11 est. tokens/tool names-only (re-measured 2026-07-18), so the gap is a static-loading one"
+    source: "Simon Willison, 'Claude Skills are awesome, maybe a bigger deal than MCP', simonwillison.net/2025/Oct/16/claude-skills/, both quotations re-read 2026-11-29. Prior: 'Skills are 4x more token-efficient than MCP for methodology', struck 2026-11-29 because the post gives no multiplier and no primary for the 4x was located (re-checked 2026-11-04)."
     date: "2025-10-16"
-    revalidate: "2026-10-16"
+    revalidate: "2027-05-29"
 status: PRODUCTION
 last-verified: "2026-07-18"
 evidence-tier: B

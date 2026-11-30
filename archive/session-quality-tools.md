@@ -146,12 +146,12 @@ From 4-repo analysis (9 repos, 222 sessions total):
 
 | Repo | Score | Sessions | CLAUDE.md | Hooks | Skills | Rules | Key Differentiator |
 |------|-------|----------|-----------|-------|--------|-------|--------------------|
-| mndr-review-automation | 87% | 176 | 169 lines | 1 (pre-tool-use) | 0 | 4 | Focused security boundary, clear architecture docs |
+| review-pipeline | 87% | 176 | 169 lines | 1 (pre-tool-use) | 0 | 4 | Focused security boundary, clear architecture docs |
 | claude-code-project-best-practices | 74% | 4 | 33 lines | 3 | 7 | 0 | Skill-driven automation, deterministic tasks |
-| health-inventory | 56% | 2 | 129 lines | 1 | 0 | 4 | High commit velocity, no automation layer |
-| third-brain | 5% | 20 | 62 lines | 2 | 3 | 8 | Knowledge base work (inherently iterative), most harness complexity |
+| sensor-health | 56% | 2 | 129 lines | 1 | 0 | 4 | High commit velocity, no automation layer |
+| research-hub | 5% | 20 | 62 lines | 2 | 3 | 8 | Knowledge base work (inherently iterative), most harness complexity |
 
-**Finding**: Score correlates with **task determinism**, not harness complexity. The highest-scoring repo (mndr-review-automation) has the leanest harness but the most structured, deterministic workflow. The lowest-scoring repo (third-brain) has the most harness infrastructure but does inherently exploratory knowledge work.
+**Finding**: Score correlates with **task determinism**, not harness complexity. The highest-scoring repo (review-pipeline) has the leanest harness but the most structured, deterministic workflow. The lowest-scoring repo (research-hub) has the most harness infrastructure but does inherently exploratory knowledge work.
 
 **Implication**: Don't add more harness to fix low scores. Instead, match your harness to your task type:
 - **Deterministic code projects**: Lean CLAUDE.md + focused security hooks = high scores naturally

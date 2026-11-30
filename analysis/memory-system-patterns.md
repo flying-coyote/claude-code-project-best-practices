@@ -4,15 +4,15 @@ version-requirements:
 version-last-verified: "2026-04-06"
 measurement-claims:
   - claim: "Memory system active in 5 of 7 repos, with file counts ranging from 2 (minimal) to 13 (comprehensive hub)"
-    source: "Direct analysis — ~/.claude/projects/*/memory/ directories. Frozen 2026-11-04: auto-memory directories are unversioned local state, and this one was measured on a since-retired macOS workstation (paths under /Users/jeremy.wiley); the state no longer exists to re-read. Dated snapshot; cite with its date."
+    source: "Direct analysis — ~/.claude/projects/*/memory/ directories. Frozen 2026-11-04: auto-memory directories are unversioned local state, and this one was measured on a since-retired macOS workstation; the state no longer exists to re-read. Dated snapshot; cite with its date."
     date: "2026-04-06"
     revalidate: never   # unrepeatable — measured state gone
   - claim: "Four memory types observed: user (role/preferences), project (active work), reference (external pointers), feedback (corrections/validations)"
-    source: "Direct analysis — memory file frontmatter across 5 project directories. Frozen 2026-11-04: auto-memory directories are unversioned local state, and this one was measured on a since-retired macOS workstation (paths under /Users/jeremy.wiley); the state no longer exists to re-read. Dated snapshot; cite with its date."
+    source: "Direct analysis — memory file frontmatter across 5 project directories. Frozen 2026-11-04: auto-memory directories are unversioned local state, and this one was measured on a since-retired macOS workstation; the state no longer exists to re-read. Dated snapshot; cite with its date."
     date: "2026-04-06"
     revalidate: never   # unrepeatable — measured state gone
   - claim: "Memory sizing correlates with project type: knowledge hubs (13 files), pipelines (2-3 files), simple projects (0 files)"
-    source: "Direct analysis — 7 repository memory directories. Frozen 2026-11-04: auto-memory directories are unversioned local state, and this one was measured on a since-retired macOS workstation (paths under /Users/jeremy.wiley); the state no longer exists to re-read. Dated snapshot; cite with its date."
+    source: "Direct analysis — 7 repository memory directories. Frozen 2026-11-04: auto-memory directories are unversioned local state, and this one was measured on a since-retired macOS workstation; the state no longer exists to re-read. Dated snapshot; cite with its date."
     date: "2026-04-06"
     revalidate: never   # unrepeatable — measured state gone
 status: PRODUCTION
@@ -43,7 +43,7 @@ MEMORY.md is the always-loaded index; individual `user_*`, `project_*`, `referen
 
 | Type | Purpose | When to Save | Example |
 |------|---------|-------------|---------|
-| **user** | Role, goals, expertise, preferences | When you learn details about the user | "Corelight PS engineer, Suricata/Zeek/YARA security engineering" |
+| **user** | Role, goals, expertise, preferences | When you learn details about the user | "Security engineer, Suricata/Zeek/YARA detection work" |
 | **project** | Active work, goals, decisions, dependencies | When work context would be lost between sessions | "H-CONFIG-01 hypothesis, YAML baseline, deviation engine" |
 | **reference** | Pointers to external systems | When external resources are discovered | "400 repos across 64 GitLab subgroups, 6 cloned locally" |
 | **feedback** | Corrections and validated approaches | When the user corrects or validates behavior | "Analysis docs must be diagnostic and actionable, not just descriptive" |
@@ -56,28 +56,28 @@ Once a memory store or KB crosses roughly a hundred typed notes, a fixed four-va
 
 ## Memory Sizing by Project Type
 
-### Comprehensive Hub: third-brain (13 files, ~220 lines total)
+### Comprehensive Hub: research-hub (13 files, ~220 lines total)
 
 The knowledge management hub needs the most memory because it coordinates across multiple projects and maintains strategic context:
 
 | File | Type | Lines | Content |
 |------|------|-------|---------|
-| user_role.md | user | 13 | Corelight, security engineering role |
-| project_mndr_automation.md | project | 44 | Pipeline architecture, 10 steps, Inspector MCP, revision flow |
-| project_mcp_contribution.md | project | 19 | Contribute to TME MCP (Python), not Inspector (TS) |
+| user_role.md | user | 13 | Role and team context |
+| project_review_pipeline.md | project | 44 | Pipeline architecture, 10 steps, enrichment MCP, revision flow |
+| project_mcp_contribution.md | project | 19 | Which upstream MCP server to contribute to (Python, not TS) |
 | project_config_intelligence.md | project | 11 | H-CONFIG-01 hypothesis, YAML baseline |
 | project_agent_components.md | project | 17 | 7 agent personas, 80+ atomic components |
-| project_ai_forum.md | project | 15 | Weekly cross-team AI meeting context |
+| project_meeting_context.md | project | 15 | Recurring meeting context |
 | project_hypothesis_structure.md | project | 11 | 19 hypotheses graduated to H-XXX-evidence.md |
-| reference_gitlab_org.md | reference | 17 | 400 repos across 64 subgroups |
+| reference_code_host_org.md | reference | 17 | Code-host organization layout |
 | reference_flying_coyote_repos.md | reference | — | 3 private repos + ocsflab.com |
-| reference_inspector_mcp.md | reference | 11 | MCP server for Corelight log analysis |
-| reference_mndr_standards.md | reference | 10 | Quality standards for deliverables |
+| reference_enrichment_mcp.md | reference | 11 | MCP server for log analysis |
+| reference_review_standards.md | reference | 10 | Quality standards for deliverables |
 | feedback_litellm_security.md | feedback | 11 | No LLM proxy libraries (supply chain risk) |
 
-**Why this much**: third-brain is the coordination hub ([Agent-Driven Development](./agent-driven-development.md) hub-spoke pattern). Without memory, every session would start by re-discovering which projects exist, what their current state is, and what decisions have been made.
+**Why this much**: research-hub is the coordination hub ([Agent-Driven Development](./agent-driven-development.md) hub-spoke pattern). Without memory, every session would start by re-discovering which projects exist, what their current state is, and what decisions have been made.
 
-### Pipeline Projects: mndr-review-automation (2 files), health-inventory (1 file)
+### Pipeline Projects: review-pipeline (2 files), sensor-health (1 file)
 
 Production pipelines need minimal memory because:
 
@@ -85,20 +85,20 @@ Production pipelines need minimal memory because:
 2. Pipeline behavior is deterministic — no strategic decisions between sessions
 3. Test suites validate correctness independent of memory
 
-**mndr-review-automation**:
+**review-pipeline**:
 
 - `project_intake_workflow.md` — Google Form → work_order.yaml pipeline
-- `project_investigator_test_tenant.md` — Test tenant ID + API key location
+- `project_test_tenant.md` — Test tenant ID + API key location
 
-**health-inventory**:
+**sensor-health**:
 
-- `project_config_assessment_backport.md` — Phase of porting deviation engine from third-brain
+- `project_config_assessment_backport.md` — Phase of porting deviation engine from research-hub
 
-### Operational State: ps-health-inventory (1 large file, 126 lines)
+### Operational State: sensor-ops-notes (1 large file, 126 lines)
 
 An alternative pattern — instead of multiple small files, one comprehensive state document covering all architectural decisions, gotchas, key metrics, and deleted files. This works when the project is a single-developer data pipeline where all context is related.
 
-### No Memory: tme-mcp-server, zeek-iceberg-demo, network-visualization-services
+### No Memory: mcp-server-b, lakehouse-demo, service-framework
 
 Simple projects don't need memory. The project context is fully captured by CLAUDE.md and the code itself. Memory would add stale assumptions without benefit.
 
@@ -128,7 +128,7 @@ Simple projects don't need memory. The project context is fully captured by CLAU
 
 ## The Staleness Problem
 
-Memory files are point-in-time snapshots. The ps-health-inventory memory includes timestamps ("refactored 2026-03-17", "calibrated 2026-03-24") and Claude automatically flags stale memory (>6 days). But stale markers don't prevent acting on outdated information.
+Memory files are point-in-time snapshots. The sensor-ops-notes memory includes timestamps ("refactored 2026-03-17", "calibrated 2026-03-24") and Claude automatically flags stale memory (>6 days). But stale markers don't prevent acting on outdated information.
 
 **Diagnostic**: If you find yourself correcting the agent because it assumed something from memory that's no longer true, the memory needs updating or removing. Memory that's wrong is worse than no memory — it creates confident incorrect behavior.
 
@@ -171,9 +171,9 @@ The last two rows come from the maintainer's long-running, multi-session project
 
 ### Tier A (Direct Production Observation)
 
-- 5-project memory directory analysis (April 2026) — third-brain (13 files), mndr-review-automation (2 files), health-inventory (1 file), ps-health-inventory (1 file, 126 lines), claude-code-project-best-practices (2 files)
+- 5-project memory directory analysis (April 2026) — research-hub (13 files), review-pipeline (2 files), sensor-health (1 file), sensor-ops-notes (1 file, 126 lines), claude-code-project-best-practices (2 files) (the repositories are private and appear under generic labels since 2026-11-29)
 - Memory type distribution: user (3 instances), project (8), reference (5), feedback (2)
-- Memory absence analysis: 3 repos with no memory (tme-mcp-server, zeek-iceberg-demo, network-visualization-services)
+- Memory absence analysis: 3 repos with no memory (mcp-server-b, lakehouse-demo, service-framework)
 
 ### Tier B (Validated / Expert Practitioner)
 

@@ -33,7 +33,7 @@ revalidate-by: never  # frozen measurement — corpora private, baseline state m
 
 ## Purpose
 
-Empirical baseline measurement of the unaugmented memory stack (`CLAUDE.md` + Claude Code auto-memory + raw file navigation, no knowledge graph, no wiki layer, no embeddings) against the three Wiley-genealogy sister projects. Resolves the Tier-D speculation in the C-EC archetype (now `analysis/memory-systems-archetype-recommendations.md` §C-EC.6) Gap 2 about whether augmentation is needed.
+Empirical baseline measurement of the unaugmented memory stack (`CLAUDE.md` + Claude Code auto-memory + raw file navigation, no knowledge graph, no wiki layer, no embeddings) against the maintainer's three genealogy sister projects. Resolves the Tier-D speculation in the C-EC archetype (now `analysis/memory-systems-archetype-recommendations.md` §C-EC.6) Gap 2 about whether augmentation is needed.
 
 The headline answer: **the unaugmented stack performs strongly when memory authorship is disciplined**. The bottleneck isn't graph augmentation — it's whether dedicated memory files exist for the questions being asked.
 
@@ -43,9 +43,9 @@ The headline answer: **the unaugmented stack performs strongly when memory autho
 
 | Project | Persons | md files | Confidence stratification | Memory architecture |
 |---|---|---|---|---|
-| `/home/jerem/genealogy/` (Kurby) | 5,770 | ~17,000 | Spread Gen 2-21 | CLAUDE.md (175 lines) + 17 auto-memory files; methodology external in `~/ai-genealogy/` |
-| `/home/jerem/genealogy-kindred/` (Linda) | 948 | 396 | Spread Gen 2-15 | CLAUDE.md (104 lines) + 8 auto-memory files; same methodology link |
-| `/home/jerem/genealogy-dry-cross/` (Christy) | 3,369 | 3,290 | Spread Gen 1-16 | CLAUDE.md (95 lines) + 11 auto-memory files; same methodology link |
+| `~/genealogy/` (tree A) | 5,770 | ~17,000 | Spread Gen 2-21 | CLAUDE.md (175 lines) + 17 auto-memory files; methodology external in `~/ai-genealogy/` |
+| `~/genealogy-kindred/` (tree B) | 948 | 396 | Spread Gen 2-15 | CLAUDE.md (104 lines) + 8 auto-memory files; same methodology link |
+| `~/genealogy-dry-cross/` (tree C) | 3,369 | 3,290 | Spread Gen 1-16 | CLAUDE.md (95 lines) + 11 auto-memory files; same methodology link |
 
 **Protocol**:
 
@@ -67,7 +67,7 @@ The headline answer: **the unaugmented stack performs strongly when memory autho
 | Project | Q1 (Methodology) | Q2 (Synthesis) | Q3 (Cross-project) |
 |---|---|---|---|
 | genealogy | Tier 5 external-contribution policy | 3 currently-active brick walls + evidence needed | Tier 2a vs 2b distinction |
-| genealogy-kindred | POSSIBLE-link contribution policy | LP2 Cave/Echols Gen 9-11 extension full session reconstruction | Audit-first /loop rule + wiring-bug fix count |
+| genealogy-kindred | POSSIBLE-link contribution policy | LP2, a two-surname line Gen 9-11 extension full session reconstruction | Audit-first /loop rule + wiring-bug fix count |
 | genealogy-dry-cross | WikiTree post-or-prep workflow | Indian Jim Brown @I71 conflation resolution | 510-person generation offset issue + cascade-fix deferral reason |
 
 ## Results
@@ -87,7 +87,7 @@ The headline answer: **the unaugmented stack performs strongly when memory autho
 |---|---|---|---|---|---|---|
 | genealogy | DEFINITIVE | **PARTIAL** | DEFINITIVE | ~9 | 92s | CLAUDE.md resource-map (Q1, Q3); journals (Q2 — stale, drove the PARTIAL) |
 | genealogy-kindred | DEFINITIVE | DEFINITIVE | DEFINITIVE | ~14 | 138s | MEMORY.md as session-summary index (Q2); CLAUDE.md (Q1, Q3) |
-| genealogy-dry-cross | DEFINITIVE | DEFINITIVE | DEFINITIVE | ~5 | 54s | MEMORY.md → dedicated memory files (`project_gen_offset_martin_import.md`); CLAUDE.md (Q1) |
+| genealogy-dry-cross | DEFINITIVE | DEFINITIVE | DEFINITIVE | ~5 | 54s | MEMORY.md → dedicated memory files (`project_gen_offset_surname_import.md`); CLAUDE.md (Q1) |
 
 ### Tool-call cost vs corpus size — counter-intuitive
 
@@ -97,7 +97,7 @@ The headline answer: **the unaugmented stack performs strongly when memory autho
 | genealogy | 17,000 | 9 | 5 |
 | genealogy-kindred | 396 | 14 | 354 |
 
-Smaller corpus ≠ fewer tool calls. **Kindred is the smallest project but cost the most tool calls** because Q2 (LP2 Cave/Echols) required reading 5+ individual person journals — the session was distributed across journals + LEARNINGS.md without a consolidating session-log file. **Dry-cross's gen-offset answer cost just 2 reads** because a single dedicated memory file (`project_gen_offset_martin_import.md`) carried the full answer including commit hashes, line numbers, and simulation results.
+Smaller corpus ≠ fewer tool calls. **Kindred is the smallest project but cost the most tool calls** because Q2 (LP2, a two-surname line) required reading 5+ individual person journals — the session was distributed across journals + LEARNINGS.md without a consolidating session-log file. **Dry-cross's gen-offset answer cost just 2 reads** because a single dedicated memory file (`project_gen_offset_surname_import.md`) carried the full answer including commit hashes, line numbers, and simulation results.
 
 The variable that drove cost: **does a dedicated memory file exist for the topic at hand?**
 
@@ -107,7 +107,7 @@ The variable that drove cost: **does a dedicated memory file exist for the topic
 
 2. **MEMORY.md as flat index, not summary.** The auto-memory `MEMORY.md` files are ~10-line indices listing dedicated memory files with one-line descriptions. The format `- [Title](file.md) — one-line hook` lets the subagent decide which file to actually open. Both kindred and dry-cross used this pattern successfully.
 
-3. **Dedicated memory files for resolved-but-complex issues.** Dry-cross's `project_gen_offset_martin_import.md` is the canonical example: it captures the bug origin, affected commits, line numbers, the failed simulation count, and the planned fix approach. When asked, the subagent did one read and produced a complete answer with citations. **This pattern is the highest-leverage authoring discipline** in the genealogy portfolio.
+3. **Dedicated memory files for resolved-but-complex issues.** Dry-cross's `project_gen_offset_surname_import.md` is the canonical example: it captures the bug origin, affected commits, line numbers, the failed simulation count, and the planned fix approach. When asked, the subagent did one read and produced a complete answer with citations. **This pattern is the highest-leverage authoring discipline** in the genealogy portfolio.
 
 4. **External methodology repo (`ai-genealogy/`) as cross-project canon.** The methodology files (`02-evidence-standards.md`, `05-human-judgment-gates.md`) are referenced by all three projects' CLAUDE.md resource maps. Q1 + Q3 across all three projects routed cleanly into this repo without ambiguity.
 
@@ -115,7 +115,7 @@ The variable that drove cost: **does a dedicated memory file exist for the topic
 
 1. **Active research targets without dedicated memory files** — the genealogy project's Q2 PARTIAL was traced to the absence of dedicated brick-wall memory files. The subagent had to navigate `RESEARCH_PRIORITY_PLAN.md` → `ONSITE_RESEARCH_BACKLOG.md` → 3 individual journals, and the journals themselves were last touched in February 2026 (stale). A dedicated `project_active_brick_walls.md` listing each open wall + evidence-needed + last-action-date would have collapsed Q2 to one read.
 
-2. **Session reconstruction across distributed journal updates.** Kindred's Q2 (LP2 Cave/Echols 2026-04-19 session) required 5+ journal reads because no single session log was written. MEMORY.md's 2026-04-19 block had the high-level summary, but the granular detail (exact ARK URLs, conflict parties, upgrade paths) lived only in person journals. Compromise pattern: a thin `research/sessions/2026-04-19_lp2-cave-echols.md` with the per-journal pointer list would have been a 1-read answer.
+2. **Session reconstruction across distributed journal updates.** Kindred's Q2 (LP2, a two-surname line 2026-04-19 session) required 5+ journal reads because no single session log was written. MEMORY.md's 2026-04-19 block had the high-level summary, but the granular detail (exact ARK URLs, conflict parties, upgrade paths) lived only in person journals. Compromise pattern: a thin `research/sessions/2026-04-19_lp2-surname-line.md` with the per-journal pointer list would have been a 1-read answer.
 
 3. **The auto-memory layer is API/schema-focused, not research-status focused.** The genealogy `MEMORY.md` covers tree.json field names, FS API behaviors, and rate limiter rules — useful for "how do I" questions, not "what's the state of X" questions. This isn't a fault; it's a category boundary worth naming.
 
@@ -125,7 +125,7 @@ The variable that drove cost: **does a dedicated memory file exist for the topic
 
 The cheapest, highest-leverage improvement is **not** Graphify, Lum1104, or any embedding stack. It's:
 
-- Author 5–10 dedicated memory files in the genealogy parent project for active brick walls (one per wall, ~10 min each), modeled on dry-cross's `project_gen_offset_martin_import.md`.
+- Author 5–10 dedicated memory files in the genealogy parent project for active brick walls (one per wall, ~10 min each), modeled on dry-cross's `project_gen_offset_surname_import.md`.
 - Author session-log files in `research/sessions/YYYY-MM-DD_<topic>.md` for any session that touches multiple persons. Single source of truth for retrospective queries.
 
 These are markdown-authoring disciplines, not infrastructure investments. Estimated cost: 1–2 hours of curation. Estimated benefit (extrapolating from this measurement): Q2-class queries collapse from 5–9 reads to 1–2.
@@ -143,7 +143,7 @@ The genealogy portfolio meets none of those conditions cleanly. Single curator, 
 
 ### Implication for the C-EC (egress-constrained) archetype
 
-The 2026-04-29 reframing of the genealogy projects' egress posture (vendor-LLM egress now authorized — see `feedback_genealogy_data_classification.md` in user memory) means the constraint that drove the original "C-PII" variant doesn't apply to the canonical example. **The egress concern was load-bearing for "must we use the unaugmented stack" but turns out not to have been load-bearing for "is the unaugmented stack sufficient"** — it's sufficient anyway.
+The 2026-04-29 reframing of the genealogy projects' egress posture (vendor-LLM egress now authorized — recorded in the maintainer's private notes) means the constraint that drove the original "C-PII" variant doesn't apply to the canonical example. **The egress concern was load-bearing for "must we use the unaugmented stack" but turns out not to have been load-bearing for "is the unaugmented stack sufficient"** — it's sufficient anyway.
 
 For *actual* hard-egress-constraint projects (medical, legal, journals naming third parties), this measurement still informs them: the architectural pattern (CLAUDE.md + dedicated memory files + MEMORY.md index) is plausibly sufficient on its own, regardless of whether vendor egress is permitted.
 
@@ -163,7 +163,7 @@ For *actual* hard-egress-constraint projects (medical, legal, journals naming th
 
 ### Experiment #1 — Brick-wall memory file authoring — RUN, VALIDATED, AND EXPANDED 2026-04-29
 
-**Hypothesis**: authoring dedicated brick-wall memory files in `/home/jerem/.claude/projects/-home-jerem-genealogy/memory/` (modeled on dry-cross's `project_gen_offset_martin_import.md`) collapses Q2-class synthesis queries from ~6 reads to ~1-2.
+**Hypothesis**: authoring dedicated brick-wall memory files in `~/.claude/projects/<genealogy-project>/memory/` (modeled on dry-cross's `project_gen_offset_surname_import.md`) collapses Q2-class synthesis queries from ~6 reads to ~1-2.
 
 #### Batch 1 (initial — 5 files, 2026-04-29 morning)
 

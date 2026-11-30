@@ -358,20 +358,20 @@ convergence: single-source
 | Context management | Anthropic Context Engineering Blog | A |
 | Security guidance | OWASP MCP Top 10 + Anthropic Security | A |
 | Vetting a tool before an agent uses it | Claude Code plugin security + managed MCP docs, MCP spec 2026-07-28 | A |
-| MCP architecture | InspectorClient + TmePlaybookClient analysis | A |
+| MCP architecture | two enrichment MCP clients analysis | A |
 | Cost optimization | Tenzir MCP vs Skills, Federated Query TCO | A/B |
-| Config assessment | health-inventory baseline-deviation pattern | A |
+| Config assessment | sensor-health baseline-deviation pattern | A |
 | Production reliability | Nate B. Jones 6 Principles | A |
-| Cross-repo coordination | third-brain hub-spoke analysis | A |
+| Cross-repo coordination | research-hub hub-spoke analysis | A |
 | Evaluation patterns | Anthropic Evals Blog | A |
-| Security data pipeline | zeek-iceberg-demo analysis | A |
+| Security data pipeline | lakehouse-demo analysis | A |
 | CLAUDE.md design | Progressive disclosure across 6 repos | A |
 
 ---
 
 **For detailed citations, methodology, and complete source database**: See [SOURCES.md](SOURCES.md)
 
-**Last Updated**: November 7, 2026 — `/engineering/*` → `/research/*` link repoint (curl-verified) and the methodology reference folded into archetype-recommendations (owner rulings). Prior: November 3, 2026 — ai-tool-vetting delta: added #42 (MCP spec security + authorization, rev. 2026-07-28, Authority 4), #43 (Check Point Claude Code project-file CVEs, Authority 3), #44 (Trail of Bits line jumping, Authority 3); #8 OWASP MCP Top 10 re-checked (still beta) and back-linked; count 41 → 44.
+**Last Updated**: November 29, 2026: the same curation pass as SOURCES.md "Last curated" 2026-11-29 (advisory seed, round register, model lineup re-read, Projects entry corrected, private repository names replaced with generic labels). Prior: November 7, 2026 — `/engineering/*` → `/research/*` link repoint (curl-verified) and the methodology reference folded into archetype-recommendations (owner rulings). Prior: November 3, 2026 — ai-tool-vetting delta: added #42 (MCP spec security + authorization, rev. 2026-07-28, Authority 4), #43 (Check Point Claude Code project-file CVEs, Authority 3), #44 (Trail of Bits line jumping, Authority 3); #8 OWASP MCP Top 10 re-checked (still beta) and back-linked; count 41 → 44.
 
 Prior: August 13, 2026 — Claude 5 family + thought-leader refresh: added #41 (Claude Opus 5 — launch + What's-New + prompting guide + fast mode, Tier A, all fetched 2026-08-13; system card existence-only, not read); marked #31 SUPERSEDED-FOR-CURRENCY (Opus 4.8 → Legacy as of 2026-07-24, kept as historical record); annotated #34 (Sonnet 5 model ID `claude-sonnet-5` verified against primary, $2/$10 made permanent per 2026-08-10 — see #41 for the current lineup); extended #28 to per-release analyses spanning the full 5 family (Apr–Aug 2026; headline additions: the Sonnet 5 tokenizer post and the Opus 5 intro); #2's changelog feed gained v2.1.216 (`prompt-audit`) + v2.1.219 (Opus 5 default, nested depth 1→3, fast mode). Ronacher's headline artifact is now "Better Models: Worse Tools" (2026-07-04, schema-non-neutrality counter-signal — full dossier in SOURCES.md; he remains below this file's numbered cut). The thought-leader liveness sweep (Willison/Ronacher/Osmani/Ng/Husain-Shankar/Karpathy), the two mirror-verified first-party posts (verification loops; Claude-5 context engineering), and the new Unverified quarantine lines live in the full [SOURCES.md](SOURCES.md). Count: 40 → 41.
 

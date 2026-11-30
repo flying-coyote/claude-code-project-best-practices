@@ -8,7 +8,7 @@ measurement-claims:
     revalidate: "2026-11-29"
     tier: A
   - claim: "Karpathy's LLM Wiki paradigm rates Tier B by author authority, not Tier C, despite April 2026 publication date"
-    source: "Author authority on par with Boris Cherny on Claude Code; user-stated criterion 2026-04-28. Left expired 2026-11-04 for the owner: this is a ruling or napkin estimate, not a measurement, so there is nothing to re-run; decide whether it belongs in measurement-claims at all."
+    source: "Author authority on par with Boris Cherny on Claude Code; owner-stated criterion 2026-04-28. Left expired 2026-11-04 for the owner: this is a ruling or napkin estimate, not a measurement, so there is nothing to re-run; decide whether it belongs in measurement-claims at all."
     date: "2026-04-28"
     revalidate: "2026-10-28"
   - claim: "Wiki+graph+contradiction-lint discipline starts paying back at ~500 docs for single-curator hand-curated KBs (rough working-memory math, not measured)"
@@ -20,8 +20,8 @@ measurement-claims:
     date: "2026-08-28"
     revalidate: "2026-11-28"
     tier: A
-  - claim: "Owner-authorized egress is the deciding constraint, not data category — public-source genealogy data with placeholder discipline can be opted-in (Wiley projects, 2026-04-29); same data without owner authorization or with un-anonymized living persons cannot"
-    source: "User's reframe 2026-04-29; saved in feedback_genealogy_data_classification memory. Left expired 2026-11-04 for the owner: this is a ruling or napkin estimate, not a measurement, so there is nothing to re-run; decide whether it belongs in measurement-claims at all."
+  - claim: "Owner-authorized egress is the deciding constraint, not data category — public-source genealogy data with placeholder discipline can be opted-in (the maintainer's projects, 2026-04-29); same data without owner authorization or with un-anonymized living persons cannot"
+    source: "Owner's ruling 2026-04-29, recorded in the maintainer's private notes. Left expired 2026-11-04 for the owner: this is a ruling or napkin estimate, not a measurement, so there is nothing to re-run; decide whether it belongs in measurement-claims at all."
     date: "2026-04-29"
     revalidate: "2026-10-29"
 evidence-tier: C
@@ -91,7 +91,7 @@ Projects 12×–40× the design target (6k–20k+ markdown vaults with active in
 
 ## The egress deciding rule (owner authorization, not data category)
 
-The constraint that routes a project to the C-EC archetype is **whether the owner has authorized vendor-LLM egress of the corpus**, not what category the data falls in. The proof case: the Wiley genealogy projects were originally framed as PII-constrained (the archetype was even named C-PII), but the owner reframed them on 2026-04-29 — living-person names use anonymized placeholders, the remaining content is public-source (FamilySearch, Ancestry, WikiTree, Find a Grave), so vendor-LLM egress is acceptable *at the owner's choice*. The same data without that authorization, or with un-anonymized living persons, cannot egress. Data category predicts where the constraint is likely; owner authorization is what actually decides it, so ask for the ruling rather than inferring it from content type.
+The constraint that routes a project to the C-EC archetype is **whether the owner has authorized vendor-LLM egress of the corpus**, not what category the data falls in. The proof case: the maintainer's genealogy projects were originally framed as PII-constrained (the archetype was even named C-PII), but the owner reframed them on 2026-04-29 — living-person names use anonymized placeholders, the remaining content is public-source (FamilySearch, Ancestry, WikiTree, Find a Grave), so vendor-LLM egress is acceptable *at the owner's choice*. The same data without that authorization, or with un-anonymized living persons, cannot egress. Data category predicts where the constraint is likely; owner authorization is what actually decides it, so ask for the ruling rather than inferring it from content type.
 
 The fine-grained sensitivity tags (`pii`, `sensitive-content`, `healthcare-data`, `legal-data`, `journal-third-parties`) refine the coarse `corpus-sensitive` signal *within* the C-EC section of [`memory-systems-archetype-recommendations.md`](../analysis/memory-systems-archetype-recommendations.md); the coarse row remains the top-level routing gate for the LLM-egress decision.
 
@@ -99,7 +99,7 @@ The fine-grained sensitivity tags (`pii`, `sensitive-content`, `healthcare-data`
 
 ## Eight assumptions worth challenging before adopting
 
-These are pushbacks on the user-stated constraints and on my own framing — surfaced upfront so a reader can apply judgment rather than treating the recommendations as decided.
+These are pushbacks on the owner-stated constraints and on my own framing — surfaced upfront so a reader can apply judgment rather than treating the recommendations as decided.
 
 ### 1. "Graphify feeds wiki" is a feature you have to build, not one graphify ships
 
@@ -215,7 +215,7 @@ The companion recommendations doc reflects these corrections from earlier drafts
 
 ### Tier B
 
-- Andrej Karpathy — LLM Wiki paradigm (April 2026). Tier B by author authority (on par with Boris Cherny on Claude Code; user-stated criterion 2026-04-28). Source for the write-time wiki + ingest/query/lint + bookkeeping-not-reading insight, calibrated at ~500-doc design target.
+- Andrej Karpathy — LLM Wiki paradigm (April 2026). Tier B by author authority (on par with Boris Cherny on Claude Code; owner-stated criterion 2026-04-28). Source for the write-time wiki + ingest/query/lint + bookkeeping-not-reading insight, calibrated at ~500-doc design target.
 
 ### Tier C
 

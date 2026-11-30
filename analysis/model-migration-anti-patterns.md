@@ -163,6 +163,41 @@ Sonnet 5 is a drop-in for Sonnet 4.6 with three behavior changes: adaptive think
 
 ---
 
+## Fable 5.2: what to remove, per the first-party guide (added 2026-11-29)
+
+The cross-version matrix above stops at Opus 5. For Fable 5.2 the direction of the advice
+changes: the first-party guide's section "Review prompts and harnesses designed for
+earlier models" is mostly a list of things to take out. This doc does not restate it. The
+rows below record only what bears on the matrix (Tier A for the behaviour, Tier C for
+Anthropic's own measured effects; guide read 2026-11-29).
+
+| Carried-over practice | On Fable 5.2, in the guide's words | What to do |
+|---|---|---|
+| Standing instructions to delegate | "remove the lines you no longer need if the model delegates too much in testing" | Read system prompts, skills and agent files for delegation lines before migrating |
+| A token budget shown to the model | "removing a large budget lowered cost, with equivalent performance" on coding tasks at `high` and `xhigh` | Test without it. The guide says this is about prompt text, not the API's task budgets |
+| Harness code that edits earlier turns | Thinking blocks after the changed point "become invalid", and the Messages API rejects the request by default | Keep history append-only apart from compaction and context editing |
+| The "treat that answer as done" lines from the Opus 5.5 guide | The model "became far less likely to point out mistakes in its earlier answers" | Leave them out where re-examination matters |
+| "Answer directly without deliberating" | "doesn't stop the model from thinking at `medium` and above" | Remove the line and lower the effort level |
+| Hard style caps | A limit such as "one instruction per sentence, in 20 words or fewer" "can make its prose choppy" | Remove caps you no longer need. This matches the soft-guideline literalization rows measured here on Fable 5 |
+| Accumulated cautions | "delete cautions whose reason no longer holds, and rewrite absolute rules with their scope and reason" | The model "treats an instruction that contains "never" as absolute" |
+
+Source: [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2#review-instructions-written-for-earlier-models).
+
+**Aliases differ by provider (Claude Code v2.1.332, published 2026-11-24 per the npm registry, Tier A).** A config that
+says `sonnet` or `opus` does not name one model everywhere:
+
+| Provider | `sonnet` | `opus` |
+|---|---|---|
+| Google Cloud's Agent Platform | Sonnet 5.5 | not stated in this release |
+| Microsoft Foundry | Sonnet 5.5 | Opus 5.5 |
+| Amazon Bedrock | "stays at Sonnet 4.5" | not stated in this release |
+| Bedrock Mantle | Sonnet 5, "not Sonnet 5.5"; an account without Sonnet 5 gets an error | not stated in this release |
+
+In the same release `--model default` and a Default pick "move to an older model when
+that model isn't available, instead of stopping with an error; in auto mode, only to a
+model auto mode accepts". A migration check that reads only the alias cannot tell which
+model ran. Read the model name the session reports.
+
 ## Fable 5 Probe Measurements (2026-07-16, Tier B — self-measured)
 
 The 4.7-era rows above rested on Anthropic's own migration advisory; the Fable currency note carried them forward by inference. This section replaces that inference with measurement where a probe could be built honestly, and records the probes that failed their own controls, because a voided probe with a known failure mode is worth more to the next re-runner than a silently dropped one.
@@ -219,6 +254,10 @@ Promoted to a named anti-pattern as of 2026-05-30. 4.7 introduced it; 4.8 carrie
 ## Remediation Patterns (and One Tension)
 
 ### Preferred remediation per anti-pattern
+
+> For prompts and harnesses moving to Fable 5.2, start with the first-party list linked
+> above. The table below is kept for the five phrasing remediations that list does not
+> cover.
 
 | Anti-pattern | Positive-framed fix | Why positive |
 |---|---|---|
@@ -361,4 +400,4 @@ This doc is cited by (inbound) and cites (outbound) the following. Use the bidir
 
 ---
 
-*Last updated: 2026-11-03 (owner ruling: `status: PRODUCTION` → `RETIRING` toward `/doctor prompt-audit`, `replacement-by:` added, Replacement-status banner added; matrix and probe rows retained). Prior same-day: 2026-11-03 (source refresh: `/doctor prompt-audit` v2.1.283 recorded as Absorption Event 2 with a top banner; Audit Workflow now points at it first; Opus 5.5 / Sonnet 5.5 prompting guides recorded as carrying the Opus 5 column forward; `prompt-audit` version corrected v2.1.216 → v2.1.221 in three places; lane change recommended, not applied). Prior: 2026-08-29 (Opus 5 system card read in full, closing the 2026-08-13 existence-only registration: over-verification row upgraded with Tier A pilot-report support ("continually re-verifying already verified answers, especially at higher effort levels", p. 85), grader-awareness watch-item updated (verbalized eval-awareness reversed vs 4.8/Sonnet 5/Mythos 5; unverbalized persists in white-box NLA — a cleaner transcript is not evidence of absence), no-literalism-statement absence recorded (matrix sourcing unchanged), and the Opus-5-with-4.8-fallback alignment subtlety added as a mixed-version migration variable; extraction record research/opus5-system-card-extraction-2026-08-29.md.) Prior: 2026-08-13 (Opus 5 / Sonnet 5 refresh: new currency note; Opus 5 net-deltas section + matrix column with two new rows — carried-over verification instructions and thinking-disabled artifacts — including the reversed subagent-dispatch direction; Sonnet 5 deltas verified against primary, including the ~30% tokenizer shift and the now-permanent $2/$10 pricing; fast-mode research preview recorded; Fable/Mythos suspension cause upgraded to first-party record; first-party `prompt-audit` + Opus 5 prompting guide assessed against the four-bar test — absorption advance trigger PARTIALLY fired, follow-lane candidate flagged for the next sweep; Willison dossier extended across the full 5 family; MRCR gap note extended to Opus 5). Prior: 2026-07-17 (context-fill void superseded: fresh-session re-run executes end-to-end; silent workflow-path model fallback caught by adversarial verification — Opus-served readers under a Fable request — and re-run gated on per-turn served model; first Fable rows descriptive ceiling through ~140k tokens; Gap 317 open). Prior: 2026-07-16 (Fable 5 probe program: round one established three rows and voided four; round two re-instrumented dispatch and literalization — five graded rows total; final round re-instrumented unread-references and unanchored-triggers, descriptive-only under adversarial review; convergence single-source → emerging per owner ruling); 2026-06-15 (volatile Fable 5 / Mythos 5 currency note); May 2026 (4.8 release).*
+*Last updated: 2026-11-29 (Fable 5.2 block in the retained part: what the first-party guide says to remove, and per-provider alias changes from v2.1.332; a pointer above the remediation table. The collapse of the remediation section is deferred until the per-remediation check against `/doctor prompt-audit` is done). Prior: 2026-11-03 (owner ruling: `status: PRODUCTION` → `RETIRING` toward `/doctor prompt-audit`, `replacement-by:` added, Replacement-status banner added; matrix and probe rows retained). Prior same-day: 2026-11-03 (source refresh: `/doctor prompt-audit` v2.1.283 recorded as Absorption Event 2 with a top banner; Audit Workflow now points at it first; Opus 5.5 / Sonnet 5.5 prompting guides recorded as carrying the Opus 5 column forward; `prompt-audit` version corrected v2.1.216 → v2.1.221 in three places; lane change recommended, not applied). Prior: 2026-08-29 (Opus 5 system card read in full, closing the 2026-08-13 existence-only registration: over-verification row upgraded with Tier A pilot-report support ("continually re-verifying already verified answers, especially at higher effort levels", p. 85), grader-awareness watch-item updated (verbalized eval-awareness reversed vs 4.8/Sonnet 5/Mythos 5; unverbalized persists in white-box NLA — a cleaner transcript is not evidence of absence), no-literalism-statement absence recorded (matrix sourcing unchanged), and the Opus-5-with-4.8-fallback alignment subtlety added as a mixed-version migration variable; extraction record research/opus5-system-card-extraction-2026-08-29.md.) Prior: 2026-08-13 (Opus 5 / Sonnet 5 refresh: new currency note; Opus 5 net-deltas section + matrix column with two new rows — carried-over verification instructions and thinking-disabled artifacts — including the reversed subagent-dispatch direction; Sonnet 5 deltas verified against primary, including the ~30% tokenizer shift and the now-permanent $2/$10 pricing; fast-mode research preview recorded; Fable/Mythos suspension cause upgraded to first-party record; first-party `prompt-audit` + Opus 5 prompting guide assessed against the four-bar test — absorption advance trigger PARTIALLY fired, follow-lane candidate flagged for the next sweep; Willison dossier extended across the full 5 family; MRCR gap note extended to Opus 5). Prior: 2026-07-17 (context-fill void superseded: fresh-session re-run executes end-to-end; silent workflow-path model fallback caught by adversarial verification — Opus-served readers under a Fable request — and re-run gated on per-turn served model; first Fable rows descriptive ceiling through ~140k tokens; Gap 317 open). Prior: 2026-07-16 (Fable 5 probe program: round one established three rows and voided four; round two re-instrumented dispatch and literalization — five graded rows total; final round re-instrumented unread-references and unanchored-triggers, descriptive-only under adversarial review; convergence single-source → emerging per owner ruling); 2026-06-15 (volatile Fable 5 / Mythos 5 currency note); May 2026 (4.8 release).*

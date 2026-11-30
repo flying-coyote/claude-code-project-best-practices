@@ -27,46 +27,46 @@ Convergence status is single-source (this portfolio's own observation, no verifi
 ## The Dependency Graph
 
 ```
-corelight-inspector (upstream, external)
+upstream-enrichment-mcp (upstream, external)
         │
         │ tool signatures, schemas, protocol
         ▼
-third-brain (hub) ◄──────────────────────────────────────┐
+research-hub (hub) ◄───────────────────────────────────────┐
     │           │                                          │
     │ hypotheses│ evidence, coordination                   │ cross-repo-progress.json
     │           │                                          │
     ▼           ▼                                          │
-mndr-review-automation ◄── health-inventory                │
+review-pipeline ◄── sensor-health                          │
     │   │   │   │              │                           │
     │   │   │   │  HumioClient,│HealthEvaluator,           │
     │   │   │   │  BPEvaluator │via importlib              │
     │   │   │   │              │                           │
     │   │   │   └──────────────┘                           │
     │   │   │                                              │
-    │   │   └── tme-mcp-server (MCP enrichment)            │
+    │   │   └── mcp-server-b (MCP enrichment)              │
     │   │                                                  │
-    │   └── corelight-inspector (MCP enrichment)           │
+    │   └── upstream-enrichment-mcp (MCP enrichment)       │
     │                                                      │
     └──────────────────────────────────────────────────────┘
                 evidence flows back to hub
 
-network-visualization-services (reads from all spokes)
-zeek-iceberg-demo (independent pipeline, referenced by hub)
-Splunk-db-connect-benchmark (independent, referenced by hub)
+service-framework (reads from all spokes)
+lakehouse-demo (independent pipeline, referenced by hub)
+siem-benchmark (independent, referenced by hub)
 ```
 
 ---
 
 ## Hub-Spoke Progress Tracking
 
-third-brain maintains `cross-repo-progress.json` with real-time state across the portfolio:
+research-hub maintains `cross-repo-progress.json` with real-time state across the portfolio:
 
 ```json
 {
   "repos": {
-    "third-brain": { "role": "hub", "recent_commits_14d": 22 },
-    "mndr-review-automation": { "role": "spoke", "recent_commits_14d": 74 },
-    "behavior-analytics": { "role": "spoke", "recent_commits_14d": 3 },
+    "research-hub": { "role": "hub", "recent_commits_14d": 22 },
+    "review-pipeline": { "role": "spoke", "recent_commits_14d": 74 },
+    "analytics-spoke": { "role": "spoke", "recent_commits_14d": 3 },
     "claude-code-project-best-practices": { "role": "spoke", "recent_commits_14d": 21 }
   },
   "summary": { "total_repos": 4, "total_recent_commits": 120 }
@@ -79,17 +79,17 @@ third-brain maintains `cross-repo-progress.json` with real-time state across the
 
 ## Cross-Project CLAUDE.md References
 
-network-visualization-services explicitly documents cross-project dependencies in its CLAUDE.md:
+service-framework explicitly documents cross-project dependencies in its CLAUDE.md:
 
 ```
 ## Cross-Project Context
 This repo's frameworks are validated by active work in:
-- health-inventory: Config assessment engine (data quality module source)
-- third-brain: H-CONFIG-01 hypothesis, baseline YAML spec
+- sensor-health: Config assessment engine (data quality module source)
+- research-hub: H-CONFIG-01 hypothesis, baseline YAML spec
 - zeek-llm-detect: AI traffic detection (MCP analysis complement)
-- zeek-iceberg-demo: Iceberg pipeline reference (DuckDB validation)
-- mndr-review-automation: MCP client patterns (Streamable HTTP, localhost enforcement)
-- tme-mcp-server: MCP server architecture patterns
+- lakehouse-demo: Iceberg pipeline reference (DuckDB validation)
+- review-pipeline: MCP client patterns (Streamable HTTP, localhost enforcement)
+- mcp-server-b: MCP server architecture patterns
 ```
 
 This makes the dependency graph explicit in the agent's context — the agent knows which repos validate which capabilities.

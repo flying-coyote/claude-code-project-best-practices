@@ -30,7 +30,7 @@ Promote completed items from PLAN.md to ARCHIVE.md and push to remote.
 
 4. **Clear PLAN.md**:
    - Empty the "Completed This Cycle" table (leave header row)
-   - Update "Current Status" metrics if changed
+   - Update the "Current state" table if a check it names changed (since 2026-11-29 it lists commands, not counts; the old "Current Status" table is under History)
    - Update "Last Updated" date
 
 5. **Commit and push**:

@@ -1,6 +1,6 @@
 # v2 Best Practices Compliance Matrix
 
-> **ARCHIVED 2026-07-10** (Reduction Proposal 2026-07, Phase 0). This is a 2026-03-31 point-in-time snapshot; several projects it lists as active (security-architect-mcp-server, the blog repo, splunk-db-connect-benchmark) have since been archived, so its facts must not be read as current. The live successor is project1's per-repo fleet-audit output (`project1/02-projects/fleet-audit/`).
+> **ARCHIVED 2026-07-10** (Reduction Proposal 2026-07, Phase 0). This is a 2026-03-31 point-in-time snapshot; several projects it lists as active (security-architect-mcp-server, the blog repo, siem-benchmark) have since been archived, so its facts must not be read as current. The live successor is project1's per-repo fleet-audit output (`project1/02-projects/fleet-audit/`).
 
 
 *Generated: 2026-03-31 | Based on 10-dimension audit from analysis/ documents*
@@ -38,7 +38,7 @@
 | network-viz | GOOD (28L) | GOOD (3/4) | GOOD | GOOD (1) | GOOD | GOOD | GOOD |
 | splunk-benchmark | GOOD (42L) | GOOD (3/4) | GOOD | GOOD (2) | GOOD | GOOD | GOOD |
 | ocsf_lab | GOOD (21L) | GOOD (3/4) | GOOD | GOOD (2) | GOOD | GOOD | GOOD |
-| zeek-iceberg | GOOD (55L) | GOOD (3/4) | GOOD | GOOD (2) | GOOD | GOOD | GOOD |
+| lakehouse-demo | GOOD (55L) | GOOD (3/4) | GOOD | GOOD (2) | GOOD | GOOD | GOOD |
 
 ### Legend
 
@@ -72,7 +72,7 @@
 | network-viz | 28 | Yes | No | Yes | Renamed | OK (dormant) |
 | splunk-benchmark | 42 | Yes | Yes | Yes | Renamed | GOOD |
 | ocsf_lab | 21 | **Created** | **Created** | **Created** | **Created** | GOOD (was missing) |
-| zeek-iceberg | 55 | Yes | Yes | Yes | No | OK |
+| lakehouse-demo | 55 | Yes | Yes | Yes | No | OK |
 
 ### 2. Hook Coverage
 
@@ -92,7 +92,7 @@
 | network-viz | Yes | **Added** | Yes | - |
 | splunk-benchmark | Yes | **Added** | Yes | - |
 | ocsf_lab | - | **Added** | Yes | - |
-| zeek-iceberg | Yes | **Added** | Yes | - |
+| lakehouse-demo | Yes | **Added** | Yes | - |
 
 ### 3. Path-Scoped Rules Deployed
 
@@ -112,7 +112,7 @@
 | network-viz | Yes | - | - | - |
 | splunk-benchmark | - | Yes | - | Yes |
 | ocsf_lab | - | Yes | Yes | - |
-| zeek-iceberg | - | Yes | - | Yes |
+| lakehouse-demo | - | Yes | - | Yes |
 
 ---
 
@@ -122,7 +122,7 @@ All high, medium, and low priority items have been completed:
 
 - ~~SessionStart hooks for 4 projects~~ DONE
 - ~~Clean v1 stale directories~~ DONE (security-architect: 152KB, personal-projects: 36KB + 42KB stale files)
-- ~~Add resource maps to rlm-claude-code and zeek-iceberg~~ DONE
+- ~~Add resource maps to rlm-claude-code and lakehouse-demo~~ DONE
 - ~~Genealogy worktree CLAUDE.md trimming~~ DONE (dry-cross 214→67, kindred 92→64)
 - ~~Remove settings.local.json.backup~~ DONE
 - ~~Flag stale REPO_STRUCTURE.md~~ DONE
@@ -152,6 +152,6 @@ All high, medium, and low priority items have been completed:
 | network-viz | +cred hook, +markdown rule, renamed Key Files→Resource Map |
 | splunk-benchmark | +cred hook, +python/security rules, renamed Key Files→Resource Map |
 | ocsf_lab | +cred hook, +python/schema rules, **created CLAUDE.md** (was missing), +SessionStart hook |
-| zeek-iceberg | +cred hook, +python/security rules, moved CLAUDE.md root→.claude/, +resource map |
+| lakehouse-demo | +cred hook, +python/security rules, moved CLAUDE.md root→.claude/, +resource map |
 | genealogy-dry-cross | CLAUDE.md 214→67 lines, externalized to docs/SCRIPT_REFERENCE.md + docs/SESSION_HISTORY.md |
 | genealogy-kindred | CLAUDE.md 92→64 lines, trimmed status/logins, renamed Reference→Resource Map |

@@ -45,6 +45,51 @@ One related point from first-party guidance on unattended agents: the [Opus 5.5 
 
 The two-layer stack above is not an industry baseline. DeepSeek Harness v0.1 (released 2026-08-13) ships a sandbox that is filesystem-only and fail-closed, and its docs draw the boundary explicitly: "Network and process visibility are outside this vocabulary" (Tier A, [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) sandbox docs, verified 2026-08-19). Claude Code enforces filesystem and network isolation as two independent layers, with `network.allowedDomains` egress control and credential masking on top ([sandboxing docs](https://code.claude.com/docs/en/sandboxing), Tier A), which means network egress control and credential masking are CC-specific practices rather than portable ones, so a workflow that moves to a filesystem-only runtime keeps its file confinement but leaves read-and-exfiltrate open by design, because a confined process that can still reach any network endpoint can carry out anything it reads. That non-portability is a concrete risk delta to weigh before moving any workflow that handles credentials or untrusted content.
 
+## Where each control is present (added 2026-11-29)
+
+The four layers above are not present everywhere a project's sessions run. Before relying
+on a layer, check the column for the environment the session is in.
+
+| Control | Local terminal session | Projects cloud thread | Hosted cloud session or cloud scheduled task | Code Mode script (terminal, opt-in) | What can switch it off |
+|---|---|---|---|---|---|
+| OS command sandbox | Present when enabled. Since v2.1.325 sandboxed Bash follows the normal permission flow unless `sandbox.autoAllowBashIfSandboxed` is `true` | Not stated on the Projects page. Threads run in a cloud environment, so the next column probably applies (this doc's inference, Tier D) | None: "the hosted container has no command sandbox" (v2.1.325), and these sessions start despite `sandbox.failIfUnavailable` | Applies to the shell commands the script runs. The JavaScript and its file, web and MCP calls run outside it | A sandbox that cannot start is reported and the next sandboxed command is refused (v2.1.328); `sandbox.failIfUnavailable` makes that a hard stop locally |
+| `permissions.deny` and `ask` in `.claude/settings.json` | Applied | Not applied; approvals happen inside the thread | Applied in a single-repo cloud session per this repo's `tool-guardrails-local-only` row (cloud sessions page not re-read for this table) | Applied per tool call under the tool's usual name | On a setup with no managed settings, no `managed-mcp.json` and no Team or Enterprise login, an installed mod can approve some calls a deny rule refuses and can skip an ask prompt |
+| `PreToolUse` hooks in `.claude/settings.json` | Run. A hook that crashes or times out lets the call through unless it sets `onFailure: "block"` (v2.1.295) | Not run | Run in a single-repo cloud session per the same row | Run per tool call. From v2.1.329 a hook that errors does not refuse the call unless it sets `onFailure: "block"`; a timeout refuses it | `disableAllHooks: true` in a local or user settings file, by settings precedence; on the unmanaged setup above, a mod can approve a call the hook blocked. Managed hooks are not affected by a local `disableAllHooks` |
+| `UserPromptSubmit` hooks | Run on prompts | Not run | As above | Do not receive script output from v2.1.328, managed hooks included; use a `PostToolUse` hook on `REPL` | Same as hooks |
+| Auto-mode classifier | Reviews each action | Reviews actions in the thread when the thread's model supports auto mode | Cloud scheduled tasks start in auto mode (see the unattended-loops table below) | Reviews each piece of code before it runs, not each tool call, and does not see values computed at run time | On the unmanaged setup above, a call a mod approves can run without a classifier check |
+| User-level settings, skills and local git hooks | Present on the machine that has them | Absent, apart from skills enabled on the claude.ai account | Absent | Present | They do not travel with a clone |
+| Required CI checks and branch protection | n/a | Hold | Hold | n/a | Repository administrators; a required check behind a path filter never reports on a PR that touches no listed path |
+
+All cells are Tier A (Claude Code changelog, and the permissions, hooks, code-mode and
+claude-projects docs, read 2026-11-29) except the cells marked as taken from this repo's
+existing rows or as this doc's inference. One measured data point sits beside the documented behaviour: in the
+maintainer's public lab bench on Claude Code 2.1.321 (pre-registered, one host, one run
+per cell, Tier B; `flying-coyote/sdw-lab-benchmarks`, `t9-pretooluse-hook-enforcement/RESULTS.md`),
+a hook deny and a `permissions.deny` rule each held in the 24 cells where one was in
+force, and a `disableAllHooks: true` in a developer's local settings file switched off
+the hook committed in the project file, also when the project file set it to `false`.
+The managed tier was not measured.
+
+**What a reader should do with this.**
+
+- Put a rule that must hold in managed settings where the organization has them, and in
+  `permissions.deny` otherwise. A hook is the right place for a check that needs code,
+  and it needs `onFailure: "block"` to be a control. Server-managed settings were not
+  applied when a stored API key was preferred over a Team or Enterprise sign-in, on
+  Claude Code 2.0.68 to below 2.1.260 for Enterprise and from 2.1.38 for Team, while
+  endpoint-managed (MDM or file-based) settings were not affected (GHSA-gfvf-j8jh-jxxw, low; Tier A, advisory record read through
+  the GitHub API 2026-11-29), so "managed" is a statement about a client version as well
+  as a settings file.
+- Do not install a mod you have not read on a machine with no managed layer. The
+  permissions page says it plainly: "Don't rely on a permission rule to stop a tool call a
+  mod makes itself."
+- Anything that must hold in clones, cloud threads and other people's machines belongs in
+  a required CI check, because local hooks and user settings do not exist there.
+- If your team used the sandbox as the reason not to prompt for Bash, set
+  `sandbox.autoAllowBashIfSandboxed: true` explicitly or expect prompts from v2.1.325.
+- Code Mode is experimental and off by default. An administrator can keep it off with
+  `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE` set to `0` in managed settings.
+
 ---
 
 ## MCP Security
@@ -116,13 +161,25 @@ The Opus 5 system card was read in full on 2026-08-29 (extraction record: [resea
 
 **Sonnet 5 adds a refusal path the harness must handle** (Tier A, ["What's new in Sonnet 5"](https://platform.claude.com/docs/en/about-claude/models/whats-new-sonnet-5)): Sonnet 5 is the **first Sonnet with real-time cybersecurity safeguards**, which surface as `stop_reason: "refusal"` on an **HTTP 200** response. Any harness, hook, or CI wrapper that treats HTTP 200 as success will silently record a refusal as a completed step — check `stop_reason` explicitly and fail loudly. This matters most in unattended contexts (below), where nobody reads the transcript.
 
+### A refused request can be answered by an older model (added 2026-11-29)
+
+Claude Fable 5.2 runs safety classifiers that can decline a request with
+`stop_reason: "refusal"`. With server-side fallback, the request is retried on another
+model, and "The permitted fallback targets for Claude Fable 5.2 are Claude Opus 4.8 and
+Claude Opus 5" (Tier A, What's new in Claude Fable 5.2, read 2026-11-29). The reading that
+follows is this doc's inference (Tier D): a harness that enables fallback should assume the
+injection robustness of the weakest model in its fallback list for the turns that run
+there, and this doc records above that Opus 4.8 regressed against 4.7 on the vendor's own
+injection measures. Injection figures for Fable 5.2 itself are not cited here because the
+system card has not been read for this doc.
+
 ---
 
 ## Agent-Specific Attack Surface
 
 **Source**: H-AGENT-SECURITY-01 hypothesis (4.8/5 confidence, settled)
 
-The 4-layer security stack (Sandboxing, Auto Mode, Permissions, Hooks) is project-scoped -- it protects the local development environment. The attack surface for AI coding agents extends well beyond the project boundary into skill marketplaces, agent-to-agent communication, and social engineering vectors, and the sandboxing case is not hypothetical: CVE-2026-25253 (OpenClaw, CVSS 8.8) demonstrated one-click RCE via an unvalidated WebSocket gateway combined with authentication token theft -- without OS-level sandboxing, a compromised agent skill has direct access to the host system.
+The 4-layer security stack (Sandboxing, Auto Mode, Permissions, Hooks) is project-scoped -- it protects the local development environment, and not every layer is present in every environment a project runs in (see "Where each control is present" above). The attack surface for AI coding agents extends well beyond the project boundary into skill marketplaces, agent-to-agent communication, and social engineering vectors, and the sandboxing case is not hypothetical: CVE-2026-25253 (OpenClaw, CVSS 8.8) demonstrated one-click RCE via an unvalidated WebSocket gateway combined with authentication token theft -- without OS-level sandboxing, a compromised agent skill has direct access to the host system.
 
 The skill-marketplace supply chain is under attack at scale: ~12% of audited ClawHub skills were actively malicious and ~17% carried malicious payloads in the platform's first weeks (McCarty/Koi via Semgrep, and Bitdefender via Unit 42, Feb 2026 — re-sourced 2026-08-29 from a *"15% (Jenova Research)"* attribution that does not exist; this doc already had the ClickFix half right), and 230 malicious plugins were published on ClawHub in a single week using the ClickFix social-engineering technique (Cisco/Kaspersky, February 2026), with vectors spanning agent self-destruction, identity spoofing, and semantic manipulation of agent behavior through crafted skill descriptions. Multi-agent architectures add a risk single-agent deployments don't have: infinite reply loops between agents have burned 60K+ tokens in 9 days without human intervention, and a compromised agent can propagate malicious instructions laterally through an orchestration chain.
 
@@ -154,6 +211,55 @@ See [Scheduled & Looping Primitives](scheduled-and-looping-primitives.md) for th
 ### Foreign-Orchestrator Trust Boundary (added 2026-08-19)
 
 Claude Code now also runs as the inner agent under a non-Anthropic outer loop: DeepSeek Harness v0.1 ships an opt-in `subagent-claude-code` provider that drives the host's `claude` install through the official Agent SDK's `query()`, one-shot and headless, with no `canUseTool` callback and AskUserQuestion disabled (Tier A, packages/subagent/subagent-claude-code/README.md in [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)). Because the provider omits `settingSources`, the SDK loads user, project, and local settings plus CLAUDE.md relative to cwd exactly as the CLI would (Tier A, [Agent SDK docs](https://code.claude.com/docs/en/agent-sdk/claude-code-features), verified 2026-08-19), so the project's own `settings.json` allowlist and CLAUDE.md are the only permission surface in that spawn path, which converts allowlist hygiene from an interactive-comfort concern into an exposure question, because an over-broad allowlist is remotely drivable capacity for any outer harness that shells into the project with nobody at the prompt. PreToolUse hooks and the `hard_deny` denylist do still load (project `.claude/` resolves from cwd only, with no parent-directory fallback), so the hard-deny backstop above and the credential-boundary hook below keep working in this topology. This is the same class of blind spot as the cloud-Routines row in the table above — an autonomous outer loop acting with nobody at the prompt — and the same deliberate scoping discipline applies before any foreign orchestrator is pointed at a repo.
+
+### Agents in CI read attacker-controlled text (added 2026-11-29)
+
+An agent that runs on a pull request or an issue reads text an outside contributor wrote.
+OWASP's Secure Coding with AI Cheat Sheet, Section 11, treats this as a confused-deputy
+problem: "PR content is attacker-controlled input", so "Scope CI agent credentials to the
+minimum required permissions", "Implement approval gates before CI agents can push
+commits, modify workflows, or access sensitive resources", and do not "Allow CI agents to
+process PR content from external contributors without sandboxing" (Tier A, OWASP, read
+2026-11-29). Section 13 adds the multi-agent case: "Treat output from one agent as
+untrusted input when passed to another agent."
+
+Three checks follow from that, and this repo's own workflow is the worked example for the
+first.
+
+- **Gate who can trigger a writing job.** A comment-triggered job that holds
+  `contents: write` and an API key needs a gate on the commenter's association with the
+  repository (`OWNER`, `MEMBER`, `COLLABORATOR`), stated in the job's `if:`. This repo's
+  `claude-code.yml` carries that gate, and its comments record that a typo in the trigger
+  string was for a time the only access control on the job.
+- **Separate the agent from the write.** GitHub's Safe Outputs MCP Gateway Specification
+  (1.36.0, Working Draft, 2026-11-28) states the design as requirements: "Agents MUST
+  execute without GitHub write permissions", "Safe-output write credentials MUST remain
+  confined to downstream safe-output processing jobs", and "Communication occurs through
+  structured data artifacts, not shared credentials or memory" (Tier A for what the draft
+  requires, read 2026-11-29).
+- **Pin what the job runs.** Third-party actions pinned to a commit SHA, not a tag (OWASP
+  Section 10), and a model named in a job that writes.
+
+### Outward channels the stack does not name (added 2026-11-29)
+
+The sandbox's network rules cover shell commands. Three other ways out of a session have
+their own controls, each first-party (Tier A, Claude Code docs and changelog, read
+2026-11-29):
+
+- **Published artifacts.** From v2.1.323 an artifact update asks first, even under an
+  allow rule, "when people outside your organization can see the artifact or Claude can't
+  check who can". From v2.1.327, in organizations that require approval of each new
+  artifact, a session with nobody to ask refuses a new artifact at once. v2.1.325 fixed
+  cases where subagents changed an externally visible artifact without asking.
+- **Messages between sessions.** A message from another session "never counts as your
+  consent", cannot answer a pending permission prompt, and the receiving session is
+  instructed not to change permission settings or `CLAUDE.md` because another session
+  asked. `isolatePeerMachines: true` requires approval before a message leaves the
+  machine, and a project file can turn that requirement on but not off.
+- **Pre-approved fetch hosts.** WebFetch skips the prompt for a built-in set of
+  documentation domains. One such host was usable as an out-of-band exfiltration channel
+  until 2.1.163 (GHSA-fg94-h982-f3mm, CVE-2026-54316, moderate), which is a reason to keep
+  the client current and to treat "pre-approved" as a convenience list, not a trust list.
 
 ### Governance and Credential Isolation at Scale
 
@@ -223,6 +329,37 @@ exit 0
 
 `/init` and the official hooks documentation ("Claude can write hooks for you") now generate project-specific versions of what the deleted tier templates did generically — this hook is one worked instance of that pattern, not a template to copy verbatim. Approval-gating / human-in-the-loop tooling is rated emerging rather than converged, so adopting gating infrastructure of this kind requires converged status or an explicit owner exception.
 
+### Testing a hook that acts as a control (added 2026-11-29)
+
+A test that only confirms the hook is registered passes on a hook that does nothing. The
+checks below come from this repo's own fail-open history and one practitioner's hook test
+suite (Tier B, single source, not independently corroborated), plus the first-party
+behaviour cited on each line (Tier A, hooks docs and changelog, read 2026-11-29).
+
+- [ ] **Effect, not presence.** Feed the hook a payload that must be refused and assert
+      exit code 2, then a benign payload and assert exit 0. Exit 2 is the blocking code;
+      any other non-zero exit is a non-blocking error and the call goes ahead, unless the
+      hook sets `onFailure: "block"` or prints a JSON decision that blocks it.
+- [ ] **Real payload shape.** Build the test payload from the documented fields
+      (`tool_name`, `tool_input`, `hook_event_name`). A hook that reads field names that
+      do not exist never matches and never fails.
+- [ ] **Whole input.** Put the forbidden value on a line other than the first of a
+      multi-line payload. A hook that reads one line of stdin passes it.
+- [ ] **Failure posture.** Assert `"onFailure": "block"` on every hook that is a control
+      (v2.1.295 or later). Without it a crash, a wrong path or a timeout lets the call
+      through. Then break the script path on purpose and confirm the call is refused.
+- [ ] **Every copy.** If the same hook is installed at user scope and project scope, test
+      both files and assert they are identical. A suite that tests one copy says nothing
+      about the other.
+- [ ] **Pattern coverage.** List the credential formats the hook hard-blocks and compare
+      the list with the providers the project uses.
+- [ ] **Does it fire at all.** Run `/status`: from v2.1.327 it lists "hook matchers that
+      never match" and ignored permission settings. From v2.1.326 a `PreToolUse` hook that
+      exits 127 is reported as a check that may not have run.
+- [ ] **Who can switch it off.** `disableAllHooks` follows settings precedence, so a local
+      settings file can disable a project hook. Hooks set in managed settings are not
+      affected by a local `disableAllHooks`.
+
 ---
 
 ## Related Patterns
@@ -230,7 +367,7 @@ exit 0
 - [Secure Code Generation](./secure-code-generation.md) - Securing the code Claude generates (output-level security)
 - [Advanced Hooks](../archive/patterns-v1/advanced-hooks.md) - Hook patterns for security and quality gates
 - [MCP Patterns](./mcp-patterns.md) - MCP security framework and OWASP compliance
-- [Agent-Driven Development](./agent-driven-development.md) - PreToolUse security hooks and permission matrices from production repos (mndr-review-automation case study)
+- [Agent-Driven Development](./agent-driven-development.md) - PreToolUse security hooks and permission matrices from production repos (review-pipeline case study)
 - [AI Tool Vetting](./ai-tool-vetting.md) - What to check before an agent may use a tool, and when to check again
 
 ---
@@ -257,8 +394,14 @@ exit 0
 - [DeepSeek Harness v0.1](https://github.com/deepseek-ai/deepseek-harness) (released 2026-08-13, MIT, developer preview; Tier A for its own docs/code, added 2026-08-19) — subagent-claude-code provider, filesystem-only fail-closed sandbox, pnpm-passthrough install path (publish.md); Safe Use Policy at [deepseek.com/harness/en/privacy/](https://www.deepseek.com/harness/en/privacy/) (Tier A); in-process plugin authority per Hedemark code-level review (Tier B). Full entry in SOURCES.md.
 - [Agent SDK Claude Code features](https://code.claude.com/docs/en/agent-sdk/claude-code-features) (Tier A, verified 2026-08-19) — omitting `settingSources` loads user + project + local settings and CLAUDE.md relative to cwd; [Claude Code sandboxing](https://code.claude.com/docs/en/sandboxing) (Tier A) — two independent isolation layers, `network.allowedDomains`, credential masking
 - Maintainer's own long-running, multi-session Claude Code project (direct observation, recorded 2026-11-03) — stop-and-report on a denied command, no byte-dump tools in prompts, stop only self-started process IDs. **Tier B, one practitioner, one project, not independently corroborated.**
+- Claude Code changelog v2.1.295 and v2.1.323 to v2.1.332 ([code.claude.com/docs/en/changelog](https://code.claude.com/docs/en/changelog), Tier A, read 2026-11-29; release dates from the npm registry) and the docs pages [permissions](https://code.claude.com/docs/en/permissions) ("Precedence among rules, hooks, and mods"), [hooks](https://code.claude.com/docs/en/hooks), [code-mode](https://code.claude.com/docs/en/code-mode), [claude-projects](https://code.claude.com/docs/en/claude-projects) ("What threads pick up from your repositories") and [cross-session-messaging](https://code.claude.com/docs/en/cross-session-messaging) ("How a session treats an incoming message"), all Tier A, read 2026-11-29: the "Where each control is present" table, the outward-channels subsection and the hook test checklist.
+- [Claude Code security advisories](https://github.com/anthropics/claude-code/security/advisories) (Tier A, vendor's own record; GHSA-fg94-h982-f3mm and GHSA-gfvf-j8jh-jxxw read through the GitHub advisory API 2026-11-29).
+- OWASP, [Secure Coding with AI Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Secure_Coding_with_AI_Cheat_Sheet.html), Sections 10, 11 and 13 (Tier A, standards body, read 2026-11-29).
+- GitHub, [Safe Outputs MCP Gateway Specification](https://github.github.com/gh-aw/specs/safe-outputs-specification/) 1.36.0, Working Draft, 2026-11-28 (Tier A for what the draft requires, read 2026-11-29).
+- Anthropic, [What's new in Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2), "Refusals, fallback, and billing" (Tier A, read 2026-11-29). The Claude Fable 5.2 and Mythos 5.2 system card has not been read for this doc.
+- Maintainer's public lab bench, `flying-coyote/sdw-lab-benchmarks`, `t9-pretooluse-hook-enforcement/RESULTS.md` (Tier B: pre-registered, one host, Claude Code 2.1.321, one run per cell; the managed tier was not measured).
 
-*Last updated: 2026-11-03 (new subsection: auto mode as the unconfigured default v2.1.284 and its v2.1.302 partial reversal, `onFailure: "block"` v2.1.295, the Rehberger auto-mode bypass via Willison, and deliberate blocks as stop conditions per the Opus 5.5 prompting guide, corroborated by a single-practitioner observation; new subsection on byte-dump tools and stopping only self-started processes). Prior: 2026-08-29 (Opus 5 system card read in full — the extraction task open since 2026-08-13: the "no numbers extracted" injection subsection replaced with the card's §5.2 figures (IPI, live bug bounty, Shade coding/computer-use, Cowork browser — the 4.8 regression reversed by roughly an order of magnitude on Shade coding; auto-mode 0/129 on browser; Fable 5 browser regression 14.75% recorded), Cherny's superlative resolved as card-supported-but-surface-dependent, cyber section split into identification-vs-exploitation per §3.3 with CB-1/ASL-3 status and the §3.4 source-code-vulnerability-discovery relaxation; defensive posture deliberately held. Extraction record: research/opus5-system-card-extraction-2026-08-29.md.) Prior: 2026-08-19 (DeepSeek Harness v0.1 deltas: foreign-orchestrator trust boundary, filesystem-only sandbox contrast, in-process plugin supply chain; second-runtime-present signal added). Prior: 2026-08-13 (Opus 5 currency pass — injection section restructured: umbrella heading + the 4.7→4.8 numeric comparison demoted to a subsection (4.8 now Legacy), new Opus 5 subsection carrying the vendor's "least prompt injectable model yet" position as a **Tier B relay** (Cherny 2026-07-25 via Willison; Opus 5 system-card contents unread this pass, so **no numbers**) with the card-figure extraction flagged as a blocking open follow-up; defensive posture explicitly held unchanged, with readier delegation + Claude Code v2.1.219 nested depth 3 as reasons not to relax it; Opus 5 remains behind Mythos 5 on cybersecurity tasks (Tier A) with Willison's deliberately-capped read (Tier B); Sonnet 5's real-time cyber safeguards add a `stop_reason: "refusal"` on HTTP 200 that unattended harnesses must check. Frontmatter gained `model-version-opus-5` / `model-version-sonnet-5`.) Prior: 2026-07-16 (added corporate agentic-practice canons note — Vercel/Shopify cited as directional framing only, not absorbers; awesome-claude-code-security noted as abandoned same-day). Prior: 2026-07-10 (Reduction Phase 4 collapse: cut sandbox/permission/auto-mode mechanism now owned by official docs; absorbed templates/ credential-boundary material). Prior: 2026-06-15 (unbounded/unattended-loop blast radius + controls; Scaling Managed Agents citation; loop/schedule audit signals). Prior: May 2026 (Opus 4.8 prompt-injection regression, §5.2).*
+*Last updated: 2026-11-29 (new sections: where each control is present by environment, agents in CI, outward channels, fallback to an older model on refusal, and a hook test checklist; not a full revalidation of the doc, so `revalidate-by` is unchanged). Prior: 2026-11-03 (new subsection: auto mode as the unconfigured default v2.1.284 and its v2.1.302 partial reversal, `onFailure: "block"` v2.1.295, the Rehberger auto-mode bypass via Willison, and deliberate blocks as stop conditions per the Opus 5.5 prompting guide, corroborated by a single-practitioner observation; new subsection on byte-dump tools and stopping only self-started processes). Prior: 2026-08-29 (Opus 5 system card read in full — the extraction task open since 2026-08-13: the "no numbers extracted" injection subsection replaced with the card's §5.2 figures (IPI, live bug bounty, Shade coding/computer-use, Cowork browser — the 4.8 regression reversed by roughly an order of magnitude on Shade coding; auto-mode 0/129 on browser; Fable 5 browser regression 14.75% recorded), Cherny's superlative resolved as card-supported-but-surface-dependent, cyber section split into identification-vs-exploitation per §3.3 with CB-1/ASL-3 status and the §3.4 source-code-vulnerability-discovery relaxation; defensive posture deliberately held. Extraction record: research/opus5-system-card-extraction-2026-08-29.md.) Prior: 2026-08-19 (DeepSeek Harness v0.1 deltas: foreign-orchestrator trust boundary, filesystem-only sandbox contrast, in-process plugin supply chain; second-runtime-present signal added). Prior: 2026-08-13 (Opus 5 currency pass — injection section restructured: umbrella heading + the 4.7→4.8 numeric comparison demoted to a subsection (4.8 now Legacy), new Opus 5 subsection carrying the vendor's "least prompt injectable model yet" position as a **Tier B relay** (Cherny 2026-07-25 via Willison; Opus 5 system-card contents unread this pass, so **no numbers**) with the card-figure extraction flagged as a blocking open follow-up; defensive posture explicitly held unchanged, with readier delegation + Claude Code v2.1.219 nested depth 3 as reasons not to relax it; Opus 5 remains behind Mythos 5 on cybersecurity tasks (Tier A) with Willison's deliberately-capped read (Tier B); Sonnet 5's real-time cyber safeguards add a `stop_reason: "refusal"` on HTTP 200 that unattended harnesses must check. Frontmatter gained `model-version-opus-5` / `model-version-sonnet-5`.) Prior: 2026-07-16 (added corporate agentic-practice canons note — Vercel/Shopify cited as directional framing only, not absorbers; awesome-claude-code-security noted as abandoned same-day). Prior: 2026-07-10 (Reduction Phase 4 collapse: cut sandbox/permission/auto-mode mechanism now owned by official docs; absorbed templates/ credential-boundary material). Prior: 2026-06-15 (unbounded/unattended-loop blast radius + controls; Scaling Managed Agents citation; loop/schedule audit signals). Prior: May 2026 (Opus 4.8 prompt-injection regression, §5.2).*
 <!-- graphify-footer:start -->
 
 ## Related (from graph)

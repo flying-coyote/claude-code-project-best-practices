@@ -4,7 +4,7 @@ prompts:
   - "Fable #2 — bitter-lesson optimization (where hand-built scaffolding loses to a more general/scalable approach)"
   - "Fable #5 — what does 'better' mean (evals / regression on the repo's own output)"
 date: 2026-06-21
-target-repo: /home/jerem/claude-code-project-best-practices
+target-repo: ~/claude-code-project-best-practices
 convergence: single-source
 status: DRAFT
 ---

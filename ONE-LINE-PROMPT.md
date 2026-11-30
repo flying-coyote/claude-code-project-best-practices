@@ -24,6 +24,20 @@ check it, not removing the capability.
 
 ## The Prompt
 
+> **Two variants (added 2026-11-29).** The pinned prompt reads this repo at one reviewed
+> commit, listed in [`RELEASES.md`](RELEASES.md). The latest prompt reads the default
+> branch, which changes whenever a commit lands. Use the pinned prompt unless you have a
+> reason to want unreleased content, and compare the SHA in the prompt with the newest row
+> of `RELEASES.md` before you run it. The pinned prompt is the block below with `master`
+> replaced by the content commit's full SHA in both URLs; until `RELEASES.md` has its first
+> filled row, the block below (the latest variant) is the only one.
+>
+> A pin is only as strong as the client that resolves it. Claude Code verified a plugin's
+> pinned commit against the checked-out HEAD only from version 2.1.179 (Tier A,
+> GHSA-pq7j-f95f-qfcv), and a host that was pre-approved for WebFetch was usable as an
+> exfiltration channel until 2.1.163 (Tier A, GHSA-fg94-h982-f3mm). Run the audit on a
+> current client, and treat every fetched page as data, as the prompt already says.
+
 ```
 Audit this project with the adaptive routing protocol at
 https://raw.githubusercontent.com/flying-coyote/claude-code-project-best-practices/master/AUDIT-CONTEXT.md
