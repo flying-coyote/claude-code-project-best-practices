@@ -7,7 +7,7 @@ one commit newer than the content it reads.
 
 | Release | Date | Content commit (full SHA) | Prompt commit | Notes |
 |---|---|---|---|---|
-| 2026.11 | not yet cut | (40 characters, filled at release) | (filled at release) | First pinned release. Until this row is filled, only the latest prompt exists |
+| 2026.11 | 2026-11-30 | `40a20a8e076438b228048716bb29c56b8371b292` | the commit that adds this row | First pinned release: #1022, #1023 and #1024 merged |
 
 To cut a release: (1) commit the content, (2) copy that commit's full SHA into a new row
 here and into both pinned prompt copies, (3) commit those three files together. Check
