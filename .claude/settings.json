@@ -23,7 +23,11 @@
       "Bash(git remote add:*)",
       "Bash(git remote set-url:*)",
       "Bash(gh repo edit:*)",
-      "Bash(gh repo create:*)"
+      "Bash(gh repo create:*)",
+      "Bash(curl * | bash)",
+      "Bash(curl * | sh)",
+      "Bash(wget * | bash)",
+      "Bash(wget * | sh)"
     ]
   },
   "hooks": {
