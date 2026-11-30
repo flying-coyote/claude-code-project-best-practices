@@ -19,7 +19,7 @@
 | File | Trigger | What it does |
 |---|---|---|
 | [`claude-code.yml`](claude-code.yml) | PR / issue comment | Claude Code review and `@claude` responses |
-| [`link-checker.yml`](link-checker.yml) | daily cron, PR touching `**.md`, manual | Internal + external link validation, markdown lint, Tier-A source reachability |
+| [`link-checker.yml`](link-checker.yml) | daily cron, every PR (each job's `scope` step skips the work when no Markdown, workflow or script changed), manual | Internal + external link validation, markdown lint, Tier-A source reachability |
 | [`close-superseded-auto-issues.yml`](close-superseded-auto-issues.yml) | manual only | One-shot backlog drain for auto-filed, untriaged issues |
 
 Nothing else. If you are looking for source monitoring, it was deliberately
@@ -34,24 +34,36 @@ not updated with it. The important structure is that **internal** and **external
 link failures are treated differently, because only one of them is this
 repository's to fix.
 
-> **None of these actually block a merge.** `master` is **unprotected**
-> (`protected: false`, checked against the API 2026-08-29), so GitHub has no
-> required-status-check list to enforce. A failing job turns the check red and
-> nothing else — #999 was merged while `test-instruments` was still *running*.
-> The "yes" column below means **the job fails**, not that the merge is stopped.
+> **Two of these block a merge.** Branch protection on `master` (read from the
+> API 2026-11-27) requires `check-internal-links` and `test-instruments` to pass,
+> with the branch up to date (strict); no pull-request review is required and
+> admins are not held to the rule. Until then `master` was unprotected
+> (`protected: false`, checked 2026-08-29) and #999 merged while
+> `test-instruments` was still *running*, which is why the "yes" column below
+> used to mean only that the job fails. For the other jobs it still means that.
 >
-> To make it true: **Settings → Branches → Add branch protection rule** for
-> `master` → *Require status checks to pass before merging* → select
-> `test-instruments` and **`check-internal-links`** — not `check-links`. The
-> deterministic internal gate has been its own job since the 2026-08-29 split;
-> `check-links` is now the ~7-minute external scan whose failing step carries
-> `continue-on-error: true`, so on a PR it cannot go red, and requiring it buys
-> merge latency and no gating. Both jobs sit behind this workflow's
-> `pull_request: paths:` filter, and a required check that never reports holds a
-> PR at *Expected* forever — widen that filter before turning protection on.
-> Until then, read the table as reporting,
-> not gating. This correction exists because the repo asserted the stronger claim
-> for a day — the exact defect it documents, committed by the person documenting it.
+> `check-links` is deliberately not required: it is the ~7-minute external scan
+> whose failing step carries `continue-on-error: true`, so on a PR it cannot go
+> red, and requiring it would add merge latency and no gating. Until 2026-11-29
+> both required jobs sat behind this workflow's `pull_request: paths:` filter,
+> and a required check that never reports holds a PR at *Expected*, so a PR
+> that touched no matching path could not merge. The filter is gone: every job
+> now reports on every PR, and a `scope` step inside `check-internal-links` and
+> `test-instruments` reports success without running the work when the PR
+> changes no Markdown, workflow or script. The non-required jobs read the same
+> scope result and skip. The repo asserted a merge gate for a day in 2026-08
+> before any existed, which is the defect it documents, committed by the person
+> documenting it.
+>
+> **Pinned actions (2026-11-29).** Every `uses:` line in the three workflows
+> names a full commit SHA with the tag in a trailing comment, resolved through
+> the GitHub API (two of the five tags are annotated, so the SHA is the commit
+> the tag object points at, not the tag object). Every `actions/checkout` sets
+> `persist-credentials: false` except the one in `claude-review`, which holds
+> `contents: write` for `@claude` edits and is left as it was until a test run
+> shows the action still pushes without the stored token. To move a pin, resolve
+> the new tag with `gh api repos/<owner>/<repo>/git/ref/tags/<tag>` (and
+> `git/tags/<sha>` when the result is a tag object) rather than typing a SHA.
 
 | Job | Fails on error? | Notes |
 |---|---|---|

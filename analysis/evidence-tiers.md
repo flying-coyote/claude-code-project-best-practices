@@ -119,6 +119,28 @@ sat in eight places at once. A claim that has no frontmatter entry (guidance pro
 qualitative source) keeps its inline citation as before. PLAN.md and ABSORPTION-MAP.md
 predate the ruling and are converted when next edited, not in a sweep.
 
+### Checking citations in agent-drafted text (added 2026-11-29)
+
+Agent-drafted text fails in a few repeatable ways. These rules are single-practitioner
+practice (Tier B, not independently corroborated) plus this repo's own corrections.
+
+1. **Existence is not support.** A source that exists and is on topic may not contain the
+   claim. Open it and find the sentence that carries the claim before citing it.
+2. **Each number is checked against its own source**, not against a sibling doc, a
+   summary or another agent's report. This repo once carried a statistic attributed to a
+   source that does not exist (PLAN.md, re-sourced 2026-08-29).
+3. **Unfamiliar is not fabricated.** An entity newer than the checker's knowledge is
+   verified at its publisher before it is rejected. Record "could not confirm" separately
+   from "contradicted by a named source"; only the second is a refutation.
+4. **An abstract supports only what the abstract says.** A paper read at the abstract is
+   registered as a lead until the full text is read, and its tables are not cited.
+5. **Relayed stays relayed.** A figure that arrived through a summary keeps that label,
+   with who relayed it, until someone re-derives it at the primary.
+6. **Quote the carrying sentence** for a Tier A claim, with a heading or section anchor,
+   so the next reader can find it. Do not cite a line number.
+7. **The checker is not the drafter**, and a blanket "verified" label is not accepted.
+   Each claim records who read what and when.
+
 ## Contradiction Handling
 
 When sources conflict:
@@ -371,7 +393,11 @@ never counts them as expired. Two rules keep this honest: **frozen is a verdict,
 default** — reach for it only when you can name what makes the measurement unrepeatable,
 never to silence a claim you simply do not want to re-check; and a frozen claim is still
 a **dated snapshot**, so it must be cited with its date and its sample, never in the
-present tense.
+present tense. Two cases count as unrepeatable in that sense (added 2026-11-29, from the
+expired-claim disposition of that date): a read of a pinned version or a published
+paper's fixed figure, because the thing read cannot change and the current version is a
+separate claim; and a figure with no located primary, because there is nothing to re-read
+and a new measurement would be recorded as a new claim.
 
 ---
 

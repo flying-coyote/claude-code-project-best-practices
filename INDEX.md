@@ -1,10 +1,10 @@
 # Index
 
-*Auto-generated: 2026-11-03 05:58*
+*Auto-generated: 2026-11-29 19:47*
 
 ## Summary
 
-**Total documents**: 179
+**Total documents**: 182
 
 | Directory | Count |
 |-----------|-------|
@@ -34,7 +34,7 @@
 | archive/skills-v1/examples/ultrathink-analyst/workflows | 3 |
 | archive/specs-v1 | 1 |
 | archive/templates-v1 | 1 |
-| drafts | 6 |
+| drafts | 8 |
 | research | 6 |
 | research/artifacts/2026-07-18-realistic-ladder | 5 |
 | research/artifacts/2026-07-18-realistic-ladder/golden | 2 |
@@ -43,7 +43,7 @@
 | research/artifacts/2026-08-30-claude5-ladder/golden | 2 |
 | research/artifacts/2026-08-30-claude5-ladder/guides | 4 |
 | research/self-audit-2026-06 | 7 |
-| root | 15 |
+| root | 16 |
 | scripts | 1 |
 
 ---
@@ -60,6 +60,7 @@
 - [ONE-LINE-PROMPT.md](ONE-LINE-PROMPT.md)
 - [PLAN.md](PLAN.md)
 - [README.md](README.md)
+- [RELEASES.md](RELEASES.md)
 - [SOURCE-REFRESH-2026-07-09-cowork.md](SOURCE-REFRESH-2026-07-09-cowork.md)
 - [SOURCE-REFRESH-2026-08-19-deepseek-harness.md](SOURCE-REFRESH-2026-08-19-deepseek-harness.md)
 - [SOURCE-REFRESH-2026-11-03.md](SOURCE-REFRESH-2026-11-03.md)
@@ -296,11 +297,13 @@
 ## Drafts
 
 - [ABSORPTION-SCAN-2026-07.md](drafts/ABSORPTION-SCAN-2026-07.md)
+- [ABSORPTION-SCAN-2026-11-evidence.md](drafts/ABSORPTION-SCAN-2026-11-evidence.md)
 - [FAILURE-CAPABLE-LADDER-DESIGN.md](drafts/FAILURE-CAPABLE-LADDER-DESIGN.md)
 - [REDUCTION-PROPOSAL-2026-07.md](drafts/REDUCTION-PROPOSAL-2026-07.md)
 - [RESEARCH-PROMPT-claude5-remeasure.md](drafts/RESEARCH-PROMPT-claude5-remeasure.md)
 - [loop-eng-BCDE-2026-06-16-DRAFT.md](drafts/loop-eng-BCDE-2026-06-16-DRAFT.md)
 - [loop-eng-carry-forwards-2026-06-16-RESULTS.md](drafts/loop-eng-carry-forwards-2026-06-16-RESULTS.md)
+- [tier-ladder-reconciliation-2026-11-09.md](drafts/tier-ladder-reconciliation-2026-11-09.md)
 
 ---
 

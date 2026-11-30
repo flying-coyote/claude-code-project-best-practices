@@ -7,15 +7,6 @@ measurement-claims:
     source: "Claude Code docs — Skills § Skill descriptions are cut short (code.claude.com/docs/en/skills), read 2026-11-04. Prior (2026-03-19): 'Skills consume ~2% of context budget each', citing 'Anthropic documentation'; the current page gives 1% for the whole listing and uses 2% only as an example of raising it."
     date: "2026-11-04"
     revalidate: "2027-05-04"
-  - claim: "60% context fill is a practitioner INTERVENTION HEURISTIC, not a measured degradation onset. Published benchmarks put onset far earlier and model-specific — roughly 16-64k tokens, ~20-50% on a 1M-context model. Carried here as 'Quality degrades at 60% context capacity' until 2026-08-29, which is precisely the misreading behavioral-insights.md corrected on 2026-05-30."
-    source: "Boris Cherny (March 2026, Tier C usage heuristic; the originally-cited page now 403s). Reclassification and benchmark basis: analysis/behavioral-insights.md 'Revalidation (2026-05-30)' — arXiv:2601.15300, Fiction.liveBench, NoLiMa (ICML 2025), arXiv:2510.05381. Same derivative-drift shape as the MCP-latency entry below, corrected 2026-08-29 for the same reason: a sibling doc's correction that this doc never read."
-    date: "2026-05-30"
-    revalidate: "2026-11-30"
-    tier: C
-  - claim: "MCP servers add 300-800ms baseline latency"
-    source: "Nate B. Jones, via analysis/mcp-patterns.md — this doc restates that figure, it does not measure it. Corrected 2026-08-29: the entry previously read source 'MCP patterns analysis' with date 2026-03-01, i.e. it cited a sibling doc and re-dated the figure four months FORWARD of the original 2025-10-15 measurement, so the derived copy looked fresher than its own source and carried an earlier revalidate date than the claim it depends on. Dates and source now inherited from the original. Left expired 2026-11-04: no cheap primary re-check exists for a Tier C latency figure; needs a measurement or a located primary."
-    date: "2025-10-15"
-    revalidate: "2026-10-15"
 status: PRODUCTION
 last-verified: "2026-07-10"
 evidence-tier: Mixed
@@ -147,7 +138,7 @@ When domain knowledge lives in external systems, MCP servers provide live lookup
 | Stable, manageable size | No | Yes (much faster) |
 | Needs to work offline | No | Yes |
 
-**Decision principle**: MCP for data that's dynamic or authoritative-at-source, file-based for stable reference material. MCP adds 300-800ms latency per call — fine for lookups, not for high-frequency access. (The 300-800ms figure is Nate B. Jones's, restated here from [`mcp-patterns.md`](mcp-patterns.md) — this doc does not measure it. Until 2026-08-29 the frontmatter entry cited *"MCP patterns analysis"* and dated the figure 2026-03-01, four months **later** than the 2025-10-15 original, so the restatement carried a fresher date than the measurement it depends on. A worked instance of the citation-cascade drift [`evidence-tiers.md`](evidence-tiers.md) § Calibration Gaps describes in the abstract.)
+**Decision principle**: MCP for data that's dynamic or authoritative-at-source, file-based for stable reference material. MCP adds 300-800ms latency per call — fine for lookups, not for high-frequency access. (The 300-800ms figure is Nate B. Jones's, restated here from [`mcp-patterns.md`](mcp-patterns.md), which carries it as a historical Tier C figure with no located primary; this doc does not measure it and, from 2026-11-29, does not carry its own frontmatter entry for it, so the derived copy has no clock of its own. The 60% context-fill heuristic is handled the same way: its reclassification as a Tier C intervention heuristic lives in [`behavioral-insights.md`](behavioral-insights.md), Gaps, and this doc cites it there rather than carrying a dated copy. Until 2026-08-29 the frontmatter entry cited *"MCP patterns analysis"* and dated the figure 2026-03-01, four months **later** than the 2025-10-15 original, so the restatement carried a fresher date than the measurement it depends on. A worked instance of the citation-cascade drift [`evidence-tiers.md`](evidence-tiers.md) § Calibration Gaps describes in the abstract.)
 
 ---
 

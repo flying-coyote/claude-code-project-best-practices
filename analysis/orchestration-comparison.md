@@ -5,6 +5,11 @@ applies-to-signals: [harness-custom-agents, harness-background-tasks, harness-dy
 last-verified: 2026-08-13
 revalidate-by: 2026-12-15
 status: PRODUCTION
+measurement-claims:
+  - claim: "Claude Code with dynamic concurrency on against off (Li et al., Table 3): SWE-bench Verified task pass 59.0% against 83.0%, 27.8 against 17.5 minutes; RepoZero 26.7% against 42.7%; NL2Repo 65.4% against 57.7% (26 tasks); ProgramBench 0.0% against 0.0%; LoopsBench 21.4% against 7.1% (28 tasks). Across the three agents studied, mean token use with concurrency was 1.41 to 3.31 times sequential."
+    source: "Li, Li, Jiang, Lou, 'When Sub-Agents Work in Parallel', arXiv:2610.10263v1, Tables 1, 3 and 4, Section 6.2 (taxonomy) and the implications-for-practitioners paragraph, read 2026-11-29 at arxiv.org/html/2610.10263v1. Preprint, one study, 354 tasks, 2,124 executions."
+    date: "2026-11-29"
+    revalidate: "2027-05-29"
 ---
 
 # Orchestration Approaches: Comparative Analysis
@@ -32,7 +37,9 @@ Single task, single session?
   -> NO orchestration needed. Use the main agent directly.
 
 Task needs parallel research?
-  -> Native subagents. Zero setup — see the official sub-agents docs.
+  -> Native subagents for read-only fan-out. Nothing to install, but not free:
+     test the task class first and keep writes in one agent
+     (see Measured Orchestration Overhead and the official sub-agents docs).
 
 Multi-session project with state continuity?
   -> GSD pattern (STATE.md externalization).
@@ -330,6 +337,46 @@ Measured token and time costs for a **simple greenfield web app task** across th
 
 The overhead numbers are real, but the scenarios where orchestration tools claim differentiation were not tested. Do not use this data to dismiss orchestration for complex work.
 
+### Controlled study: parallel subagents on and off (added 2026-11-29)
+
+Li et al. ran three coding agents with their native dynamic concurrency enabled and
+disabled on 354 tasks from one bounded benchmark and four long-horizon ones (Tier B;
+preprint, one study; provenance in frontmatter). The Claude Code columns:
+
+| Benchmark (tasks) | Task pass, sequential | Task pass, concurrent | Time, sequential to concurrent (min) | Tokens, sequential to concurrent (M) |
+|---|---|---|---|---|
+| SWE-bench Verified (100), bounded | 83.0% | 59.0% | 17.5 to 27.8 | 1.02 to 2.14 |
+| RepoZero (150), long-horizon | 42.7% | 26.7% | 29.0 to 39.3 | 2.42 to 4.03 |
+| NL2Repo (26), long-horizon | 57.7% | 65.4% | 34.3 to 39.0 | 6.53 to 8.55 |
+| ProgramBench (50), long-horizon | 0.0% | 0.0% | 38.7 to 38.9 | 6.18 to 6.02 |
+| LoopsBench (28), sustained repository evolution | 7.1% | 21.4% | 74.8 to 91.5 | 15.52 to 21.73 |
+
+How to read it. Concurrency lowered Claude Code's pass rate on the bounded benchmark and
+on the largest long-horizon set, and raised it on the two smallest sets, where the
+LoopsBench gain is six tasks against two. Time rose on all five benchmarks, though only
+from 38.7 to 38.9 minutes on ProgramBench, and tokens rose on the other four. The authors' own conclusion is that dynamic concurrency
+"should be enabled selectively rather than by default".
+
+The failure analysis is the part a team can act on. In 650 reviewed concurrent
+trajectories the authors counted 804 failure-pattern instances: shared state and merge
+problems 33.2%, execution governance 29.0%, task orchestration 28.5%, global context
+management 9.3%. Concurrent writes alone were 26.5% of all instances. That supports one
+rule ahead of any other: fan out reads, and keep writes to shared files in one agent.
+
+**Limits.** One preprint. The agents ran their vendor's dynamic workflow feature at the
+versions the paper names, on benchmark tasks, and the two sets where concurrency helped
+Claude Code have 26 and 28 tasks. Nothing here was re-run for this doc.
+
+**Fable 5.2 note (Tier A for the behaviour, C for the measured effect).** The Fable 5.2
+prompting guide says how much the model delegates "depends on your harness and tasks":
+with a minimal subagent tool on short tasks it "rarely started a subagent", and in an
+agentic coding product whose prompts invite delegation "it delegated readily". At `xhigh`
+and `max` effort Anthropic saw it use subagents to review its own work. The guide's
+advice is to check which model subagents use by default, because "subagents can account
+for a large part of what a session costs", and to change the subagent tool's description
+only if the model delegates more than the tasks need; in Anthropic's testing at `high`
+effort a longer description about cost "roughly halved the number of subagents".
+
 ---
 
 ## Production Evidence (7-Repo Portfolio)
@@ -370,13 +417,15 @@ Two data points survive from the now-superseded native-mechanism sections for sc
 - Boris Cherny: premature-orchestration principle (March 2026)
 - Anthropic: Advisor strategy benchmark claims (April 2026)
 - [What's new — Claude Opus 5](https://platform.claude.com/docs/en/about-claude/models/whats-new-opus-5) (released 2026-07-24, `claude-opus-5`, $5/$25; fetched 2026-08-13) — "In multi-agent frameworks, it delegates to subagents more readily"; "verifies its own work without being told to"; carried-over verification instructions "cause over-verification."
-- [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5) (fetched 2026-08-13) — recommends capping subagent delegation explicitly.
+- [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5) (fetched 2026-08-13) — recommends capping subagent delegation explicitly
+- [Prompting Claude Fable 5.2](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2), "Set expectations for subagents" (read 2026-11-29): Tier A for the delegation behaviour described, Tier C with vendor bias flagged for Anthropic's own measured effect (the halved subagent count).
 - Claude Code changelog v2.1.219 (2026-07-24) — "Subagents can now spawn nested subagents up to depth 3 by default (was 1)."
 - [deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness) — `subagent-claude-code` opt-in provider (`packages/subagent/subagent-claude-code/README.md`); Tier A for its own docs/code (added 2026-08-19)
 - [Agent SDK: Claude Code features](https://code.claude.com/docs/en/agent-sdk/claude-code-features) — omitting `settingSources` loads user + project + local settings and CLAUDE.md relative to cwd (added 2026-08-19)
 - [tupils1/protocol-siftpp](https://github.com/tupils1/protocol-siftpp) — Protocol SIFT++, SANS "Find Evil!" finalist; DeepSeek model behind the Anthropic-compatible Messages API in a Claude Code-shaped harness (added 2026-08-19)
 
 **Tier B (Validated)**:
+- Li, Li, Jiang and Lou, ["When Sub-Agents Work in Parallel: The Promises and Pitfalls of Dynamic Concurrency in Long-Horizon Coding Tasks"](https://arxiv.org/abs/2610.10263), arXiv:2610.10263v1 (preprint, one study; Tables 1, 3 and 4, Section 6.2 and the implications-for-practitioners paragraph read 2026-11-29): controlled concurrency on/off comparison across three agents
 - [glittercowboy/get-shit-done](https://github.com/glittercowboy/get-shit-done) — GSD orchestration. STATE.md for cross-session memory, fresh context per executor, .planning/ directory structure. README advises "overkill for simple tasks."
 - [skribblez2718/caii](https://github.com/skribblez2718/caii) — CAII cognitive agents
 - Google TTD-DR Paper — Self-Evolution Algorithm
@@ -402,7 +451,7 @@ Two data points survive from the now-superseded native-mechanism sections for sc
 
 ---
 
-*Last updated: 2026-11-03 (new subsection: per-subagent model, effort and scope as first-party configuration — v2.1.251/257/271/277/292/302/316 — plus concurrent sessions on one checkout, git's per-worktree index, and pathspec commits; then single-practitioner observations from the maintainer's long-running project: a dissenting delegation default, phase-whole resume, per-spawn model/effort and read-only finders, single-writer logs, and a new subsection on briefing a session that shares none of your context). Prior: 2026-08-19 (delta additions only, SOURCE-REFRESH-2026-08-19-deepseek-harness.md: dsh subsection — Claude Code as worker under a non-Anthropic orchestrator, with the settingSources governance envelope; cross-model-family review gains its first shipped stacks in both directions. The `second-runtime-present` signal routes to harness-engineering + safety-and-sandboxing, not here — this doc cross-references it in prose only, keeping frontmatter in sync with the AUDIT-CONTEXT routing row. Frontmatter last-verified unchanged — no full-doc reverification.) Prior: 2026-08-13 (currency section — Opus 5 delegates more readily and Anthropic's prompting guide says cap it; nested-subagent default depth 1→3 in Claude Code v2.1.219; Opus 5 self-verification may make scripted verification sub-agents redundant. Added two cross-model-family orchestration patterns alongside the Wiggins row: advisor/executor tier split (Osmani relay of Anthropic guidance, Tier B) and Willison's keep-judgment-in-the-main-loop rule (Tier B). Sources updated; `last-verified` → 2026-08-13. No `model-version-*` signal added — this doc's applies-to-signals carry no model-version keys.). Prior: 2026-07-16 (Absorption Scan 2026-07 §1 — framework-selection-guide.md merged in: five-framework selection table, Claude-Flow and RLM sections, universally useful patterns, selection anti-patterns and summary; CRISPY/Horthy content flagged upstream-frozen; ECC URL corrected to affaan-m). Prior: 2026-07-10 (Reduction Phase 4 — native-mechanism half collapsed to the official docs; added the Errorta/Jon Wiggins cross-model-family-review paragraph; measured numbers and portfolio evidence preserved). Prior: 2026-06-15 (dynamic workflows; subagent 5-levels-deep recursion; `harness-dynamic-workflows`/`harness-background-tasks` signals). Prior: April 2026.*
+*Last updated: 2026-11-29 (controlled study of parallel subagents on and off, Li et al. arXiv:2610.10263, Table 3 read at arXiv; Fable 5.2 delegation note from the prompting guide; the "Zero setup" branch of the decision tree rewritten to say setup is free and cost is not). Prior: 2026-11-03 (new subsection: per-subagent model, effort and scope as first-party configuration — v2.1.251/257/271/277/292/302/316 — plus concurrent sessions on one checkout, git's per-worktree index, and pathspec commits; then single-practitioner observations from the maintainer's long-running project: a dissenting delegation default, phase-whole resume, per-spawn model/effort and read-only finders, single-writer logs, and a new subsection on briefing a session that shares none of your context). Prior: 2026-08-19 (delta additions only, SOURCE-REFRESH-2026-08-19-deepseek-harness.md: dsh subsection — Claude Code as worker under a non-Anthropic orchestrator, with the settingSources governance envelope; cross-model-family review gains its first shipped stacks in both directions. The `second-runtime-present` signal routes to harness-engineering + safety-and-sandboxing, not here — this doc cross-references it in prose only, keeping frontmatter in sync with the AUDIT-CONTEXT routing row. Frontmatter last-verified unchanged — no full-doc reverification.) Prior: 2026-08-13 (currency section — Opus 5 delegates more readily and Anthropic's prompting guide says cap it; nested-subagent default depth 1→3 in Claude Code v2.1.219; Opus 5 self-verification may make scripted verification sub-agents redundant. Added two cross-model-family orchestration patterns alongside the Wiggins row: advisor/executor tier split (Osmani relay of Anthropic guidance, Tier B) and Willison's keep-judgment-in-the-main-loop rule (Tier B). Sources updated; `last-verified` → 2026-08-13. No `model-version-*` signal added — this doc's applies-to-signals carry no model-version keys.). Prior: 2026-07-16 (Absorption Scan 2026-07 §1 — framework-selection-guide.md merged in: five-framework selection table, Claude-Flow and RLM sections, universally useful patterns, selection anti-patterns and summary; CRISPY/Horthy content flagged upstream-frozen; ECC URL corrected to affaan-m). Prior: 2026-07-10 (Reduction Phase 4 — native-mechanism half collapsed to the official docs; added the Errorta/Jon Wiggins cross-model-family-review paragraph; measured numbers and portfolio evidence preserved). Prior: 2026-06-15 (dynamic workflows; subagent 5-levels-deep recursion; `harness-dynamic-workflows`/`harness-background-tasks` signals). Prior: April 2026.*
 <!-- graphify-footer:start -->
 
 ## Related (from graph)

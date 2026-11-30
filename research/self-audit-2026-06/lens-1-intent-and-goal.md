@@ -6,7 +6,7 @@ prompts:
   - "Fable #9 ikigai/big-picture"
   - "Fable #13 the-one-real-constraint"
 date: 2026-06-21
-repo: /home/jerem/claude-code-project-best-practices
+repo: ~/claude-code-project-best-practices
 convergence: single-source
 ---
 

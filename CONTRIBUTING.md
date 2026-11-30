@@ -233,6 +233,9 @@ Before submitting, verify:
 - [ ] Links are valid and working
 - [ ] No typos or grammar errors
 - [ ] Changes align with existing voice/style
+- [ ] Every figure was re-derived at its own primary source by someone other than the drafter (see evidence-tiers.md, "Checking citations in agent-drafted text")
+- [ ] Each source is marked read, abstract only, or relayed; nothing relayed or abstract-only carries a cited number
+- [ ] Any audit, review or ruling file this pass acts on has its status column updated, and a cell says "landed" only with a commit that touches the files the item names
 
 ### 6. PR Description Template
 

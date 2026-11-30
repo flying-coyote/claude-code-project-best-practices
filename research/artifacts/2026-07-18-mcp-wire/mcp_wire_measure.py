@@ -12,7 +12,7 @@ import time
 SERVERS = {
     "gworkspace": ["uvx", "workspace-mcp", "--single-user", "--tools", "gmail", "drive", "docs"],
     "playwright": ["npx", "@playwright/mcp@latest", "--isolated"],
-    "best-practices": ["/home/jerem/claude-code-project-best-practices/mcp-server/.venv/bin/python", "-m", "best_practices_mcp.server"],
+    "best-practices": ["~/claude-code-project-best-practices/mcp-server/.venv/bin/python", "-m", "best_practices_mcp.server"],
 }
 
 
@@ -44,7 +44,7 @@ def measure(name, cmd):
     try:
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                 stderr=subprocess.DEVNULL,
-                                cwd="/home/jerem/claude-code-project-best-practices")
+                                cwd="~/claude-code-project-best-practices")
     except FileNotFoundError as e:
         return {"server": name, "error": str(e)}
     deadline = time.time() + 120

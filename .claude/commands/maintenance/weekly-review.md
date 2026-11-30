@@ -29,6 +29,7 @@ Conduct the weekly review of project status and documentation currency. This pro
    - Confirm SOURCES-QUICK-REFERENCE.md's "Last Updated" footer names the same curation pass as SOURCES.md; if they diverge, flag which one is behind.
    - Skim the **Unverified / pending revalidation** section at the end of SOURCES.md for items whose stated revalidation condition has come due this week.
    - Run `python3 scripts/check-measurement-expiry.py --changed-files` and record the full expired count from its summary line (it reports without failing; CI fails a PR only for expired claims in the files that PR changes).
+   - Run `python3 scripts/check-doc-revalidation.py` and record the overdue count (added 2026-11-29; report mode, it does not fail on overdue docs). Revalidate the oldest batch first, and re-tier those docs under Decision 15 in the same pass.
    - Record branch protection and stale branches: `gh api repos/flying-coyote/claude-code-project-best-practices/branches/master --jq .protected` and `git ls-remote --heads origin` (any head other than master that is fully merged is a reap candidate; check `git cherry origin/master origin/<branch>` first).
    - **Read the upstream release surfaces for anything new since the last review.**
      PLAN.md's Review Cadence table has always named this step as the mechanism for
@@ -43,6 +44,11 @@ Conduct the weekly review of project status and documentation currency. This pro
        new posts since the date recorded in SOURCES.md's `**Last curated**` line.
      - <https://code.claude.com/docs/en/changelog> — Claude Code releases since
        the version SOURCES.md last registered.
+     - <https://github.com/anthropics/claude-code/security/advisories> (added
+       2026-11-29): advisories published since the last review. For each, open the
+       page, record affected and patched versions in SOURCES.md, and check whether a
+       doc cites the affected control as enforcing; an advisory against a control
+       this repo recommends gets a line in that doc the same week.
      Register anything load-bearing in SOURCES.md with its tier, and open a PLAN row
      for anything that contradicts a live claim. Finding nothing is a valid outcome
      and does not need recording; asserting the check happened without running it is

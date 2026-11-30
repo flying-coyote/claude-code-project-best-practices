@@ -1,7 +1,7 @@
 ---
 measurement-claims:
-  - claim: "12/12 known configuration issues detected in Hoosier Energy ground truth (100% detection rate, target >=80%)"
-    source: "Direct analysis — health-inventory tests/test_engine.py. Frozen 2026-11-04: health-inventory is unreachable from the maintainer's accounts and has no local clone, so the test cannot be re-run. The third-brain H-CONFIG-01 confidence history (2026-04-04 row) records the same 12/12, which corroborates the record but is not a re-run."
+  - claim: "12/12 known configuration issues detected in a customer's ground truth (100% detection rate, target >=80%)"
+    source: "Direct analysis — sensor-health tests/test_engine.py. Frozen 2026-11-04: sensor-health is unreachable from the maintainer's accounts and has no local clone, so the test cannot be re-run. The research-hub H-CONFIG-01 confidence history (2026-04-04 row) records the same 12/12, which corroborates the record but is not a re-run."
     date: "2026-04-06"
     revalidate: never   # unrepeatable — source repo unreachable
 status: PRODUCTION
@@ -14,9 +14,9 @@ revalidate-by: 2026-10-06
 
 # Automated Config Assessment: Baseline-Deviation-Remediation Pattern
 
-> **Collapsed 2026-07-10 (Reduction Phase 4).** The config-assessment slice went native (claude doctor + /checkup v2.1.205; fewer-permission-prompts + update-config skills). Kept delta: the baseline-deviation-remediation pattern and the Hoosier 12/12 ground-truth measurement.
+> **Collapsed 2026-07-10 (Reduction Phase 4).** The config-assessment slice went native (claude doctor + /checkup v2.1.205; fewer-permission-prompts + update-config skills). Kept delta: the baseline-deviation-remediation pattern and the customer 12/12 ground-truth measurement.
 
-**Evidence Tier**: A — Direct production analysis of the health-inventory deviation engine + third-brain hypothesis validation.
+**Evidence Tier**: A — Direct production analysis of the sensor-health deviation engine + research-hub hypothesis validation.
 
 ## Purpose
 
@@ -28,9 +28,9 @@ Three layers, in sequence: a baseline specification (e.g., YAML) formalizes expe
 
 The pattern generalizes beyond NDR sensor configuration to any domain where compliance must be assessed at scale against a formalized baseline — cloud infrastructure compliance (CIS benchmarks), database configuration audit, network device hardening, application security posture. For Claude Code's own configuration, the pattern is now native: `claude doctor` / `/checkup` run the deviation-detection layer, and the bundled `fewer-permission-prompts` and `update-config` skills run the remediation layer. Convergence for this function stays **single-source** (ruled 2026-07-16): the vendor tooling is install-health checking for Claude Code's own setup, not the generalized baseline→deviation→remediation assessment substance this doc keeps, so it does not count as an external exemplar — adopting new infrastructure on this pattern requires converged status or an explicit owner exception.
 
-## Hoosier Energy Ground Truth (Measurement Note)
+## Customer Ground Truth (Measurement Note)
 
-The Hoosier Energy MNDR review identified 12 specific configuration issues across 16 sensors. The health-inventory deviation engine (`lib/config_assessment/`, validated via `tests/test_engine.py`) detected all 12. Five of the findings carry a measured value beyond the issue label itself:
+A customer's managed-detection review identified 12 specific configuration issues across 16 sensors. The sensor-health deviation engine (`lib/config_assessment/`, validated via `tests/test_engine.py`) detected all 12. Five of the findings carry a measured value beyond the issue label itself:
 
 - **Missed bytes**: Bartholomew sensor at 54.84% average — more than half of TCP streams incomplete
 - **No-three-way**: fleet at 98.81% peak — cannot determine connection initiator
@@ -61,16 +61,16 @@ Full table, all 12:
 
 ### Tier A (Direct Production Observation)
 
-- health-inventory deviation engine (April 2026) — `lib/config_assessment/`, validated against `tests/test_engine.py`
-- third-brain H-CONFIG-01 hypothesis (April 2026) — source of the Hoosier ground-truth dataset
+- sensor-health deviation engine (April 2026) — `lib/config_assessment/`, validated against `tests/test_engine.py` (the repositories are private and appear under generic labels since 2026-11-29)
+- research-hub H-CONFIG-01 hypothesis (April 2026) — source of the customer ground-truth dataset
 
 ### Tier B (Validated / Expert Practitioner)
 
-- Hoosier Energy MNDR review findings — ground truth dataset for validation (12 known issues, 16 sensors)
+- Customer managed-detection review findings — ground truth dataset for validation (12 known issues, 16 sensors)
 
 ## Related Analysis
 
-- [Agent-Driven Development](./agent-driven-development.md) — health-inventory as a Level 2 (Standard Infrastructure) example
+- [Agent-Driven Development](./agent-driven-development.md) — sensor-health as a Level 2 (Standard Infrastructure) example
 - [Harness Engineering](./harness-engineering.md) — diagnostic framework applied to config-assessment development
 
 ---

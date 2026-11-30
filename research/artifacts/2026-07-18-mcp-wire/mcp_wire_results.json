@@ -59,6 +59,6 @@
  },
  {
   "server": "best-practices",
-  "error": "[Errno 2] No such file or directory: '/home/jerem/claude-code-project-best-practices/mcp-server/.venv/bin/python'"
+  "error": "[Errno 2] No such file or directory: '~/claude-code-project-best-practices/mcp-server/.venv/bin/python'"
  }
 ]

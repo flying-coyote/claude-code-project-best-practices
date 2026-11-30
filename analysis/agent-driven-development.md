@@ -3,24 +3,24 @@ version-requirements:
   claude-code: "v2.1.0+"
 version-last-verified: "2026-04-06"
 measurement-claims:
-  - claim: "100% agent co-authored commits across 81 commits in third-brain knowledge management hub"
-    source: "Direct git history analysis — third-brain repository. Re-verified 2026-11-04: git log through 2026-04-06 00:57 -0400 reproduces 81 commits (the 81st commit is 00:57; the next lands 05:08), all carrying a Co-Authored-By trailer; full history now 201/202, repo dormant since 2026-06-22. Counts only; the repo is private."
+  - claim: "100% agent co-authored commits across 81 commits in research-hub knowledge management hub"
+    source: "Direct git history analysis — research-hub repository. Re-verified 2026-11-04: git log through 2026-04-06 00:57 -0400 reproduces 81 commits (the 81st commit is 00:57; the next lands 05:08), all carrying a Co-Authored-By trailer; full history now 201/202, repo dormant since 2026-06-22. Counts only; the repo is private."
     date: "2026-04-06"
     revalidate: "2027-11-04"
-  - claim: "95% agent co-authored commits (83/87) with PreToolUse security enforcement in mndr-review-automation"
-    source: "Direct git history analysis — mndr-review-automation repository. Frozen 2026-11-04: mndr-review-automation is not reachable from the maintainer's accounts (gh repo view fails under flying-coyote and JW-Corelight) and no local clone exists, so the count cannot be re-run. Dated snapshot; cite with its date."
+  - claim: "95% agent co-authored commits (83/87) with PreToolUse security enforcement in review-pipeline"
+    source: "Direct git history analysis — review-pipeline repository. Frozen 2026-11-04: review-pipeline is not reachable from the maintainer's accounts (gh repo view fails under both) and no local clone exists, so the count cannot be re-run. Dated snapshot; cite with its date."
     date: "2026-04-06"
     revalidate: never   # unrepeatable — source repo unreachable
-  - claim: "22 commits in a single day during focused agent session (mndr-review-automation, 2026-03-31)"
-    source: "Direct git history analysis — mndr-review-automation repository. Frozen 2026-11-04: mndr-review-automation is not reachable from the maintainer's accounts (gh repo view fails under flying-coyote and JW-Corelight) and no local clone exists, so the count cannot be re-run. Dated snapshot; cite with its date."
+  - claim: "22 commits in a single day during focused agent session (review-pipeline, 2026-03-31)"
+    source: "Direct git history analysis — review-pipeline repository. Frozen 2026-11-04: review-pipeline is not reachable from the maintainer's accounts (gh repo view fails under both) and no local clone exists, so the count cannot be re-run. Dated snapshot; cite with its date."
     date: "2026-04-06"
     revalidate: never   # unrepeatable — source repo unreachable
-  - claim: "Progressive infrastructure maturity from 0 harness components (tme-mcp-server, 10% co-authored) to full harness (mndr-review-automation, 95% co-authored)"
-    source: "Direct portfolio analysis — 7 repositories. Frozen 2026-11-04: both endpoints of the comparison (tme-mcp-server, mndr-review-automation) are unreachable from the maintainer's accounts and have no local clone, so the rates cannot be re-run. Dated snapshot; cite with its date."
+  - claim: "Progressive infrastructure maturity from 0 harness components (mcp-server-b, 10% co-authored) to full harness (review-pipeline, 95% co-authored)"
+    source: "Direct portfolio analysis — 7 repositories. Frozen 2026-11-04: both endpoints of the comparison (mcp-server-b, review-pipeline) are unreachable from the maintainer's accounts and have no local clone, so the rates cannot be re-run. Dated snapshot; cite with its date."
     date: "2026-04-06"
     revalidate: never   # unrepeatable — source repos unreachable
   - claim: "Hub-spoke cross-repo coordination tracking 4 repos with 120 commits in 14 days"
-    source: "Direct analysis — third-brain cross-repo-progress.json. Re-verified 2026-11-04 against the file as committed at dfb1294 (timestamp 2026-04-03): summary.total_repos 4, total_recent_commits 120."
+    source: "Direct analysis — research-hub cross-repo-progress.json. Re-verified 2026-11-04 against the file as committed at dfb1294 (timestamp 2026-04-03): summary.total_repos 4, total_recent_commits 120."
     date: "2026-04-06"
     revalidate: "2027-11-04"
 status: PRODUCTION
@@ -50,19 +50,19 @@ This document reports **quantified evidence of agent-driven development in pract
 
 ## The Portfolio: 7 Repositories as Evidence
 
-All evidence comes from a single-developer portfolio of production repositories, providing controlled comparison of agent-driven development across different project types and maturity levels.
+All evidence comes from a single-developer portfolio of production repositories, providing controlled comparison of agent-driven development across different project types and maturity levels. The repositories are private, so they appear here under generic labels (renamed 2026-11-29); the counts are unchanged.
 
 | Repository | Domain | Commits | Co-authored | Co-auth % | Infrastructure |
 |-----------|--------|---------|-------------|-----------|----------------|
-| third-brain | Knowledge management hub | 81 | 81 | 100% | Full (hooks, rules, scheduled tasks, cross-repo tracking) |
-| mndr-review-automation | MNDR review pipeline | 87 | 83 | 95% | Full (PreToolUse security, specialized agents, 1,216 tests) |
-| health-inventory | Sensor monitoring | 143 | 109 | 76% | Standard (hooks, rules, scheduled pipeline) |
-| zeek-iceberg-demo | Data pipeline reference | 24 | 24+ | ~100% | Standard (hooks, commands, demo workflows) |
-| network-visualization-services | PS service framework | 19 | 15 | 78% | Minimal+ (hooks, cross-repo permissions, engagement commands) |
-| Splunk-db-connect-benchmark | Performance testing | 13 | 10 | 76% | Minimal+ (hooks, validation commands) |
-| tme-mcp-server | MCP server infrastructure | 89 | 9 | 10% | None (no CLAUDE.md, no hooks, no rules) |
+| research-hub | Knowledge management hub | 81 | 81 | 100% | Full (hooks, rules, scheduled tasks, cross-repo tracking) |
+| review-pipeline | Managed-detection review pipeline | 87 | 83 | 95% | Full (PreToolUse security, specialized agents, 1,216 tests) |
+| sensor-health | Sensor monitoring | 143 | 109 | 76% | Standard (hooks, rules, scheduled pipeline) |
+| lakehouse-demo | Data pipeline reference | 24 | 24+ | ~100% | Standard (hooks, commands, demo workflows) |
+| service-framework | PS service framework | 19 | 15 | 78% | Minimal+ (hooks, cross-repo permissions, engagement commands) |
+| siem-benchmark | Performance testing | 13 | 10 | 76% | Minimal+ (hooks, validation commands) |
+| mcp-server-b | MCP server infrastructure | 89 | 9 | 10% | None (no CLAUDE.md, no hooks, no rules) |
 
-**Key observation**: tme-mcp-server's 10% co-authoring rate versus mndr-review-automation's 95% is not a model capability difference — both use the same Claude Code. The difference is entirely harness infrastructure. This directly validates the [Harness Engineering](./harness-engineering.md) thesis: "The model is not the bottleneck; the harness is."
+**Key observation**: mcp-server-b's 10% co-authoring rate versus review-pipeline's 95% is not a model capability difference — both use the same Claude Code. The difference is entirely harness infrastructure. This directly validates the [Harness Engineering](./harness-engineering.md) thesis: "The model is not the bottleneck; the harness is."
 
 **Session infrastructure prevalence**: SessionStart hooks appear in 5 of 7 repos, CLAUDE.md in 6 of 7, domain rules files in 3 of 7, and Stop hooks in 3 of 7 — adoption tracks the maturity levels below, not project age.
 
@@ -80,7 +80,7 @@ Adjacent canon: Addy Osmani's Agentic Autonomy Levels (addyosmani.com, 2026) is 
 
 #### Level 0: No Infrastructure
 
-**Example**: tme-mcp-server (89 commits, 10% co-authored)
+**Example**: mcp-server-b (89 commits, 10% co-authored)
 
 No CLAUDE.md, no hooks, no rules, no commands. Agent-driven development is possible but friction-heavy — the agent must rediscover project context every session and has no guardrails against convention violations.
 
@@ -88,7 +88,7 @@ No CLAUDE.md, no hooks, no rules, no commands. Agent-driven development is possi
 
 #### Level 1: Minimal Infrastructure
 
-**Example**: Splunk-db-connect-benchmark (13 commits, 76% co-authored)
+**Example**: siem-benchmark (13 commits, 76% co-authored)
 
 CLAUDE.md (210 lines) + SessionStart hook + validation commands. The agent knows what the project is, gets context at session start, and has commands to verify its work (`/validate`, `/status`, `/benchmark`).
 
@@ -98,7 +98,7 @@ CLAUDE.md (210 lines) + SessionStart hook + validation commands. The agent knows
 
 #### Level 2: Standard Infrastructure
 
-**Example**: health-inventory (143 commits, 76% co-authored)
+**Example**: sensor-health (143 commits, 76% co-authored)
 
 CLAUDE.md + SessionStart/Stop hooks + domain rules (4 files). The agent operates within documented conventions and checks for uncommitted work before ending sessions. Rules files encode domain knowledge: sensor inventory naming (`<type>_YYYY-MM.csv`), health score thresholds (CRITICAL <75, WARNING <85), collector inheritance patterns.
 
@@ -108,13 +108,13 @@ CLAUDE.md + SessionStart/Stop hooks + domain rules (4 files). The agent operates
 
 #### Level 3: Full Harness
 
-**Example**: mndr-review-automation (87 commits, 95% co-authored)
+**Example**: review-pipeline (87 commits, 95% co-authored)
 
 CLAUDE.md (166 lines) + PreToolUse security hooks + domain rules + specialized agents + 1,216 tests. Security boundaries are enforced programmatically (not by instruction), specialized agents handle domain-specific review tasks, and comprehensive tests validate every pipeline stage.
 
 **Components**: CLAUDE.md, PreToolUse hooks, rules, custom agents, comprehensive test suites, cross-repo integration
 
-**Full harness infrastructure from mndr-review-automation**:
+**Full harness infrastructure from review-pipeline**:
 
 | Component | Implementation | Purpose |
 |-----------|---------------|---------|
@@ -129,7 +129,7 @@ CLAUDE.md (166 lines) + PreToolUse security hooks + domain rules + specialized a
 
 ### Maturity Progression is Not Linear
 
-The co-authoring data reveals a counterintuitive pattern: **Level 2 (Standard) repos don't necessarily have higher co-authoring rates than Level 1 (Minimal)**. health-inventory (Level 2) is at 76% — the same as Splunk-db-connect-benchmark (Level 1). The jump happens at Level 3: mndr-review-automation reaches 95%.
+The co-authoring data reveals a counterintuitive pattern: **Level 2 (Standard) repos don't necessarily have higher co-authoring rates than Level 1 (Minimal)**. sensor-health (Level 2) is at 76% — the same as siem-benchmark (Level 1). The jump happens at Level 3: review-pipeline reaches 95%.
 
 **Diagnostic**: If your co-authoring rate plateaus despite adding hooks and rules, the bottleneck is likely missing validation infrastructure (tests, quality checks) rather than missing configuration. The agent can follow conventions but can't verify its own output without test suites.
 
@@ -137,31 +137,31 @@ The co-authoring data reveals a counterintuitive pattern: **Level 2 (Standard) r
 
 ## Cross-Repo Coordination Patterns
 
-third-brain operates as a coordination hub tracking multiple spoke repositories. Its `cross-repo-progress.json` maintains real-time state:
+research-hub operates as a coordination hub tracking multiple spoke repositories. Its `cross-repo-progress.json` maintains real-time state:
 
 ```json
 {
   "repos": {
-    "third-brain": { "role": "hub", "recent_commits_14d": 22 },
-    "mndr-review-automation": { "role": "spoke", "recent_commits_14d": 74 },
-    "behavior-analytics": { "role": "spoke", "recent_commits_14d": 3 },
+    "research-hub": { "role": "hub", "recent_commits_14d": 22 },
+    "review-pipeline": { "role": "spoke", "recent_commits_14d": 74 },
+    "analytics-spoke": { "role": "spoke", "recent_commits_14d": 3 },
     "claude-code-project-best-practices": { "role": "spoke", "recent_commits_14d": 21 }
   },
   "summary": { "total_repos": 4, "total_recent_commits": 120 }
 }
 ```
 
-The hub session starts with awareness of all spoke activity: mndr-review-automation's 74 recent commits (high velocity) flag it for coordination priority, while behavior-analytics' 3 commits flag it for deprioritization.
+The hub session starts with awareness of all spoke activity: review-pipeline's 74 recent commits (high velocity) flag it for coordination priority, while analytics-spoke' 3 commits flag it for deprioritization.
 
-third-brain also runs a scheduled cron task (`17 9 * * 1-5` — weekday mornings) that checks corelight-inspector for upstream changes affecting mndr-review-automation — tool signatures, log schemas, MCP transport protocol, version bumps — and summarizes impact on `lib/inspector_client.py`. Without it, upstream API changes would surface only when mndr-review-automation's tests break, potentially during a customer engagement.
+The research hub also runs a scheduled cron task (`17 9 * * 1-5` — weekday mornings) that checks upstream-enrichment-mcp for upstream changes affecting review-pipeline — tool signatures, log schemas, MCP transport protocol, version bumps — and summarizes impact on the pipeline's client library. Without it, upstream API changes would surface only when review-pipeline's tests break, potentially during a customer engagement.
 
-network-visualization-services maintains a `settings.local.json` (354 lines) granting read access across 9 project repositories via regex patterns, letting a single agent session assess dependencies and coordinate across the portfolio without separate sessions per repo.
+service-framework maintains a `settings.local.json` (354 lines) granting read access across 9 project repositories via regex patterns, letting a single agent session assess dependencies and coordinate across the portfolio without separate sessions per repo.
 
 ---
 
 ## Security Boundary Patterns
 
-CLAUDE.md instructions alone achieve ~80% adherence ([Behavioral Insights](./behavioral-insights.md)); mndr-review-automation closes the gap with a 72-line PreToolUse hook enforcing data isolation programmatically.
+CLAUDE.md instructions alone achieve ~80% adherence ([Behavioral Insights](./behavioral-insights.md)); review-pipeline closes the gap with a 72-line PreToolUse hook enforcing data isolation programmatically.
 
 | Layer | Mechanism | Coverage |
 |-------|-----------|----------|
@@ -183,10 +183,10 @@ Agent-driven development produces characteristic burst patterns — concentrated
 
 | Repository | Peak Day | Commits | Context |
 |-----------|----------|---------|---------|
-| third-brain | 2026-04-04 | 24 | Program review + pipeline fixes + prioritized plan execution |
-| mndr-review-automation | 2026-03-31 | 22 | Infrastructure sprint (concurrency, pipeline tiers, context tables) |
-| mndr-review-automation | 2026-03-27 | 16 | Detection query library build (39 use cases) |
-| health-inventory | 2026-03-10 | 25 | Initial setup burst (collectors, evaluators, pipeline) |
+| research-hub | 2026-04-04 | 24 | Program review + pipeline fixes + prioritized plan execution |
+| review-pipeline | 2026-03-31 | 22 | Infrastructure sprint (concurrency, pipeline tiers, context tables) |
+| review-pipeline | 2026-03-27 | 16 | Detection query library build (39 use cases) |
+| sensor-health | 2026-03-10 | 25 | Initial setup burst (collectors, evaluators, pipeline) |
 
 **What bursts indicate**: A commit burst is not "vibe coding" — it's concentrated execution once the approach is settled, not undirected work (see Corroborating External Evidence below for the practitioner framing of this same pattern at enterprise scale).
 
@@ -196,15 +196,15 @@ The co-authoring ratio across the portfolio is not a measure of agent capability
 
 | Co-auth Range | Repos | Infrastructure Pattern |
 |--------------|-------|----------------------|
-| 90-100% | third-brain, mndr-review-automation | Full harness with security, specialized agents, comprehensive tests |
-| 75-80% | health-inventory, network-visualization-services, Splunk-db-connect-benchmark | Standard infrastructure with hooks and rules or commands |
-| <15% | tme-mcp-server | No harness infrastructure |
+| 90-100% | research-hub, review-pipeline | Full harness with security, specialized agents, comprehensive tests |
+| 75-80% | sensor-health, service-framework, siem-benchmark | Standard infrastructure with hooks and rules or commands |
+| <15% | mcp-server-b | No harness infrastructure |
 
 **The 75-95% gap**: The jump from ~76% to 95% co-authoring corresponds to adding validation infrastructure (test suites, quality checks, specialized review agents). Without validation, agents plateau — they can write code but can't confirm it works, forcing human verification that breaks the agent-driven flow.
 
 ### Test-Driven Progression
 
-mndr-review-automation's test growth correlates with co-authoring rate:
+review-pipeline's test growth correlates with co-authoring rate:
 
 - Early phase: Basic pipeline tests → agent handles simple tasks
 - Mid phase: 261 tests → agent handles complex generation
@@ -218,8 +218,8 @@ mndr-review-automation's test growth correlates with co-authoring rate:
 
 | Anti-Pattern | Source | Symptom | Fix |
 |-------------|--------|---------|-----|
-| Full harness from day one | tme-mcp-server → mndr-review-automation progression | Over-engineering delays first commit; harness becomes stale before project has shape | Start at Level 0-1; add infrastructure when you hit specific friction (repeated corrections → add rules; data sensitivity → add hooks) |
-| No security boundaries with sensitive data | mndr-review-automation design decision | Customer data in agent context or commit history; compliance violation | PreToolUse hook enforcement + tokenized data architecture (instruction-only is ~80% reliable) |
+| Full harness from day one | mcp-server-b → review-pipeline progression | Over-engineering delays first commit; harness becomes stale before project has shape | Start at Level 0-1; add infrastructure when you hit specific friction (repeated corrections → add rules; data sensitivity → add hooks) |
+| No security boundaries with sensitive data | review-pipeline design decision | Customer data in agent context or commit history; compliance violation | PreToolUse hook enforcement + tokenized data architecture (instruction-only is ~80% reliable) |
 | Single-repo thinking | Pre-hub-spoke pattern | Changes in one repo break another; context lost between sessions | Hub-spoke coordination with cross-repo-progress.json; scheduled dependency checks |
 | Agent without validation phase | Lifecycle analysis | Agent declares "done" without verification; broken builds discovered later | Test suites as completeness criteria in rules files; validation commands (`/validate`, `/status`) |
 | Over-constraining permissions | Comparison across repos | Agent blocked from routine operations; human approval fatigue | Pre-allow common operations in settings.json; restrict only what's genuinely dangerous |
@@ -243,10 +243,10 @@ Both practitioners emphasize that velocity gains came from harness engineering (
 
 ### Tier A (Direct Production Observation)
 
-- 7-repository portfolio analysis (April 2026) — Git history, infrastructure configuration, commit patterns, co-authoring ratios, and development velocity data from: third-brain, mndr-review-automation, health-inventory, zeek-iceberg-demo, network-visualization-services, Splunk-db-connect-benchmark, tme-mcp-server
-- third-brain cross-repo-progress.json (April 2026) — Hub-spoke coordination state tracking 4 repositories with 120 recent commits
-- mndr-review-automation PreToolUse hook (April 2026) — 72-line security enforcement script blocking customer data access
-- mndr-review-automation finding-reviewer agent (April 2026) — Specialized Sonnet-model agent with restricted tools and structured coaching output
+- 7-repository portfolio analysis (April 2026) — Git history, infrastructure configuration, commit patterns, co-authoring ratios, and development velocity data from: research-hub, review-pipeline, sensor-health, lakehouse-demo, service-framework, siem-benchmark, mcp-server-b
+- research-hub cross-repo-progress.json (April 2026) — Hub-spoke coordination state tracking 4 repositories with 120 recent commits
+- review-pipeline PreToolUse hook (April 2026) — 72-line security enforcement script blocking customer data access
+- review-pipeline finding-reviewer agent (April 2026) — Specialized Sonnet-model agent with restricted tools and structured coaching output
 
 ### Tier B (Validated / Expert Practitioner)
 
@@ -263,7 +263,7 @@ Both practitioners emphasize that velocity gains came from harness engineering (
 
 ---
 
-*Last updated: 2026-11-04 (measurement-claims expiry sweep: two third-brain figures re-verified from git, three mndr/tme figures frozen as unreachable). Prior: 2026-07-16 (added Osmani Agentic Autonomy Levels crosswalk near the maturity-model section). Prior: April 2026.*
+*Last updated: 2026-11-04 (measurement-claims expiry sweep: two research-hub figures re-verified from git, three review-pipeline and MCP-server figures frozen as unreachable). Prior: 2026-07-16 (added Osmani Agentic Autonomy Levels crosswalk near the maturity-model section). Prior: April 2026.*
 
 <!-- graphify-footer:start -->
 

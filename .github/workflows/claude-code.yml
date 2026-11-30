@@ -46,10 +46,15 @@ jobs:
        contains(github.event.comment.body, '@claude') &&
        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
     steps:
-      - uses: actions/checkout@v4
+      # Pinned to a commit 2026-11-29. Credentials are left persisted on this
+      # one checkout only: this job holds contents: write so that `@claude` can
+      # change files, and whether the action's push path relies on the
+      # checkout's stored token has not been tested. Set
+      # `persist-credentials: false` here once a test run shows it still pushes.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
 
       - name: Claude Code Review
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c  # v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
@@ -90,10 +95,12 @@ jobs:
       contains(join(github.event.issue.labels.*.name, ','), 'daily-review') &&
       !contains(join(github.event.issue.labels.*.name, ','), 'source-update')
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
 
       - name: Check Source URLs
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c  # v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}

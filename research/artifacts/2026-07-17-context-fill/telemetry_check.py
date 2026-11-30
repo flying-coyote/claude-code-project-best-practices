@@ -5,7 +5,7 @@ import glob
 import re
 from pathlib import Path
 
-TDIR = Path("/home/jerem/.claude/projects/-home-jerem-claude-code-project-best-practices/0ae1ac5a-4390-4786-8ee1-c5025f5a0325/subagents/workflows/wf_5b0b492d-cda")
+TDIR = Path("~/.claude/projects/-home-jerem-claude-code-project-best-practices/0ae1ac5a-4390-4786-8ee1-c5025f5a0325/subagents/workflows/wf_5b0b492d-cda")
 KEY = json.load(open("/tmp/claude-1000/-home-jerem-claude-code-project-best-practices/0ae1ac5a-4390-4786-8ee1-c5025f5a0325/scratchpad/fixtures/answer_key.json"))
 ALL_VALUES = [f["value"] for v in KEY.values() for f in v["facts"]]
 

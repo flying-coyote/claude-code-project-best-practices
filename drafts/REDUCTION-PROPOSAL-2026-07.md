@@ -31,7 +31,7 @@ Verdict key:
 | 2 | agent-driven-development.md | COLLAPSE (R) | Official best-practices § Automate and scale + headless docs | The how-to half is now first-party; keep the 7-repo portfolio evidence (the measured maturity model) as the delta. |
 | 3 | agent-evaluation.md | KEEP (R) | — | Per-version eval baselines for custom agents have no native equivalent; feeds `revalidation-trigger`. |
 | 4 | agent-principles.md | DELETE (R) | Official best-practices (verification, planning, explicit subagent dispatch) | Generic pre-Fable principles, Tier B/C sourced (Nate B. Jones); the official guide now states all of it with examples. Repoint `harness-custom-agents` row at orchestration-comparison + agent-evaluation only. |
-| 5 | automated-config-assessment.md | COLLAPSE | Native `claude doctor` / `/checkup` (v2.1.205) + `fewer-permission-prompts` + `update-config` skills | The CC-config-assessment slice went native; keep the Hoosier 12/12 ground-truth evidence as a short measurement note. |
+| 5 | automated-config-assessment.md | COLLAPSE | Native `claude doctor` / `/checkup` (v2.1.205) + `fewer-permission-prompts` + `update-config` skills | The CC-config-assessment slice went native; keep the customer 12/12 ground-truth evidence as a short measurement note. |
 | 6 | behavioral-insights.md | KEEP (R) | — | Always-Fetch doc; quantified thresholds (80% CLAUDE.md adherence, context-quality boundary) have no native home. Flag: numbers are Opus-4.x-era, re-measure on Fable before next revalidate-by. |
 | 7 | claude-md-progressive-disclosure.md | COLLAPSE (R) | Official CLAUDE.md guidance (include/exclude table, imports, child files, "prune ruthlessly") + `/init` | First-party docs now carry the whole prescription; keep the measured 42–209-line portfolio data and the ~150-line boundary evidence. |
 | 8 | confidence-scoring.md | KEEP (R) | — | 1–5 claim-strength methodology; nothing native; small. Update 2026-07-12: the 1–5 evidence axis is RETIRED by owner ruling (A–D remains the only tier system); this verdict predates the ruling and records the executed reduction, not a ratification of the axis. |
@@ -44,7 +44,7 @@ Verdict key:
 | 15 | framework-selection-guide.md | COLLAPSE (R) | Official "Extend Claude Code" features-overview (Match features to your goal) | Native-mechanism selection is now a first-party decision table; keep only the external-framework (LangChain/CrewAI-class) comparison. |
 | 16 | harness-engineering.md | COLLAPSE (R) | Official best-practices + Anthropic "Claude Code in large codebases" (2026-05-14) | Biggest doc (62KB); the harness-design half is now first-party (the at-scale guide even names the harness concept). Keep the Bitter-Lesson diagnostic + accretion heuristics — the audit's `harness-comprehensive` row depends on them. |
 | 17 | intent-alignment-audit.md | KEEP (R) | — | The RETHINK layer is this repo's unique value; no built-in asks *why* a mechanism exists. |
-| 18 | local-cloud-llm-orchestration.md | DELETE (R) | Spoke repos (mndr work); SOURCES pointer | Portfolio case study of a non-fleet project; hybrid-LLM routing signal is off-mission for a CC best-practices layer. **Sign-off**. |
+| 18 | local-cloud-llm-orchestration.md | DELETE (R) | Spoke repos (review-pipeline work); SOURCES pointer | Portfolio case study of a non-fleet project; hybrid-LLM routing signal is off-mission for a CC best-practices layer. **Sign-off**. |
 | 19 | mcp-client-integration.md | DELETE (R) | Merge residue into mcp-patterns.md; official MCP docs | Two-architecture comparison is thin next to first-party MCP docs; `harness-mcp` row drops to two docs. |
 | 20 | mcp-daily-essentials.md | COLLAPSE→merge (R) | mcp-patterns.md + native MCP tool search | Its headline problem (40%+ context at startup) is largely solved by deferred tool definitions (v2.1.121+, default-on); fold the still-true residue into mcp-patterns. File goes away. |
 | 21 | mcp-patterns.md | COLLAPSE (R) | Official MCP docs + OWASP MCP Top 10 (external) | Becomes the single MCP doc (absorbing #20's residue): keep the OWASP mapping + the plugin/MCP sweet-spot evidence; cut the 948-line mechanism walkthrough the docs now own. |
@@ -102,7 +102,7 @@ Verdict key:
 
 ## 2. Fleet-audit compatibility plan (the constraint)
 
-`/fleet-audit` lives at `/home/jerem/project1/.claude/commands/fleet-audit.md` (a command, not a skill dir — the skills list surfaces it as `fleet-audit`). Traced dependencies, exactly:
+`/fleet-audit` lives at `~/project1/.claude/commands/fleet-audit.md` (a command, not a skill dir — the skills list surfaces it as `fleet-audit`). Traced dependencies, exactly:
 
 1. **Local path** `~/claude-code-project-best-practices/ONE-LINE-PROMPT.md` — read at run time as the canonical prompt; the command also cites its "Wire It as a Recurring RETHINK Tick" section and the structured-output frontmatter fields (`audit-date`...`signals-triggered`) by name. File must keep its path, those section anchors, and the output format.
 2. **Remote URL** `https://raw.githubusercontent.com/flying-coyote/claude-code-project-best-practices/master/AUDIT-CONTEXT.md` — WebFetched every run. The audit fetches **GitHub master**, not the local checkout: local-only edits don't reach the fleet, and pushed doc deletions without routing updates 404 mid-audit.

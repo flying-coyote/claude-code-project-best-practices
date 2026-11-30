@@ -119,7 +119,7 @@ jobs:
   close:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b  # v7
         # Inputs are passed BOTH ways on purpose. `inputs.*` is the documented
         # context for workflow_dispatch; `context.payload.inputs` is what the
         # script originally read. Five consecutive runs came out as dry runs with

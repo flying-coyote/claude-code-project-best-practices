@@ -7,9 +7,9 @@ status: EMERGING
 follows: "Osmani 'Loop Engineering' (addyosmani.com, 2026-06-07 — five-component anatomy; per the 2026-07-12 re-attribution he presents the framing as his own and quotes Steinberger for one line) + Ronacher 'The Coming Loop' (lucumr.pocoo.org, 2026-06-23) + Ng three-loop model (The Batch, 2026-06-30) (Tier B/C commentary canons, verified 2026-07-16) — the loop-engineering commentary layer; the primitive inventory itself is already first-party (collapsed 2026-07-10). Bar status: fails Supported (blog-form canons). Delta kept here: the audit-signal routing table, the failure framing (cost runaway, premature done, weak-RETHINK limb), and the loop-engineering provenance ledger. Advance trigger: first-party docs absorbing the failure-mode framing, or a Supported loop-engineering guide."
 convergence: converged
 measurement-claims:
-  - claim: "/loop runs interval or self-paced (self-paced delay 1 minute to 1 hour); minimum 1-minute interval; .claude/loop.md default prompt; recurring tasks auto-expire 7 days after creation; CLAUDE_CODE_DISABLE_CRON kill-switch; /loop added v2.1.71, CLAUDE_CODE_DISABLE_CRON v2.1.72"
-    source: "Claude Code docs — Run prompts on a schedule (code.claude.com/docs/en/scheduled-tasks), re-read 2026-11-04; versions from the Claude Code changelog. Prior (2026-06-15): same facts but 'requires v2.1.72+'; the page no longer states a minimum version, and the changelog puts /loop at v2.1.71."
-    date: "2026-11-04"
+  - claim: "/loop runs interval or self-paced (self-paced delay 1 minute to 1 hour); minimum 1-minute interval; .claude/loop.md default prompt; recurring tasks auto-expire 30 days after creation from v2.1.330, while the session keeps running (tasks created on earlier versions keep the 7-day limit); CLAUDE_CODE_DISABLE_CRON kill-switch; /loop added v2.1.71, CLAUDE_CODE_DISABLE_CRON v2.1.72"
+    source: "Claude Code docs — Run prompts on a schedule (code.claude.com/docs/en/scheduled-tasks), re-read 2026-11-04; expiry re-read 2026-11-27 against the same page and changelog v2.1.330 (2026-11-20). Prior (2026-11-04): auto-expire 7 days after creation. Prior (2026-06-15): same facts but 'requires v2.1.72+'; the page no longer states a minimum version, and the changelog puts /loop at v2.1.71."
+    date: "2026-11-27"
     revalidate: "2027-02-04"
   - claim: "/goal sets a completion condition and keeps working across turns until met; added v2.1.139 (2026-05-11)"
     source: "Anthropic Claude Code changelog. Re-verified 2026-11-04: the v2.1.139 entry reads 'Added /goal command: set a completion condition and Claude keeps working across turns until it is met'."
@@ -87,7 +87,7 @@ These map to the routing rows added to [`AUDIT-CONTEXT.md`](../AUDIT-CONTEXT.md)
 
 | Signal | Detection | Routes to | Why |
 |---|---|---|---|
-| `harness-loop-config` | `ls .claude/loop.md ~/.claude/loop.md` | this doc + safety-and-sandboxing | A `loop.md` defines what a bare `/loop` runs unattended; a forgotten recurring loop runs for up to 7 days. |
+| `harness-loop-config` | `ls .claude/loop.md ~/.claude/loop.md` | this doc + safety-and-sandboxing | A `loop.md` defines what a bare `/loop` runs unattended; a forgotten recurring loop can run for up to 30 days while its session stays open (7 days for tasks created before v2.1.330). |
 | `harness-scheduled-agent` | `find ~/.claude/scheduled-tasks -name SKILL.md` | this doc + safety-and-sandboxing | Desktop tasks start fresh sessions that can commit/PR against uncommitted state; host-level, optional like session diagnostics. |
 | `ci-scheduled-agent` | `.github/workflows` with a `schedule:`/`cron:` trigger **and** a `claude`/`claude-code-action` invocation | this doc + safety-and-sandboxing | A cron-triggered agent that commits or opens PRs autonomously in CI — higher-stakes than `/loop`. |
 | `harness-background-tasks` | `ls -d .claude/worktrees/` or `bgIsolation` in settings | orchestration-comparison + this doc | Background sessions auto-isolate into worktrees; confirms reliance on long-running background work. |
@@ -113,7 +113,7 @@ What this doc does *not* establish, and what's still open:
 
 - [`harness-engineering.md`](harness-engineering.md) — completion loops, self-verification, doom-loop detection, reasoning-effort allocation; this doc's scheduling-facing companion.
 - [`intent-alignment-audit.md`](intent-alignment-audit.md) — forthcoming RETHINK companion: "does each mechanism still match its intent?"
-- [`safety-and-sandboxing.md`](safety-and-sandboxing.md) — blast-radius controls (7-day expiry, kill-switch, no-permission-prompts, vault-isolated credentials).
+- [`safety-and-sandboxing.md`](safety-and-sandboxing.md) — blast-radius controls (30-day expiry, kill-switch, auto-mode classifier approval, vault-isolated credentials).
 - [`orchestration-comparison.md`](orchestration-comparison.md) — dynamic workflows, background sessions, agent teams, Routines as orchestration.
 - [`model-migration-anti-patterns.md`](model-migration-anti-patterns.md) — model-currency context for the harness the loop runs.
 

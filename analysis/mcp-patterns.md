@@ -3,10 +3,11 @@ version-requirements:
   claude-code: "v2.0.0+"  # MCP support
 version-last-verified: "2026-07-18"  # against Claude Code v2.1.214 changelog
 measurement-claims:
-  - claim: "MCP baseline latency: 300-800ms"
-    source: "Nate B. Jones. Left expired 2026-11-04: no cheap primary re-check exists for this Tier C latency figure; needs a measurement or a located primary."
+  - claim: "Historical (NEEDS REVALIDATION, expired 2026-10-15): MCP baseline latency 300-800ms, a Tier C practitioner figure dated 2025-10-15 with no located primary"
+    source: "Nate B. Jones. Left expired 2026-11-04: no cheap primary re-check exists for this Tier C latency figure. Marked historical 2026-11-29 per evidence-tiers.md 'Expired but not invalid': there is no primary to re-read, so the clock is stopped; a new measurement would be recorded as a new claim."
     date: "2025-10-15"
-    revalidate: "2026-10-15"
+    revalidate: never   # no primary to re-read; re-open only with a measurement
+    tier: C
   - claim: "42% of 12,000+ scanned public MCP servers have command-injection flaws (reverified 2026-07-18; consistent with Equixly's 2025 ~43% on an undisclosed-N popularity sample — different population and method, so context, not replication; the prior 'OWASP audit' attribution was a mis-citation via Nate Jones)"
     source: "BlueRock MCP Trust Registry (Tier C vendor product page, flag bias; Equixly 2025-03-29 historical origin)"
     date: "2026-07-17"
@@ -58,7 +59,7 @@ revalidate-by: 2026-10-15
 
 ## The Core Problem
 
-MCP is powerful, but its 300-800ms baseline latency destroys user experience when placed in the wrong location. MCP belongs in decision support, development assistance, and background analysis. It does not belong in checkout flows, real-time trading, or other transaction paths.
+MCP is powerful, but its baseline latency (300-800ms in a Tier C practitioner figure from 2025-10-15, historical and not re-measured) destroys user experience when placed in the wrong location. MCP belongs in decision support, development assistance, and background analysis. It does not belong in checkout flows, real-time trading, or other transaction paths.
 
 ---
 
@@ -68,7 +69,7 @@ Seven anti-patterns account for most production MCP failures:
 
 | # | Failure Mode | Mistake | Symptom / Impact | Fix |
 |---|---|---|---|---|
-| 1 | Universal Router Trap | Routing all requests through MCP | Everything gets slower — 300-800ms added to every operation | Route selectively; only send requests that need AI analysis |
+| 1 | Universal Router Trap | Routing all requests through MCP | Everything gets slower — 300-800ms added to every operation (historical Tier C figure, see frontmatter) | Route selectively; only send requests that need AI analysis |
 | 2 | Kitchen Sink Server Pattern | Overly permissive servers with too many capabilities | Command injection vulnerabilities, data exposure — 42% of 12,000+ scanned public servers affected (BlueRock MCP Trust Registry 2026-07, Tier C vendor scan; Equixly 2025 origin; reverified 2026-07-18) | Minimal capabilities per server, explicit permission boundaries, security audit before deployment |
 | 3 | Real-Time Context Delusion | Using MCP in latency-sensitive paths | Destroyed conversion rates in checkout flows, search results, form submissions, real-time pricing | Keep MCP out of user-facing transaction paths |
 | 4 | Permission Overexposure | Granting broad permissions "to make it work" | Data leakage, compliance violations | Principle of least privilege, scoped tokens per context, regular permission audits |

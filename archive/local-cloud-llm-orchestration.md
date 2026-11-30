@@ -4,19 +4,19 @@ version-requirements:
 version-last-verified: "2026-04-06"
 measurement-claims:
   - claim: "1,216 tests across 57 suites validating hybrid local+cloud LLM pipeline with zero PII leakage"
-    source: "Direct analysis — mndr-review-automation test suite"
+    source: "Direct analysis — review-pipeline test suite"
     date: "2026-04-06"
     revalidate: "2026-10-06"
   - claim: "10 entity types tokenized with deterministic SHA-256 hashing before any cloud transmission"
-    source: "Direct analysis — mndr-review-automation lib/tokenizer.py"
+    source: "Direct analysis — review-pipeline lib/tokenizer.py"
     date: "2026-04-06"
     revalidate: "2026-10-06"
   - claim: "7 hallucination scrubbers applied in sequence to every local LLM output before assembly"
-    source: "Direct analysis — mndr-review-automation lib/llm_pipeline.py"
+    source: "Direct analysis — review-pipeline lib/llm_pipeline.py"
     date: "2026-04-06"
     revalidate: "2026-10-06"
   - claim: "Supply chain attack surface eliminated by rejecting litellm, openai, anthropic, langchain packages"
-    source: "Direct analysis — mndr-review-automation lib conventions + scripts/verify_deps.py"
+    source: "Direct analysis — review-pipeline lib conventions + scripts/verify_deps.py"
     date: "2026-04-06"
     revalidate: "2026-10-06"
 status: ARCHIVED
@@ -28,13 +28,13 @@ revalidate-by: 2026-10-06
 
 # Local+Cloud LLM Orchestration: Hybrid Architecture for Sensitive Data
 
-> **EVICTED TO ARCHIVE (2026-07-10, Reduction Phase 5 — cross-repo boundary).** Portfolio case study of a non-fleet project (mndr); hybrid-LLM routing is off-mission for a Claude Code best-practices layer. The `project-type-hybrid-llm` routing row was dropped in the same commit. Measurement claims below are the 2026-04-06 snapshot, preserved as recorded.
+> **EVICTED TO ARCHIVE (2026-07-10, Reduction Phase 5 — cross-repo boundary).** Portfolio case study of a non-fleet project (the review pipeline); hybrid-LLM routing is off-mission for a Claude Code best-practices layer. The `project-type-hybrid-llm` routing row was dropped in the same commit. Measurement claims below are the 2026-04-06 snapshot, preserved as recorded.
 
-**Evidence Tier**: A — Direct production analysis of mndr-review-automation pipeline
+**Evidence Tier**: A — Direct production analysis of review-pipeline pipeline
 
 ## Purpose
 
-This document analyzes the **hybrid local+cloud LLM architecture** used in mndr-review-automation — a production pipeline that processes customer security data through a local LLM (MLX/Gemma on Apple Silicon) while using a cloud LLM (Claude) for coaching and quality review. The key insight: the boundary between local and cloud is not a technical limitation — it's a **data classification decision** enforced through tokenization, hooks, and architectural separation.
+This document analyzes the **hybrid local+cloud LLM architecture** used in review-pipeline — a production pipeline that processes customer security data through a local LLM (MLX/Gemma on Apple Silicon) while using a cloud LLM (Claude) for coaching and quality review. The key insight: the boundary between local and cloud is not a technical limitation — it's a **data classification decision** enforced through tokenization, hooks, and architectural separation.
 
 This pattern is reusable beyond NDR: any domain where sensitive data must be analyzed by LLMs but cannot leave the local environment.
 
@@ -154,7 +154,7 @@ Google's Gemma 4 family (released April 2, 2026) includes a 26B Mixture of Exper
 | Inference speed | Baseline | Potentially faster (fewer active params) |
 | Agentic benchmark (tau2) | — | 86.4% |
 
-**Native function calling** is the key differentiator — the 26B MoE model supports tool use natively rather than through prompt templates. For pipelines with many structured LLM calls (like the ~200 per MNDR review), this could improve both accuracy and latency.
+**Native function calling** is the key differentiator — the 26B MoE model supports tool use natively rather than through prompt templates. For pipelines with many structured LLM calls (like the ~200 per review in this pipeline), this could improve both accuracy and latency.
 
 **Decision pending**: Benchmarking 26B MoE vs 31B dense on domain-specific tasks is required before switching production pipelines. Available via Ollama: `ollama run gemma4:26b`.
 
@@ -170,7 +170,7 @@ Ollama v0.19 (released March 27, 2026) introduced native Apple MLX framework int
 | Multi-model switching | Code change required | Config/runtime switch |
 | Security surface | `mlx-lm` package only | `ollama` binary + HTTP listener |
 
-**Assessment**: For single-model pipelines with security constraints (like MNDR), direct MLX remains simpler. For development workflows needing quick model switching, Ollama v0.19 is now a viable alternative. Benchmarking is needed to quantify the actual latency difference.
+**Assessment**: For single-model pipelines with security constraints (like this pipeline), direct MLX remains simpler. For development workflows needing quick model switching, Ollama v0.19 is now a viable alternative. Benchmarking is needed to quantify the actual latency difference.
 
 ### Four Core Functions
 
@@ -295,7 +295,7 @@ Each finding generation receives layered context, injected in priority order:
 | 2. Category prompt | `config/llm_prompts.yaml` | Detection-specific guidance (per finding type) |
 | 3. PS Knowledge | `config/ps_knowledge.yaml` | Cross-customer best practices |
 | 4. Customer Context | Work order metadata | Industry, OT environment, authorized tools |
-| 5. Enrichment | Inspector MCP + Investigator API | Entity profiles, alert context |
+| 5. Enrichment | Two upstream enrichment services | Entity profiles, alert context |
 | 6. Trend Context | `review_history.json` | Historical finding recurrence |
 | 7. Review Feedback | Previous review notes | Customer-specific priorities |
 | 8. Playbook Context | Matched investigation playbooks | Domain investigation steps |
@@ -351,7 +351,7 @@ Examples: medical record summarization, legal document review, financial analysi
 
 ### Tier A (Direct Production Observation)
 
-- mndr-review-automation pipeline analysis (April 2026) — `lib/local_llm.py`, `lib/tokenizer.py`, `lib/llm_pipeline.py`, `lib/output_validator.py`, `scripts/run_review.py`, `config/llm_prompts.yaml`
+- review-pipeline pipeline analysis (April 2026) — `lib/local_llm.py`, `lib/tokenizer.py`, `lib/llm_pipeline.py`, `lib/output_validator.py`, `scripts/run_review.py`, `config/llm_prompts.yaml`
 - 1,216 tests across 57 suites validating the hybrid pipeline end-to-end
 - PreToolUse hook enforcement (`/.claude/hooks/pre-tool-use.sh`, 72 lines)
 
@@ -362,10 +362,10 @@ Examples: medical record summarization, legal document review, financial analysi
 
 ### Related Analysis
 
-- [Agent-Driven Development](../analysis/agent-driven-development.md) — Infrastructure maturity model; mndr-review-automation as Level 3 (Full Harness) example
+- [Agent-Driven Development](../analysis/agent-driven-development.md) — Infrastructure maturity model; review-pipeline as Level 3 (Full Harness) example
 - [Safety & Sandboxing](../analysis/safety-and-sandboxing.md) — 4-layer security stack that this document extends with tokenization boundary
 - [Harness Engineering](../analysis/harness-engineering.md) — Diagnostic framework for agent infrastructure
-- [MCP Patterns](../analysis/mcp-patterns.md) — MCP failure modes relevant to the Inspector enrichment integration
+- [MCP Patterns](../analysis/mcp-patterns.md) — MCP failure modes relevant to the upstream enrichment integration
 
 ---
 

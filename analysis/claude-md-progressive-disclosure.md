@@ -4,13 +4,13 @@ version-requirements:
 version-last-verified: "2026-04-06"
 measurement-claims:
   - claim: "CLAUDE.md sizes range from 42-209 lines across 6 repos, correlating with project complexity and domain sensitivity"
-    source: "Direct analysis — 6 repository CLAUDE.md files. Frozen 2026-11-04: the two endpoints still on disk reproduce at their 2026-04-06 commits (network-visualization-services 42 lines, third-brain 57), but mndr-review-automation (166) and health-inventory (112) are unreachable, so the range cannot be re-run in full. Dated snapshot; cite with its date."
+    source: "Direct analysis — 6 repository CLAUDE.md files. Frozen 2026-11-04: the two endpoints still on disk reproduce at their 2026-04-06 commits (service-framework 42 lines, research-hub 57), but review-pipeline (166) and sensor-health (112) are unreachable, so the range cannot be re-run in full. Dated snapshot; cite with its date."
     date: "2026-04-06"
     revalidate: never   # unrepeatable — 2 of 6 source repos unreachable
-  - claim: "~150 instruction cap for CLAUDE.md validated by Boris Cherny; excessive instructions degrade adherence below 80%"
-    source: "Boris Cherny interviews (March 2026) + behavioral-insights.md. Caveat added 2026-08-29: the doc this cites carries a standing re-measure flag on this exact threshold (behavioral-insights.md — Opus-era measurement, and an open Gap saying the cap for realistic prose instructions is still unlocated after two Fable ablation rounds that both hit ceiling). Asserting it here as 'validated' without that flag let a reader routed to this doc get the confident half of a claim the source doc hedges. Left expired 2026-11-04: the interview source cannot be re-checked cheaply and behavioral-insights.md still carries the re-measure flag."
+  - claim: "~150 instruction cap for CLAUDE.md is a practitioner heuristic from Boris Cherny, not a measured threshold; past it, he reports adherence falling below the ~80% baseline"
+    source: "Boris Cherny interviews (March 2026) + behavioral-insights.md. Caveat added 2026-08-29: the doc this cites carries a standing re-measure flag on this exact threshold (behavioral-insights.md — Opus-era measurement, and an open Gap saying the cap for realistic prose instructions is still unlocated after two Fable ablation rounds that both hit ceiling). Asserting it here as 'validated' without that flag let a reader routed to this doc get the confident half of a claim the source doc hedges. Left expired 2026-11-04: the interview source cannot be re-checked cheaply and behavioral-insights.md still carries the re-measure flag. Disposed 2026-11-29: reworded from 'validated' to 'practitioner heuristic' and frozen, because an interview statement cannot be re-run; the open question is tracked as 'Gap: ~150 instruction cap' in behavioral-insights.md, and a measurement there would be a new claim."
     date: "2026-04-06"
-    revalidate: "2026-10-06"
+    revalidate: never   # an interview statement cannot be re-run; see behavioral-insights.md Gaps
 status: PRODUCTION
 follows: "Claude Code first-party memory docs (https://code.claude.com/docs/en/memory, Tier A, verified 2026-11-03) plus the /doctor setup checks (https://code.claude.com/docs/en/skills#check-your-setup-with-/doctor) — cover the CLAUDE.md prescription: what to include, the under-200-lines target, imports, path-scoped rules, and an always-loaded to on-demand migration check. Bar status: passes Supported, GA and Citeable; held in follow rather than retire-toward because covers-substance is partial (first-party publishes the prescription, not measured sizing data). Delta kept here: the measured 42-209-line 6-repo dataset, the three-tier sizing rationale, the ~150-instruction boundary evidence (carrying its re-measure flag), and the path-scoped-rule load-condition note. Advance trigger: first-party or the AGENTS.md ecosystem publishing measured sizing or adherence data for instruction files."
 last-verified: "2026-08-13"
@@ -26,7 +26,7 @@ revalidate-by: 2026-10-22
 >
 > **Collapsed 2026-07-10 (Reduction Phase 4).** The prescription is now first-party (official CLAUDE.md guidance: include/exclude table, imports, child files, "prune ruthlessly"; /init). Kept delta: the portfolio's measured 42–209-line data and the ~150-line boundary evidence.
 
-**Evidence Tier**: Mixed (A-B) — Direct observation across 6 repos (Tier A), validated by Boris Cherny ~150 instruction cap (Tier B)
+**Evidence Tier**: Mixed (A-B) — Direct observation across 6 repos (Tier A), the ~150-instruction cap as Boris Cherny's practitioner heuristic (Tier B, observed, not measured)
 
 ## Purpose
 
@@ -38,7 +38,7 @@ This document tracks how CLAUDE.md size scales with project complexity, based on
 
 ### Tier 1: Minimal (42-57 lines)
 
-**Examples**: zeek-iceberg-demo (55 lines), network-visualization-services (42 lines), third-brain (57 lines)
+**Examples**: lakehouse-demo (55 lines), service-framework (42 lines), research-hub (57 lines)
 
 **Sections**: Project overview, quick reference commands, key files, git workflow
 
@@ -64,7 +64,7 @@ Commit prefixes: feat:, fix:, docs:
 
 ### Tier 2: Resource Map (99-112 lines)
 
-**Examples**: health-inventory (112 lines)
+**Examples**: sensor-health (112 lines)
 
 **Sections**: Commands, critical query parameters, resource map (organized by directory: scripts/, lib/, config/, data/, tests/, docs/), environment variables, known gotchas, workflow
 
@@ -74,13 +74,13 @@ Commit prefixes: feat:, fix:, docs:
 
 ### Tier 3: Rules + Security (166-209 lines)
 
-**Examples**: mndr-review-automation (166 lines), Splunk-db-connect-benchmark (209 lines)
+**Examples**: review-pipeline (166 lines), siem-benchmark (209 lines)
 
 **Sections**: Security boundaries (FIRST), architecture (pipeline steps, intake workflow, escalation triggers), key paths (extensive file list), relationship to other repos, rules, tests inventory
 
 **When appropriate**: Production pipelines with sensitive data, complex multi-step architectures, projects with compliance requirements. The agent needs both domain context and hard constraints.
 
-**Critical pattern**: mndr-review-automation opens with **"Security Boundaries — READ THIS FIRST"** before any other content. This front-loading ensures the agent encounters data isolation rules before it encounters any instructions that might tempt it to read raw customer data.
+**Critical pattern**: review-pipeline opens with **"Security Boundaries — READ THIS FIRST"** before any other content. This front-loading ensures the agent encounters data isolation rules before it encounters any instructions that might tempt it to read raw customer data.
 
 ---
 
@@ -88,12 +88,12 @@ Commit prefixes: feat:, fix:, docs:
 
 | Repository | Lines | Tier | First Section | Rules | Commands | Agents |
 |-----------|-------|------|---------------|-------|----------|--------|
-| network-visualization-services | 42 | 1 | Status + service framework | 0 | 1 | 0 |
-| zeek-iceberg-demo | 55 | 1 | Project overview + OCSF pipeline | 0 | 4 | 0 |
-| third-brain | 57 | 1 | Knowledge management lifecycle | 5 | 0 | 0 |
-| health-inventory | 112 | 2 | Commands + critical parameters | 4 | 0 | 0 |
-| mndr-review-automation | 166 | 3 | **Security Boundaries** | 4 | 0 | 1 |
-| Splunk-db-connect-benchmark | 209 | 3 | Purpose + architecture | 0 | 4 | 0 |
+| service-framework | 42 | 1 | Status + service framework | 0 | 1 | 0 |
+| lakehouse-demo | 55 | 1 | Project overview + OCSF pipeline | 0 | 4 | 0 |
+| research-hub | 57 | 1 | Knowledge management lifecycle | 5 | 0 | 0 |
+| sensor-health | 112 | 2 | Commands + critical parameters | 4 | 0 | 0 |
+| review-pipeline | 166 | 3 | **Security Boundaries** | 4 | 0 | 1 |
+| siem-benchmark | 209 | 3 | Purpose + architecture | 0 | 4 | 0 |
 
 ### Disclosure Hierarchy Within Each File
 
@@ -167,15 +167,46 @@ Moving partial-scope instructions into `.claude/rules/` with a `paths:` filter i
 
 **Absorption reading (updated).** The 2026-08-13 flag said first-party carried the *concept*; it now also carries a size target and a checker that performs the progressive-disclosure migration. What first-party still does not publish is the measured 42–209-line 6-repo dataset and the three-tier rationale. I think this row is ready to move from `none` to `follow` (first-party memory docs as the followed canon, the dataset as the kept delta) recommended in [`SOURCE-REFRESH-2026-11-03.md`](../SOURCE-REFRESH-2026-11-03.md) and applied by owner ruling the same day (`follows:` frontmatter, banner at the top).
 
+## Counter-Evidence / What This Does Not Mean
+
+A context file is not shown to make an agent better at its task. The one controlled study
+this doc cites on the question found the opposite on the tasks it measured: across
+SWE-bench tasks with LLM-generated context files and a new set of issues from
+repositories with developer-committed ones, "providing context files does not generally
+improve task success rates, while increasing inference cost by over 20% on average". The
+authors report that the result "holds across different LLMs, coding agents, and for both
+LLM-generated and developer-committed context files", that instructions in the files "are
+well followed", and that "repository overviews, although popular and recommended by model
+providers, are not helpful" (Tier B, Gloaguen et al., arXiv:2602.11988v3, abstract read
+2026-11-29; the full paper was not read for this doc, so nothing beyond the abstract is
+claimed).
+
+The limits matter as much as the result. It is a preprint, the tasks are issue-resolution
+tasks, and what it measures is task success and inference cost. It does not measure
+whether a rule about safety, data handling or a house convention was obeyed, which is
+what the Tier 3 files in this doc are for. The abstract's own conclusion draws the same
+line: context files "are useful for specifying non-standard coding practices".
+
+**Implication.** Read the sizing advice in this doc as cost control, not as a performance
+recipe. What earns a place in the file is what the agent cannot work out from the
+repository: commands that are not the obvious ones, conventions that differ from the
+ecosystem default, and boundaries. A repository overview is the first thing to cut. The
+reading that a shorter file improves adherence is this doc's inference (Tier D) and is
+untested here; one practitioner's experience (Tier B, single source) is that a trimmed
+always-loaded file grows back unless dated history and provenance have somewhere else to
+live. Any claim that a change to the file improved outcomes needs the with-and-without
+comparison described in `agent-evaluation.md`.
+
 ## Sources
 
 ### Tier A (Direct Production Observation)
 
-- 6-repository CLAUDE.md comparison (April 2026) — Line counts, section structures, tier classification across zeek-iceberg-demo, third-brain, mndr-review-automation, health-inventory, network-visualization-services, Splunk-db-connect-benchmark
+- 6-repository CLAUDE.md comparison (April 2026) — Line counts, section structures, tier classification across lakehouse-demo, research-hub, review-pipeline, sensor-health, service-framework, siem-benchmark (the repositories are private and appear under generic labels since 2026-11-29)
 - Anthropic / Thariq Shihipar (Claude Code team), ["The new rules of context engineering for Claude 5 generation models"](https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models) (2026-07-24) — first-party guidance naming progressive disclosure as a recommended shift; the "removed over 80% of Claude Code's system prompt … with no measurable loss on coding evals" claim; six shifts; `/doctor` for context rightsizing. **Tier A source, mirror-verified 2026-08-13 (direct fetch blocked — claude.com/blog login-wall redirect).** Re-verify quotes against the primary URL when fetchable.
 
 ### Tier B (Validated / Expert Practitioner)
 
+- Gloaguen, Mündler-Sasahara, Müller, Raychev and Vechev, ["Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?"](https://arxiv.org/abs/2602.11988), arXiv:2602.11988v3 (preprint; abstract read 2026-11-29, full text not read): Counter-Evidence section
 - Boris Cherny (March 2026) — ~150 instruction cap, CLAUDE.md as advisory (~80% adherence), hooks for enforcement
 - Maintainer's own long-running, multi-session Claude Code project (direct observation, recorded 2026-11-03) — path-scoped rules missing turns that never read a matching file; must-hold rules moved to a re-injecting hook. One practitioner, one project, not independently corroborated.
 
@@ -185,7 +216,7 @@ Moving partial-scope instructions into `.claude/rules/` with a `paths:` filter i
 
 ---
 
-*Last updated: 2026-11-07 (owner ruling: `agents-md-shadowed` and `claude-md-bytes` added to applies-to-signals with an interop update; the "Claude Code reads it" claim corrected to the no-CLAUDE.md-or-imported condition). Prior: 2026-11-04 (measurement-claims expiry sweep: 42-209 dataset frozen, 2 of 6 repos unreachable; ~150 cap left expired). Prior: 2026-11-03 (owner ruling: moved to the follow lane, `follows:` frontmatter and banner added, first-party memory docs as the canon). Prior same-day: 2026-11-03 (Currency section: first-party 200-line target, `/doctor` derivable-content and on-demand migration checks, v2.1.277 AGENTS.md fallback, path-scoped-rule load condition; lane change to `follow` recommended, not applied; the load condition corroborated by a single-practitioner observation). Prior: 2026-08-19 (AGENTS.md interop extended — DeepSeek Harness reads both files natively with a maxBytes budget, a second budget-bounded-loading data point). Prior: 2026-08-13 (currency section on Anthropic's Claude 5-generation context-engineering post — first-party adoption of "progressive disclosure" by name, the 80%-system-prompt-reduction claim, the six shifts, `/doctor`; mirror-verified with direct-fetch-blocked caveat; partial-absorption signal flagged for the next sweep without touching status/lane frontmatter; model-side counterpoint on reference-following enforcement; `last-verified` → 2026-08-13). Prior: 2026-07-16 (added AGENTS.md interop note; `repo-has-agents-md` added to applies-to-signals). Prior: July 2026.*
+*Last updated: 2026-11-29 (Counter-Evidence section added from the Gloaguen et al. abstract, arXiv:2602.11988v3, read 2026-11-29; the expired ~150-instruction claim reworded to a practitioner heuristic and frozen). Prior: 2026-11-07 (owner ruling: `agents-md-shadowed` and `claude-md-bytes` added to applies-to-signals with an interop update; the "Claude Code reads it" claim corrected to the no-CLAUDE.md-or-imported condition). Prior: 2026-11-04 (measurement-claims expiry sweep: 42-209 dataset frozen, 2 of 6 repos unreachable; ~150 cap left expired). Prior: 2026-11-03 (owner ruling: moved to the follow lane, `follows:` frontmatter and banner added, first-party memory docs as the canon). Prior same-day: 2026-11-03 (Currency section: first-party 200-line target, `/doctor` derivable-content and on-demand migration checks, v2.1.277 AGENTS.md fallback, path-scoped-rule load condition; lane change to `follow` recommended, not applied; the load condition corroborated by a single-practitioner observation). Prior: 2026-08-19 (AGENTS.md interop extended — DeepSeek Harness reads both files natively with a maxBytes budget, a second budget-bounded-loading data point). Prior: 2026-08-13 (currency section on Anthropic's Claude 5-generation context-engineering post — first-party adoption of "progressive disclosure" by name, the 80%-system-prompt-reduction claim, the six shifts, `/doctor`; mirror-verified with direct-fetch-blocked caveat; partial-absorption signal flagged for the next sweep without touching status/lane frontmatter; model-side counterpoint on reference-following enforcement; `last-verified` → 2026-08-13). Prior: 2026-07-16 (added AGENTS.md interop note; `repo-has-agents-md` added to applies-to-signals). Prior: July 2026.*
 <!-- graphify-footer:start -->
 
 ## Related (from graph)

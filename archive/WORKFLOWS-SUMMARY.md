@@ -55,7 +55,7 @@ Starting next Monday (and every Monday after), expect these issues:
 ### 1. Commit and Push (Required)
 
 ```bash
-cd "/Users/jeremy.wiley/Git projects/claude-code-project-best-practices"
+cd claude-code-project-best-practices
 
 # Stage all new workflow files
 git add .github/

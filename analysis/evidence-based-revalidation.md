@@ -4,11 +4,11 @@ version-requirements:
 version-last-verified: "2026-04-06"
 measurement-claims:
   - claim: "H-CONFIG-01 confidence advanced from 3.0/5 to 4.7/5 over 3 days through 5 explicit revalidation events"
-    source: "Direct analysis — third-brain H-CONFIG-01-evidence.md confidence history. Re-verified 2026-11-04 against the file at 254a4a9: five history rows, 3.0 (2026-04-04) to 4.7 (2026-04-06)."
+    source: "Direct analysis — research-hub H-CONFIG-01-evidence.md confidence history. Re-verified 2026-11-04 against the file at 254a4a9: five history rows, 3.0 (2026-04-04) to 4.7 (2026-04-06)."
     date: "2026-04-06"
     revalidate: "2027-11-04"
   - claim: "H-NDR-FEDERATION-01 confidence at 4.6/5 after 4 milestones (M1-M4) each with production-scale benchmarks"
-    source: "Direct analysis — third-brain H-NDR-FEDERATION-01-evidence.md. Re-verified 2026-11-04 against the file at df596df: Confidence 4.6/5, M1-M4 all marked COMPLETE 2026-04-04."
+    source: "Direct analysis — research-hub H-NDR-FEDERATION-01-evidence.md. Re-verified 2026-11-04 against the file at df596df: Confidence 4.6/5, M1-M4 all marked COMPLETE 2026-04-04."
     date: "2026-04-06"
     revalidate: "2027-11-04"
 status: PRODUCTION
@@ -21,7 +21,7 @@ revalidate-by: 2026-10-22
 
 # Evidence-Based Revalidation: Hypothesis-Driven Confidence Tracking
 
-**Evidence Tier**: A — Direct observation of hypothesis validation across third-brain and spoke repos
+**Evidence Tier**: A — Direct observation of hypothesis validation across research-hub and spoke repos (the repositories are private and appear under generic labels since 2026-11-29)
 
 ## Purpose
 
@@ -67,8 +67,8 @@ Each confidence increment is tied to a specific technical event and explicitly s
 
 | Date | Confidence | Event | Remaining Gap |
 |------|-----------|-------|---------------|
-| 2026-04-04 | 3.0/5 | Hoosier ground truth: 12/12 known issues detected | Fleet Manager API access unknown |
-| 2026-04-04 | 3.5/5 | Blocker resolved: health-inventory already collects config via LogScale | POC Phases 2-4 not yet run |
+| 2026-04-04 | 3.0/5 | Customer ground truth: 12/12 known issues detected | Fleet-management API access unknown |
+| 2026-04-04 | 3.5/5 | Blocker resolved: sensor-health already collects config via LogScale | POC Phases 2-4 not yet run |
 | 2026-04-04 | 4.0/5 | POC complete: adapter + engine + remediation validated | LLM remediation untested |
 | 2026-04-04 | 4.5/5 | LLM remediation: 5 findings generated successfully (433.5s, Gemma 4 31B) | Suricata telemetry extraction missing |
 | 2026-04-06 | 4.7/5 | Suricata YAML extraction: all 5 dimensions fully automated | PS engineer blind review pending |
@@ -92,9 +92,9 @@ Each confidence increment is tied to a specific technical event and explicitly s
 
 The AI Stakeholder Forum Meeting 2 demo script shows how revalidation works in practice. Before presenting results, each deliverable is re-verified:
 
-1. **TME MCP**: 33 patterns, 26 playbooks, 67 tests — re-run test suite before demo
+1. **Playbook MCP server**: 33 patterns, 26 playbooks, 67 tests — re-run test suite before demo
 2. **Config Assessment**: Confidence 4.7/5, all 5 dimensions — re-run against current fleet data
-3. **MNDR + TME Integration**: 3-phase enrichment — validate Inspector + Investigator + TME Playbook all responding
+3. **Review-pipeline enrichment**: 3-phase enrichment — validate the three upstream enrichment services all responding
 4. **Federated Query**: 15/15 queries — re-run benchmark suite against current data
 
 **Why revalidate**: Code changes between validation and presentation can break previously-passing results. A benchmark that passed on 2026-04-04 may fail on 2026-04-07 if a dependency updated. The revalidation step catches regressions before they become false claims in a presentation.
@@ -103,9 +103,9 @@ The AI Stakeholder Forum Meeting 2 demo script shows how revalidation works in p
 
 ## Scheduled Revalidation
 
-Cross-repo dependency monitoring (from third-brain `scheduled_tasks.json`) runs weekday mornings:
+Cross-repo dependency monitoring (from research-hub `scheduled_tasks.json`) runs weekday mornings:
 
-- Checks corelight-inspector for upstream changes
+- Checks upstream-enrichment-mcp for upstream changes
 - Alerts if tool signatures or schemas changed
 - Prevents silent integration failures between revalidation events
 
@@ -188,6 +188,11 @@ The `measurement-claims` frontmatter in each analysis document includes `revalid
 | One-time validation | "It worked in March" as permanent proof | Scheduled revalidation or `revalidate` dates in frontmatter |
 | Revalidation as honor-system | `revalidate-by` dates pass silently; stale generated values ship | Pre-commit drift gate comparing generated docs to source; feedforward worklist so a source edit propagates |
 | Model version drift | Claim validated on 4.6 cited after 4.7 release | Re-verify on new model; prompt behavior changes silently |
+
+The doc-level `revalidate-by` date is read by `scripts/check-doc-revalidation.py`, in
+report mode. Until that script existed (2026-11), nothing read the field, and most docs
+had passed their date without any check saying so. A date nothing reads is a note, not a
+control.
 
 ---
 

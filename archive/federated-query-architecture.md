@@ -4,19 +4,19 @@ version-requirements:
 version-last-verified: "2026-04-06"
 measurement-claims:
   - claim: "15/15 federation benchmark queries pass, all under 10 seconds (cross-site JOIN avg 9.3s)"
-    source: "Direct analysis — zeek-iceberg-demo d2_benchmark_suite.py + third-brain M2 results"
+    source: "Direct analysis — lakehouse-demo d2_benchmark_suite.py + research-hub M2 results"
     date: "2026-04-06"
     revalidate: "2026-10-06"
   - claim: "93-99.9% WAN bandwidth reduction across all federated query scenarios vs centralized"
-    source: "Direct analysis — third-brain M3 bandwidth measurements"
+    source: "Direct analysis — research-hub M3 bandwidth measurements"
     date: "2026-04-06"
     revalidate: "2026-10-06"
   - claim: "86-99% annual cost savings vs centralized SIEM across 3 enterprise scenarios"
-    source: "Direct analysis — third-brain federated_query_tco.py calculator"
+    source: "Direct analysis — research-hub federated_query_tco.py calculator"
     date: "2026-04-06"
     revalidate: "2026-10-06"
   - claim: "20M OCSF v1.8 events across 2 distributed sites with 74 fields and 25 compliance checks passing"
-    source: "Direct analysis — zeek-iceberg-demo + third-brain M1 milestone"
+    source: "Direct analysis — lakehouse-demo + research-hub M1 milestone"
     date: "2026-04-06"
     revalidate: "2026-10-06"
 status: ARCHIVED
@@ -30,7 +30,7 @@ revalidate-by: 2026-10-06
 
 > **EVICTED TO ARCHIVE (2026-07-10, Reduction Phase 5 — cross-repo boundary).** Security-data spoke content that lived in the wrong repo: the canonical federation benchmarks and cost analysis live in `~/sdw-lab-benchmarks` and the project1 canon, and this repo is a Claude Code best-practices layer, not a security-data spoke. The `project-type-data-pipeline` routing row was dropped in the same commit — fleet data repos get their depth from the spoke canon. Measurement claims below are the 2026-04-06 snapshot, preserved as recorded.
 
-**Evidence Tier**: A — Direct production observation across zeek-iceberg-demo (implementation) and third-brain (hypothesis validation, TCO analysis)
+**Evidence Tier**: A — Direct production observation across lakehouse-demo (implementation) and research-hub (hypothesis validation, TCO analysis)
 
 ## Purpose
 
@@ -69,7 +69,7 @@ Edge Site 1 (HQ)              Edge Site 2 (Branch)
 
 ## Development Methodology: Hypothesis-Driven with Milestones
 
-The architecture was developed using an explicit hypothesis validation framework tracked in third-brain:
+The architecture was developed using an explicit hypothesis validation framework tracked in research-hub:
 
 **Hypothesis H-NDR-FEDERATION-01**: "Federated Search Architecture Determines NDR Platform Stickiness"
 
@@ -169,7 +169,7 @@ The architecture was developed using an explicit hypothesis validation framework
 
 ### Infrastructure Progression
 
-zeek-iceberg-demo demonstrates the Level 1→2 maturity progression from [Agent-Driven Development](../analysis/agent-driven-development.md):
+lakehouse-demo demonstrates the Level 1→2 maturity progression from [Agent-Driven Development](../analysis/agent-driven-development.md):
 
 - **Phase 1**: Basic CLAUDE.md + manual demo workflow
 - **Phase 2**: Added `.claude/` infrastructure — SessionStart hook, 4 slash commands (`/demo`, `/status`, `/setup-minio`, `/reflections`), settings.json permissions
@@ -188,8 +188,8 @@ The git history shows characteristic agent-driven development:
 
 The architecture spans two repos:
 
-- **zeek-iceberg-demo**: Implementation (Docker Compose, transformers, benchmarks, demo scripts)
-- **third-brain**: Strategy (hypothesis tracking, TCO calculator, business case, competitive analysis)
+- **lakehouse-demo**: Implementation (Docker Compose, transformers, benchmarks, demo scripts)
+- **research-hub**: Strategy (hypothesis tracking, TCO calculator, business case, competitive analysis)
 
 This hub-spoke pattern (documented in [Agent-Driven Development](../analysis/agent-driven-development.md)) enables the implementation repo to stay focused on code while the knowledge hub maintains strategic context.
 
@@ -214,8 +214,8 @@ Is your data distributed across multiple sites?
 
 ### Tier A (Direct Production Observation)
 
-- zeek-iceberg-demo implementation (April 2026) — Docker Compose federation overlay, 15-query benchmark suite, OCSF transformers, multi-site data generator
-- third-brain hypothesis validation (April 2026) — H-NDR-FEDERATION-01 evidence document, M1-M4 milestones, TCO calculator (`automation/federated_query_tco.py`, 460 lines)
+- lakehouse-demo implementation (April 2026) — Docker Compose federation overlay, 15-query benchmark suite, OCSF transformers, multi-site data generator
+- research-hub hypothesis validation (April 2026) — H-NDR-FEDERATION-01 evidence document, M1-M4 milestones, TCO calculator (`automation/federated_query_tco.py`, 460 lines)
 - Splunk DB Connect Benchmark (April 2026) — Cross-engine performance comparison on identical 10M-event dataset
 
 ### Tier B (Validated / Expert Practitioner)
@@ -226,7 +226,7 @@ Is your data distributed across multiple sites?
 ### Related Analysis
 
 - [Agent-Driven Development](../analysis/agent-driven-development.md) — Development methodology used to build and validate this architecture
-- [Harness Engineering](../analysis/harness-engineering.md) — Infrastructure maturity progression observed in zeek-iceberg-demo
+- [Harness Engineering](../analysis/harness-engineering.md) — Infrastructure maturity progression observed in lakehouse-demo
 
 ---
 
