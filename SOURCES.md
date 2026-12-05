@@ -39,7 +39,7 @@ All analysis documents in this repository are derived from authoritative sources
 11. **GitHub Actions + @.claude**: Trigger Claude from CI/CD
 12. **Skip Exotic Customization**: Standard patterns over novel approaches
 13. **Document & Clear Pattern**: Never let a long session be your only record; commit frequently, dump progress to files, treat sessions as disposable
-14. **60% Context Threshold**: Performance degrades at 20-40% capacity; auto-compaction fires at ~83.5%
+14. **60% Context Threshold**: Performance degrades at 20-40% capacity; auto-compaction fired at ~83.5% in the 200K era (on 1M models from v2.1.334, 2026-12-01, the `auto` window is 400K and compaction runs at about 367K tokens; see behavioral-insights.md)
 15. **PostCompact Hook**: Re-inject critical instructions after context compaction (March 2026)
 16. **Five-Layer Architecture**: MCP → Skills → Agent → Subagents → Agent Teams
 17. **~150 Instruction Cap**: Keep CLAUDE.md under ~150 instructions; use progressive disclosure into skill files
